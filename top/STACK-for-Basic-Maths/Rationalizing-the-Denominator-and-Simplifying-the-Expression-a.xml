@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Rationalizing the Denominator and Simplifying the Expression (a)</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p> Rationalize the denominator, and simplify the expression:
+<p style="color: blue;">Note: Give your answer as a fraction fully simplified.</p>
+<p>\( \displaystyle \frac{{@aa@}+{@dd@}}{{@cc@}+{@dd@}} =\) [[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p>To rationalize the denominator of the expression \(  \displaystyle \frac{{@aa@}+{@dd@}}{{@cc@}+{@dd@}} \), we'll use a common technique: multiplying the numerator and denominator by the conjugate of the denominator.</p>
+
+<p>The conjugate of \( \displaystyle {@cc@}+{@dd@} \) is \( {@cc@}-{@dd@} \).</p>
+
+<p>Let's proceed with the multiplication:</p>
+
+
+<p>\( \displaystyle \begin{align}
+\frac{{@aa@}+{@dd@}}{{@cc@}+{@dd@}} &= \frac{{@aa@}+{@dd@}}{{@cc@}+{@dd@}} \times \frac{{@cc@}-{@dd@}}{{@cc@}-{@dd@}} \\
+&= \frac{ \big({@aa@}+{@dd@}\big) \times \big({@cc@}-{@dd@}\big)}   {{@den1@}} \\
+              &= {@ta@}
+ \end{align}\)</p>
+
+<p>Therefore, after rationalizing the denominator and simplifying the expression, we get:</p> 
+<p>\( \displaystyle \frac{{@aa@}+{@dd@}}{{@cc@}+{@dd@}} = {@ta@} \).</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>/*Defining the roots of expressions*/ 
+aa:rand_with_prohib(1,6,[4]); 
+b_1:aa; 
+bb:sqrt(b_1);  
+c_1:aa*4; 
+cc:sqrt(c_1);  
+d_1:aa; 
+dd:sqrt(d_1);  
+num:aa+bb; /*numerator*/ 
+den:cc+dd; /*denominator*/  
+expr1:num/den;  
+conj_den:cc-dd; /*conjugate of the denominator*/  
+num1:ratsimp(num*conj_den); /*rationalized numerator*/ 
+den1:ratsimp(den*conj_den);  /*rationalized denominator*/ 
+expr:num1/den1;  
+
+/*Model answer*/ 
+ta:ev(expr,simp); </text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p> Rationalize the denominator, and simplify the expression:
+<p>\( \qquad \displaystyle \frac{{@aa@}+{@dd@}}{{@cc@}+{@dd@}}={@ta@}\) </p>]]></text>
+    </questionnote>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="author">Godfrey Wabwire</p>
+<p id="concept">a design document, not public (its link removed by STACKER, 2026-11-27)</p>
+<p id="reviewer">Emmaculate Odhiambo</p>
+<p id="reviewer">Juma Zevick</p>
+<p id="description">Rationalizing the denominator of fractions with surds and algebraic fractions </p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct rationalized and simplified expr</description>
+        <answertest>EqualComAss</answertest>
+        <sans>ans1</sans>
+        <tans>ta</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>checks for the original expression not simplified</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>expr1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.25</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Your input seems to represent the initial expression. Remember, we're looking for the fully rationalized and simplified form of \(\displaystyle \frac{{@aa@}+{@dd@}}{{@cc@}+{@dd@}}\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1683426192</deployedseed>
+    <deployedseed>1051993875</deployedseed>
+    <deployedseed>1254758673</deployedseed>
+    <deployedseed>199679323</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

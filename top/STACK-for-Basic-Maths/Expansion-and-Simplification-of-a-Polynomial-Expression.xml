@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Expansion and Simplification of a Polynomial Expression</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p> Expand and simplify the following expression:</p>
+<p>\( ({@expr1@})({@expr2@})({@expr3@})=\) [[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p>Let's expand and simplify the given expression:</p>
+<p>\( \qquad ({@expr1@})({@expr2@})({@expr3@})\) </p>
+<p>First, expand the expressions using the distributive property:</p>
+
+<p>\(
+\begin{align}
+({@expr1@})({@expr2@})({@expr3@})  &= {@factor(expr)@} \\
+                                                                &= ({@expr4@})({@expr3@}) \\
+                                                                &= {@coef3*x@}({@expr4@})+{@cc@}({@expr4@}) \\
+                                                                &= {@expr@}
+\end{align} \)</p>
+
+<p>So, after expanding and simplifying, the expression \(({@expr1@})({@expr2@})({@expr3@})  \) simplifies to \({@ta@}\).</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>aa:rand_with_prohib(-4,4,[0]);
+bb:rand_with_prohib(-5,5,[0,aa]);
+cc:rand_with_prohib(2,6,[0,aa,bb]);
+coef1:rand_with_step(1,5,1);
+coef2:rand_with_step(1,6,1)+coef1;
+coef3:rand_with_step(1,4,1)+coef2;
+expr1:coef1*x+aa;
+expr2:coef2*x+bb;
+expr3:coef3*x+cc; 
+expr4:expand(expr1*expr2);
+expr_not_expanded:expr1*expr2*expr3;  
+expr: expand(expr1*expr2*expr3);  
+/* Model answer */ 
+ta:expr; </text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p> Expand and simplify the following expression:</p>
+<p>\( \qquad ({@expr1@})({@expr2@})({@expr3@})\) </p>
+<p>\(  \qquad={@ta@}\) </p>]]></text>
+    </questionnote>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="author">Godfrey Wabwire</p>
+<p id="concept">a design document, not public (its link removed by STACKER, 2026-11-27)</p>
+<p id="reviewer">Emmaculate Odhiambo</p>
+<p id="reviewer">Juma Zevick</p>
+<p id="description">This question asks the student to expand and simplify a polynomial expression </p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct expanded and simplified expr</description>
+        <answertest>Expanded</answertest>
+        <sans>ans1</sans>
+        <tans>ta</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>checks for the original expression not simplified</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>expr_not_expanded</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Your input seems to represent the initial expression. Remember, we're looking for the fully expanded and simplified form of \(({@expr1@})({@expr2@})({@expr3@})\). Try breaking it down further using distributive properties to expand and then simplify the expression to its final form.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1419415186</deployedseed>
+    <deployedseed>1651151150</deployedseed>
+    <deployedseed>1062303867</deployedseed>
+    <deployedseed>164290259</deployedseed>
+    <deployedseed>1415947011</deployedseed>
+    <deployedseed>1151423253</deployedseed>
+    <deployedseed>270846158</deployedseed>
+    <deployedseed>1309543863</deployedseed>
+    <deployedseed>1289561099</deployedseed>
+    <deployedseed>661035990</deployedseed>
+    <deployedseed>377693786</deployedseed>
+    <deployedseed>1484150223</deployedseed>
+    <deployedseed>717681405</deployedseed>
+    <deployedseed>260074384</deployedseed>
+    <deployedseed>74584730</deployedseed>
+    <deployedseed>723797034</deployedseed>
+    <deployedseed>516022125</deployedseed>
+    <deployedseed>567585501</deployedseed>
+    <deployedseed>299466582</deployedseed>
+    <deployedseed>2048027680</deployedseed>
+    <deployedseed>1971491914</deployedseed>
+    <deployedseed>1469781150</deployedseed>
+    <deployedseed>1892664039</deployedseed>
+    <deployedseed>1096432182</deployedseed>
+    <deployedseed>1726998578</deployedseed>
+    <deployedseed>1734262692</deployedseed>
+    <deployedseed>266025248</deployedseed>
+    <deployedseed>67249851</deployedseed>
+    <deployedseed>143337466</deployedseed>
+    <deployedseed>1491777287</deployedseed>
+    <deployedseed>587256653</deployedseed>
+    <deployedseed>817009551</deployedseed>
+    <deployedseed>211021856</deployedseed>
+    <deployedseed>1962540986</deployedseed>
+    <deployedseed>553966708</deployedseed>
+    <deployedseed>310683562</deployedseed>
+    <deployedseed>187142787</deployedseed>
+    <deployedseed>2131859995</deployedseed>
+    <deployedseed>861881902</deployedseed>
+    <deployedseed>476758033</deployedseed>
+    <deployedseed>2043664383</deployedseed>
+    <deployedseed>659161567</deployedseed>
+    <deployedseed>1189194726</deployedseed>
+    <deployedseed>445572984</deployedseed>
+    <deployedseed>213899989</deployedseed>
+    <deployedseed>1657775621</deployedseed>
+    <deployedseed>963161555</deployedseed>
+    <deployedseed>1024238679</deployedseed>
+    <deployedseed>582985596</deployedseed>
+    <deployedseed>651474672</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>2</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>expr_not_expanded</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.5000000</expectedscore>
+        <expectedpenalty></expectedpenalty>
+        <expectedanswernote>prt1-2-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Factorization of quadratic expressions 7(ii)</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Consider the function \(f(x) = {@quest@}\) and factorize it fully.</p>
+<p style="margin-left: 30px">\(f(x) = \) [[input:ans5]] [[validation:ans5]]</p>
+<p>[[feedback:prt5]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked Solution</h3>
+
+<br>
+
+<p>(a) We can write out all of the factors of {@abs(c0)@} in pairs which multiply to give {@abs(c0)@}.</p>
+
+[[ foreach x="makelist(i, i, ceiling(numfactors/2))" ]]
+
+<p style="margin-left: 30px">\({@abs(c0)@} = {#x#} \times {#factorlist[numfactors + 1 - x]#}\)</p>
+
+[[/ foreach ]]
+
+<p>Therefore, the set of factors of {@abs(c0)@} is {@ta1@}</p>
+
+<br>
+
+<p>(b) By testing the factors of {@abs(c0)@} which we previously determined, we find that \(f({@ta2@}) = 0\).
+<br>So, \(x = {@ta2@}\) is a zero of {@f(x)@}.</p>
+
+<br>
+
+<p>(c) The Factor Theorem states that, if \(f(x_0) = 0\) then \((x - x_0)\) is a factor of the expression \(f(x)\).
+<br>Then, since \(f({@ta2@}) = 0\), we have that \(({@ta3@})\) is a factor of \(f(x)\).</p>
+
+<br>
+
+<p>(d) To extract the factor \(({@ta3@})\) from \({@quest@}\), we begin by writing,</p>
+<p hidden>{@simp:false;@}</p>
+<p style="margin-left: 30px">\(x^3 = {@ta3*x^2 + ta2*x^2@}\)</p>
+
+<p>Then we simplify the expression and proceed to extract ({@ta3@}) from each of the terms in the polynomial.</p>
+<p style="margin-left: 30px">\(\begin{align*}
+  {@quest@} &= {@ta3*x^2 + ta2*x^2 + c2*x^2 + c1*x + c0@} \\
+  &= {@ta3*x^2@} + ({@ev(ta2+c2,simp)*x^2 + c1*x + c0@}) \\
+  &= {@ta3*x^2@} + ({@ev(ta2+c2,simp)*ta3*x + ev((ta2+c2)*ta2 + c1,simp)*x + c0@}) \\
+  &= {@ta3*x^2 + ev(ta2+c2,simp)*ta3*x + ev((ta2+c2)*ta2 + c1,simp)*ta3@} \\
+  &= {@ta4@}
+\end{align*}\)</p>
+<p hidden>{@simp:true;@}</p>
+
+<br>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[/* Determining the roots of the cubic (sign and abs value) */
+
+pm1:rand([-1,1]);
+aa:rand(5)+1;
+pm2:rand([-1,1]);
+bb:rand_with_prohib(1,5,[aa]);
+/*pm3:rand([-1,1]);
+cc:rand_with_prohib(1,5,[aa,bb]);*/
+
+/* Generating the question equation and extracting the roots */
+
+quest:expand((x-pm1*aa)*(x-pm2*bb));
+
+c3:1;
+c2:coeff(quest,x,2);
+c1:coeff(quest,x,1);
+c0:coeff(quest,x,0);
+
+/* Part (a) - generating the factor list of c0 */
+
+factorlist:makelist(1,i,1,abs(c0));
+j:1;
+for i:1 thru abs(c0) do (
+    if mod(abs(c0),i) < 1 then (
+        factorlist[j]: i,
+        j: j+1
+    )
+);
+factorset:setify(factorlist);
+factorlist:listify(factorset)
+numfactors:cardinality(factorset);
+
+/* Teacher answers */
+ta1: factorset;
+ta2: pm1*aa;
+ta3: x-pm1*aa;
+ta4: ta3*ratsimp(quest/ta3);
+ta5: (x-pm1*aa)*(x-pm2*bb);]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>\(f(x) = {@quest@}\)</p>
+
+<p>Factorization is: \(f(x) = ({@x - pm1*aa@})({@x - pm2*bb@})\)</p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Emaculate Odhiambo</p>
+<p id="concept">a design document, not public (its link removed by STACKER, 2026-11-27)</p>
+<p id="reviewer">Mary</p>
+<p id="reviewer">Wastalas Motognon</p>
+<p id="description">Factorizing quadratic polynomials of different variables, e.g. x, x^3, ab^2</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans5</name>
+      <type>algebraic</type>
+      <tans>ta5</tans>
+      <boxsize>13</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt5</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Check correct answer*/
+/*Node 2: Check if answer is equivalent*/</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Check correct answer</description>
+        <answertest>EqualComAss</answertest>
+        <sans>ans5</sans>
+        <tans>ta5</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt5-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt5-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Check if answer is equivalent</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans5</sans>
+        <tans>ta5</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt5-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>The answer you have given is equivalent to \(f(x)\).
+<br>However, you have <b>not fully factorized</b> \(f(x)\) to give your answer in the correct form.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt5-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Your answer is not a correct factorisation of \(f(x)\).
+<br>If you expand your answer, you obtain \({@expand(ans5)@}\), which is <b>not equal</b> to \(f(x)\).</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>173081097</deployedseed>
+    <deployedseed>2052221057</deployedseed>
+    <deployedseed>1258282206</deployedseed>
+    <deployedseed>695858541</deployedseed>
+    <deployedseed>1609474686</deployedseed>
+    <deployedseed>1793324509</deployedseed>
+    <deployedseed>980354658</deployedseed>
+    <deployedseed>1615382247</deployedseed>
+    <deployedseed>482218280</deployedseed>
+    <deployedseed>138274858</deployedseed>
+    <deployedseed>430767398</deployedseed>
+    <deployedseed>1403238721</deployedseed>
+    <deployedseed>121682926</deployedseed>
+    <deployedseed>561700391</deployedseed>
+    <deployedseed>693279800</deployedseed>
+    <deployedseed>844026099</deployedseed>
+    <deployedseed>971438827</deployedseed>
+    <deployedseed>1891932409</deployedseed>
+    <deployedseed>1158791122</deployedseed>
+    <deployedseed>1918972372</deployedseed>
+    <deployedseed>638156322</deployedseed>
+    <deployedseed>615405998</deployedseed>
+    <deployedseed>1611194484</deployedseed>
+    <deployedseed>2095445411</deployedseed>
+    <deployedseed>1071036164</deployedseed>
+    <deployedseed>1138034099</deployedseed>
+    <deployedseed>303366338</deployedseed>
+    <deployedseed>134661755</deployedseed>
+    <deployedseed>464402278</deployedseed>
+    <deployedseed>44315065</deployedseed>
+    <deployedseed>752186401</deployedseed>
+    <deployedseed>881607788</deployedseed>
+    <deployedseed>1891519010</deployedseed>
+    <deployedseed>2004187796</deployedseed>
+    <deployedseed>7844822</deployedseed>
+    <deployedseed>796521784</deployedseed>
+    <deployedseed>1459500385</deployedseed>
+    <deployedseed>1517435835</deployedseed>
+    <deployedseed>1217046909</deployedseed>
+    <deployedseed>1799910496</deployedseed>
+    <deployedseed>248409739</deployedseed>
+    <deployedseed>741713576</deployedseed>
+    <deployedseed>933963258</deployedseed>
+    <deployedseed>1445205126</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Test case assuming the teacher's input gets full marks.</description>
+      <testinput>
+        <name>ans5</name>
+        <value>ta5</value>
+      </testinput>
+      <expected>
+        <name>prt5</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt5-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

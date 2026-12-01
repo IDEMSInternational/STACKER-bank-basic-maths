@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Sets.Cardinality</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>1. Consider the following sets: </p><p>\(A={@setA@}\) and \(B={@setB@} \).</p><p>Find the cardinality of the largest possible set \(C\) such that \(C \subseteq A\) and \(C \subseteq B\).</p><p>[[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</p> <p>2. For this part, the universal set is {@univ2@}. Find examples of sets \(D\) and \(E\) such that \(|D| = {@kk@}\), \(|E| = {@ll@}\) and \(|D \cup E| = {@mm@}\)</p><p>Write down your answers using curly brackets notation. Note: be careful with spelling, it should be as it appears in the universal set. An example of how a set is entered: {"apple","oranges","mangoes"} with words between "" and without spaces.</p><p>\(D = \)[[input:ans2]]</p><p> \(E = \)[[input:ans3]] [[validation:ans2]] [[validation:ans3]] [[feedback:prt2]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[aa:rand(12)+1;
+bb:rand_with_prohib(1,12,[aa]);
+cc:rand_with_prohib(1,12,[aa,bb]);
+dd:rand_with_prohib(1,12,[aa,bb,cc]);
+ee:rand_with_prohib(1,12,[aa,bb,cc,dd]);
+ff:rand_with_prohib(1,12,[aa,bb,cc,dd,ee]);
+gg:rand_with_prohib(1,12,[aa,bb]);
+hh:rand_with_prohib(1,12,[aa,bb,gg]);
+ii:rand_with_prohib(1,12,[aa,bb,gg,hh]);
+jj:rand_with_prohib(1,12,[aa,bb,gg,hh,ii]);
+setA:set(aa,cc,dd,ee,ff);
+setB:set(bb,gg,hh,ii,jj);
+intAB:intersect(setA,setB);
+ta1:cardinality(intAB);
+list1:["Tanzania","Kenya","Uganda","Rwanda","Ethiopia","Somalia","Zambia","Zimbabwe","Sudan","Eritrea"];
+univ2:setify(list1);
+kk:rand(4)+2;
+ll:rand(3)+3;
+dumlist1:[kk,ll];
+dumlist2:sort(dumlist1);
+mm:dumlist1[1]+2+rand(2);]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text>{@aa@},{@bb@},{@cc@},{@dd@},{@ee@},{@ff@},{@gg@},{@hh@},{@ii@},{@jj@},{@kk@},{@ll@},{@mm@}</text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta1</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>{}</tans>
+      <boxsize>25</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>algebraic</type>
+      <tans>{}</tans>
+      <boxsize>25</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>AminB:setdifference(setA,setB);
+listAminB:listify(AminB);
+impel:listAminB[1];</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>Since \(C\) has to be a subset of both \(A\) and \(B\) it has to contain elements in both sets but no element which is in one but not the other. For example, \({@impel@} \in A\) but \({@impel@} \notin B\), so \({@impel@}\) cannot be an element of \(C\) as \(C\) would not be a subset of \(B\). So the largest possible set is \(A\cap B = {@intersect(setA,setB)@}\), which has cardinality {@ta1@}.</text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>cardd:cardinality(ans2);
+carde:cardinality(ans3);
+due:union(ans2,ans3);
+carddue:cardinality(due);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>cardd</sans>
+        <tans>kk</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>\(|D| \neq {@kk@}\) in your answer. Make sure you include the right number of elements in \(D\).</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>carde</sans>
+        <tans>ll</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>2</truenextnode>
+        <trueanswernote>prt2-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>\(|D| = {@kk@}\) but \(|E| \neq {@ll@}\). Make sure you include the right number of elements in \(E\).</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>carddue</sans>
+        <tans>mm</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>\(|D| = {@kk@}\) and \(|E| = {@ll@}\) but \(|D\cup E| \neq {@mm@}\).
+
+\(|D| = {@kk@}\) so any {@kk@} elements from the universal set would work fine. We need \(|D\cup E| = {@mm@}\) so we need to have {@mm-kk@} elements in \(E\) that are not in \(D\), so any {@mm-kk@} such elements should be included in \(E\). We then can include any remaining elements from \(D\) into \(E\) to ensure \(|E| = {@ll@}\) and we don't add any additional elements to \(D \cup E\).</text>
+        </falsefeedback>
+      </node>
+    </prt>
+  </question>
+</quiz>

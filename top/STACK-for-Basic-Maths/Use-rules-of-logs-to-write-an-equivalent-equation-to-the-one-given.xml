@@ -1,0 +1,748 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Use rules of logs to write an equivalent equation  to the one given</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Consider the following logarithmic equation:</p>
+<p>\(\log_{{@cc@}}({@ins1@}) + \log_{{@cc@}}({@ins2@}) = \log_{{@cc@}}({@ins3@})\)</p>
+
+<br>
+
+<p>(a) Use rules of logs to write an equivalent equation of the form \(\log_{{@cc@}}(A) = \log_{{@cc@}}({@ins3@})\), where \(A\) is an expression in terms of \(x\).</p>
+<p>Recall that \(\log_a(b)\) is entered as lg(\(b,a\)).</p>
+<p>[[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</p>
+
+<br>
+
+<p>(b) Remove the logs to get a quadratic equation.</p>
+<p>[[input:ans2]] [[validation:ans2]] [[feedback:prt2]]</p>
+
+<br>
+
+<p>(c) Rearrange the quadratic equation to write it in the form \(x^2 + b\cdot x + c = 0\).</p>
+<p>[[input:ans3]] [[validation:ans3]] [[feedback:prt3]]</p>
+
+<br>
+
+<p>(d) Write your equation in factored form.</p>
+<p>[[input:ans4]] [[validation:ans4]] [[feedback:prt4]]</p>
+
+<br>
+
+<p>(e) Write the two solutions to the quadratic equation:</p>
+<p>\(x=\) [[input:ans5]] [[validation:ans5]] or \(x=\) [[input:ans6]] [[validation:ans6]]</p>
+<p>[[feedback:prt5]]</p>
+
+<br>
+
+<p>(f) One of this solutions is not a solution to the logarithmic equation. State the only correct solution to the logarithmic equation:</p>
+<p>\(x=\) [[input:ans7]] [[validation:ans7]] [[feedback:prt6]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked Solution</h3>
+
+<br>
+
+<p>(a) Recall that \(\log_a(x)+\log_a(y) = \log_a(xy)\). Using this rule we can write \(\log_{{@cc@}}({@ins1@})+\log_{{@cc@}}({@ins2@}) = \log_{{@cc@}}({@ins1@} ({@ins2@}))\).</p>
+
+<p>Therefore, the required equation is \(\log_{{@cc@}}({@ins1@}({@ins2@})) = \log_{{@cc@}}({@ins3@})\).</p>
+
+<br>
+
+<p>(b) If \(\log_a(A) = \log_a(B)\), then we can conclude that \(A = B\), where \(A, B > 0\). </p>
+<p>However, when we "remove" \(\log_a \) from the equation we are removing the restriction on the domain of \(\log_a(x)\), that \(x>0\). Instead we are considering all real values of \(x\), which may add solutions to the equation which are outside \(x>0\), and so are not solutions to the original equation. 
+<br>We will see this in the last point of this question in more detail.</p>
+
+<p>In this case, the equation is \(\log_{{@cc@}}({@ins1@}({@ins2@})) = \log_{{@cc@}}({@ins3@})\) and removing \(\log_a\) gives \({@ins1@}({@ins2@}) = {@ins3@}\).</p>
+
+<br>
+
+<p>(c) \({@ins1@}({@ins2@}) = {@ins3@}\)</p>
+<p>\({@expand(ins1*ins2)@} = {@ins3@}\)</p>
+<p>\({@expand(ins1*ins2) - ins3@} = 0\)</p>
+
+<br>
+
+<p>(d) The quadratic equation in expanded form is \({@expand(ins1*ins2)-ins3@}=0\)
+<br>To factorise this we need to find two numbers whose product is {@aa*bb@} and sum is {@-aa-bb@}.
+<br>These two numbers are {@-aa@} and {@-bb@}.
+<br>So, the equation in factored form is {@ta4@}.</p>
+
+<br>
+
+<p>(e) Therefore, \({@x-aa@}=0\) or \({@x-bb@}=0\).</p>
+
+<br>
+
+<p>(f) \(x={@bb@}\) is negative, and so \(\log_{{@cc@}}({@bb@})\) doesn't exist. So, the correct solution is \(x = {@aa@}\).</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2025012100</text>
+    </stackversion>
+    <questionvariables>
+      <text>aa:rand(8)+1;
+bb:-rand_with_prohib(1,8,[aa]);
+cc:rand(3)+2;
+ins1:x;
+ins2:x-(aa+bb);
+ins3:-aa*bb;
+ta1:lg(ins1*ins2,cc)=lg(ins3,cc);
+ta2:ins1*ins2=ins3;
+ta3:expand(ins1*ins2-ins3)=0;
+ta4:(x-aa)*(x-bb)=0;
+ta5:aa;
+ta6:bb;
+ta7:aa;</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>Logarithmic Equation: \(\log_{{@cc@}}({@ins1@}) + \log_{{@cc@}}({@ins2@}) = \log_{{@cc@}}({@ins3@})\)</p>
+<p>Form of the equivalent equation:  \(\log_{{@cc@}}(A) = \log_{{@cc@}}({@ins3@})\).</p>
+<p>Two solutions to the quadratic equation: \(x={@ta5@}\) or \(x={@ta6@}\)</p>
+<p>correct solution to the logarithmic equation: \({@ta7@}\)</p>]]></text>
+    </questionnote>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="author">Nixson Kiplagat</p>
+<p id="concept">[URL of Concept Doc]</p>
+<p id="reviewer">Mary Sayuni </p>
+<p id="reviewer">Dan Kelly</p>
+<p id="description">Use rules of logarithms to write an equivalent equation of the form log_p(A)=log_p(B) , where A is an expression in terms of x and B is an integer.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta1</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>ta2</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>algebraic</type>
+      <tans>ta3</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans4</name>
+      <type>algebraic</type>
+      <tans>ta4</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans5</name>
+      <type>algebraic</type>
+      <tans>ta5</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans6</name>
+      <type>algebraic</type>
+      <tans>ta6</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans7</name>
+      <type>algebraic</type>
+      <tans>ta7</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/* Node 1: Checks for the correct equivalent equation of the given form */</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct equivalent equation of the given form </description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/* Node 1: Checks for the correct Quadratic equation without logs */
+/*Node 2: Checks if the wrong student answer is consistent with the previous answers */
+consans2:ev(cc^(lhs(ans1)))=ev(cc^(rhs(ans1)))
+</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct Quadratic equation without logs</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>ta2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>+</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Checks if the wrong student answer is consistent with the previous answers</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>consans2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Your answer is incorrect but is consistent with your previous answers.</p>
+<p></p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/* Node 1: Checks for the correct Quadratic equation of the given form */
+/* Node 2: Checks if the wrong student answer is consistent with the previous answers */
+consans3:expand(lhs(ans2)-rhs(ans2))=0;</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct Quadratic equation of the given form</description>
+        <answertest>EqualComAss</answertest>
+        <sans>ans3</sans>
+        <tans>ta3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>+</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Checks if the wrong student answer is consistent with the previous answers</description>
+        <answertest>EqualComAss</answertest>
+        <sans>ans3</sans>
+        <tans>consans3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Your answer is incorrect but is consistent with your previous answers.</p>
+<p></p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt4</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the correct Quadratic equation in the factored form */
+/*Node 2: Checks if the wrong student answer is consistent with the previous answers*/
+consans4:factor(lhs(ans3))=0;
+/*Node 3: Checks if the given student answer is correct but not in the factored form*/
+
+</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct Quadratic equation in the factored form</description>
+        <answertest>EqualComAss</answertest>
+        <sans>ans4</sans>
+        <tans>ta4</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>+</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt4-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Checks if the wrong student answer is consistent with the previous answers</description>
+        <answertest>EqualComAss</answertest>
+        <sans>ans4</sans>
+        <tans>consans4</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Your answer is incorrect but is consistent with your previous answers.</p>
+<p></p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt4-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Checks if the given student answer is correct but not in the factored form</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4</sans>
+        <tans>ta4</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Your equation is not in factored form.</p>
+<p></p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt4-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt5</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the correct solutions of the Quadratic equation  */
+setta5:{ta5,ta6};
+setsans5:{ans5,ans6};
+/*Node 2: Checks if one of the student answers is correct*/
+oneans5:if cardinality(intersect(setta5,setsans5))=1 then 1 else 2;
+oneans52:if cardinality(intersect(setta5,setsans5))=1 then listify(intersect(setta5,setsans5))[1] else 2;
+/*Node 3: Checks if the wrong student answer is consistent with the previous answers*/
+consans5:{ans5,ans6};
+consans52:{rhs(solve(ans4,x)[1]),rhs(solve(ans4,x)[2])};
+
+
+</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description> Checks for the correct solutions of the Quadratic equation</description>
+        <answertest>Sets</answertest>
+        <sans>setsans5</sans>
+        <tans>setta5</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt5-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>+</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt5-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Checks if one of the student answers is correct</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>oneans5</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt5-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Your answer \(x={@oneans52@}\) is correct but the other one isn't.</p>
+<p></p>]]></text>
+        </truefeedback>
+        <falsescoremode>+</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt5-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Checks if the wrong student answer is consistent with the previous answers</description>
+        <answertest>Sets</answertest>
+        <sans>consans5</sans>
+        <tans>consans52</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt5-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Your answer is incorrect but is consistent with your previous answers.</p>
+<p></p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt5-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt6</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the correct solution to the logarithmic equation*/</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct solution to the logarithmic equation</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans7</sans>
+        <tans>ta7</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt6-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt6-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1789758921</deployedseed>
+    <deployedseed>1399015341</deployedseed>
+    <deployedseed>1889952462</deployedseed>
+    <deployedseed>576220567</deployedseed>
+    <deployedseed>1379375376</deployedseed>
+    <deployedseed>866398477</deployedseed>
+    <deployedseed>796405931</deployedseed>
+    <deployedseed>222565812</deployedseed>
+    <deployedseed>1160494104</deployedseed>
+    <deployedseed>1576415856</deployedseed>
+    <deployedseed>1394387563</deployedseed>
+    <deployedseed>92669950</deployedseed>
+    <deployedseed>646861202</deployedseed>
+    <deployedseed>627395887</deployedseed>
+    <deployedseed>1780718852</deployedseed>
+    <deployedseed>1306935812</deployedseed>
+    <deployedseed>1523368537</deployedseed>
+    <deployedseed>1277565205</deployedseed>
+    <deployedseed>1358173823</deployedseed>
+    <deployedseed>564950507</deployedseed>
+    <deployedseed>545990581</deployedseed>
+    <deployedseed>2108544053</deployedseed>
+    <deployedseed>1632021426</deployedseed>
+    <deployedseed>1018008744</deployedseed>
+    <deployedseed>184090573</deployedseed>
+    <deployedseed>1947571343</deployedseed>
+    <deployedseed>1841688664</deployedseed>
+    <deployedseed>2112014495</deployedseed>
+    <deployedseed>408495241</deployedseed>
+    <deployedseed>640121904</deployedseed>
+    <deployedseed>472365287</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>ta3</value>
+      </testinput>
+      <testinput>
+        <name>ans4</name>
+        <value>ta4</value>
+      </testinput>
+      <testinput>
+        <name>ans5</name>
+        <value>ta5</value>
+      </testinput>
+      <testinput>
+        <name>ans6</name>
+        <value>ta6</value>
+      </testinput>
+      <testinput>
+        <name>ans7</name>
+        <value>ta7</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt4</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt4-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt5</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt5-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt6</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt6-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

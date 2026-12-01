@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Simplification of an Algebraic Expression 1b</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>Simplify the expression below and write it in the form \(a^n \cdot b^m\), where \(n\) and \(m\) are integers</p>
+<p>\(  \quad \displaystyle { \frac{{@rad1@} \left( \frac{b}{a}\right)^{@power1@}{@rad3@}}{{@rad4@} \left( \frac{1}{a} \right)^{@power4@} \left(\frac{1}{b}\right)^{@power3@}}  }
+ = \) [[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p>Let's simplify the given expression:</p>
+<p>\( \displaystyle
+\begin{align}
+ \displaystyle \frac{{@rad1@} \left( \frac{b}{a}\right)^{@power1@}{@rad3@}}{{@rad4@} \left( \frac{1}{a} \right)^{@power4@} \left(\frac{1}{b}\right)^{@power3@}}   & = \frac{{@rad1@} \left( {@rad2@} \right) {@rad3@}}{{@rad4@} \left({@rad5@}\right)  \left({@rad6@}\right) } \\
+  \displaystyle                                             &= \frac{{@num@}}{{@den@}} \\
+                                                                &= {@expr@} 
+\end{align} \)</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>simp:false;
+aa:rand(10)+3; 
+power1:-1*aa;
+power2:rand(5)+5; 
+power3:rand(7)+3; 
+power4:rand(9)+4;
+  
+rad1:a*b; 
+rad2:(b/a)^(power1); 
+rad3:b^power2; 
+rad4:a^power3 ; 
+rad5:(1/a)^power4 ; 
+rad6:(1/b)^power3;  
+num:(rad1 * rad2 * rad3); 
+den:(rad4* rad5* rad6); 
+expr: num / den; 
+expr1:ev(num,simp) /den; 
+expr2:ev(num,simp) / ev(den,simp);  
+
+simp:true; 
+expr3: num / den; 
+ta:expr3;
+</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>Simplify  the following  expression:</p>
+<p>\(  \quad \displaystyle { \frac{{@rad1@} \left( \frac{b}{a}\right)^{@power1@}{@rad3@}}{{@rad4@} \left( \frac{1}{a} \right)^{@power4@} \left(\frac{1}{b}\right)^{@power3@}}  } \)</p>
+<p>\( \quad ={@ta@} \)</p>]]></text>
+    </questionnote>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="author">Godfrey Wabwire</p>
+<p id="concept">a design document, not public (its link removed by STACKER, 2026-11-27)</p>
+<p id="reviewer">Emmaculate Odhiambo</p>
+<p id="reviewer">Wastalas Motognon</p>
+<p id="description">Simplify numerical and algebraic expressions with powers involving multiplication, division and brackets </p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct answer</description>
+        <answertest>EqualComAss</answertest>
+        <sans>ans1</sans>
+        <tans>ta</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1983561606</deployedseed>
+    <deployedseed>407524273</deployedseed>
+    <deployedseed>1301269103</deployedseed>
+    <deployedseed>144442028</deployedseed>
+    <deployedseed>174950908</deployedseed>
+    <deployedseed>635829720</deployedseed>
+    <deployedseed>1324735597</deployedseed>
+    <deployedseed>1244525543</deployedseed>
+    <deployedseed>1422544414</deployedseed>
+    <deployedseed>1895246197</deployedseed>
+    <deployedseed>1506428183</deployedseed>
+    <deployedseed>1462362467</deployedseed>
+    <deployedseed>1268681437</deployedseed>
+    <deployedseed>22177741</deployedseed>
+    <deployedseed>1111216076</deployedseed>
+    <deployedseed>1238291660</deployedseed>
+    <deployedseed>1867337276</deployedseed>
+    <deployedseed>1118384707</deployedseed>
+    <deployedseed>1111055939</deployedseed>
+    <deployedseed>1512862822</deployedseed>
+    <deployedseed>1519686369</deployedseed>
+    <deployedseed>1918180018</deployedseed>
+    <deployedseed>1511370632</deployedseed>
+    <deployedseed>2041839046</deployedseed>
+    <deployedseed>1547697251</deployedseed>
+    <deployedseed>1707930569</deployedseed>
+    <deployedseed>950822205</deployedseed>
+    <deployedseed>984816414</deployedseed>
+    <deployedseed>489143667</deployedseed>
+    <deployedseed>1424884227</deployedseed>
+    <deployedseed>945027391</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

@@ -1,0 +1,420 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Set builder notation and explicit set definition</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>List the elements of the following sets:</p>
+<p><b>Note: Write elements in a set under curly braces for instance elements \(1\,2\,3\) as \(\{1,2,3\}\)</b></p>
+<ol class="HELM_parts">
+<li>
+<p>\( A=\{ x| x \) is a multiple of \({@n@}\) between \({@min_x@}\) and \({@max_x@}\} \).</p>
+<p>\(\quad=\) [[input:ans1]][[validation:ans1]][[feedback:prt1]]</p>
+</li>
+<li>
+<p>\( B=\{ y| y \) is a prime factor of \({@composite_number@} \} \).</p>
+<p>\(\quad=\) [[input:ans2]][[validation:ans2]][[feedback:prt2]]</p>
+</li>
+</ol>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<h3>Worked Solution</h3>
+<ol class="HELM_parts">
+
+<li>
+<p>\( A=\{ x| x \) is a multiple of \({@n@}\) between \({@min_x@}\) and \({@max_x@}\} \).</p>
+<p>To find the elements of the set \(A = \{x \mid x\) is a multiple of \({@n@}\) between \({@min_x@}\) and \({@max_x@} \} \), we'll determine the multiples of \({@n@}\) within the range specified.</p>
+[[ if test='is(question_test=7)' ]]
+<p>Multiples of {@n@} between \({@min_x@}\) and \({@max_x@}\):<br>
+\({@n@} \times {@list_of_numbers[1]@} = {@list_of_numbers_n[1]@}\)<br>
+\({@n@} \times {@list_of_numbers[2]@} = {@list_of_numbers_n[2]@}\)<br>
+\({@n@} \times {@list_of_numbers[3]@} = {@list_of_numbers_n[3]@}\)<br>
+\({@n@} \times {@list_of_numbers[4]@} = {@list_of_numbers_n[4]@}\)<br>
+\({@n@} \times {@list_of_numbers[5]@} = {@list_of_numbers_n[5]@}\)<br>
+\({@n@} \times {@list_of_numbers[6]@} = {@list_of_numbers_n[6]@}\)<br>
+\({@n*n@}={@max_x@}\)  is indeed the last one within the range specified</p>
+
+[[ elif test='is(question_test=8)' ]]
+<p>Multiples of {@n@} between \({@min_x@}\) and \({@max_x@}\):<br>
+\({@n@} \times {@list_of_numbers[1]@} = {@list_of_numbers_n[1]@}\)<br>
+\({@n@} \times {@list_of_numbers[2]@} = {@list_of_numbers_n[2]@}\)<br>
+\({@n@} \times {@list_of_numbers[3]@} = {@list_of_numbers_n[3]@}\)<br>
+\({@n@} \times {@list_of_numbers[4]@} = {@list_of_numbers_n[4]@}\)<br>
+\({@n@} \times {@list_of_numbers[5]@} = {@list_of_numbers_n[5]@}\)<br>
+\({@n@} \times {@list_of_numbers[6]@} = {@list_of_numbers_n[6]@}\)<br>
+\({@n@} \times {@list_of_numbers[7]@} = {@list_of_numbers_n[7]@}\)</p>
+\({@n*n@}={@max_x@}\)  is indeed the last one within the range specified</p>
+[[ elif test='is(question_test=9)' ]]
+<p>Multiples of {@n@} between \({@min_x@}\) and \({@max_x@}\):<br>
+\({@n@} \times {@list_of_numbers[1]@} = {@list_of_numbers_n[1]@}\)<br>
+\({@n@} \times {@list_of_numbers[2]@} = {@list_of_numbers_n[2]@}\)<br>
+\({@n@} \times {@list_of_numbers[3]@} = {@list_of_numbers_n[3]@}\)<br>
+\({@n@} \times {@list_of_numbers[4]@} = {@list_of_numbers_n[4]@}\)<br>
+\({@n@} \times {@list_of_numbers[5]@} = {@list_of_numbers_n[5]@}\)<br>
+\({@n@} \times {@list_of_numbers[6]@} = {@list_of_numbers_n[6]@}\)<br>
+\({@n@} \times {@list_of_numbers[7]@} = {@list_of_numbers_n[7]@}\)<br>
+\({@n@} \times {@list_of_numbers[8]@} = {@list_of_numbers_n[8]@}\)</p>
+\({@n*n@}={@max_x@}\)  is indeed the last one within the range specified</p>
+[[ elif test='is(question_test=10)' ]]
+<p>Multiples of {@n@} between \({@min_x@}\) and \({@max_x@}\):<br>
+\({@n@} \times {@list_of_numbers[1]@} = {@list_of_numbers_n[1]@}\)<br>
+\({@n@} \times {@list_of_numbers[2]@} = {@list_of_numbers_n[2]@}\)<br>
+\({@n@} \times {@list_of_numbers[3]@} = {@list_of_numbers_n[3]@}\)<br>
+\({@n@} \times {@list_of_numbers[4]@} = {@list_of_numbers_n[4]@}\)<br>
+\({@n@} \times {@list_of_numbers[5]@} = {@list_of_numbers_n[5]@}\)<br>
+\({@n@} \times {@list_of_numbers[6]@} = {@list_of_numbers_n[6]@}\)<br>
+\({@n@} \times {@list_of_numbers[7]@} = {@list_of_numbers_n[7]@}\)<br>
+\({@n@} \times {@list_of_numbers[8]@} = {@list_of_numbers_n[8]@}\)<br>
+\({@n@} \times {@list_of_numbers[8]@} = {@list_of_numbers_n[9]@}\)<br>
+\({@n*n@}={@max_x@}\)  is indeed the last one within the range specified</p>
+[[ else ]]
+<p>Multiples of {@n@} between \({@min_x@}\) and \({@max_x@}\):<br>
+\({@n@} \times {@list_of_numbers[1]@} = {@list_of_numbers_n[1]@}\)<br>
+\({@n@} \times {@list_of_numbers[2]@} = {@list_of_numbers_n[2]@}\)<br>
+\({@n@} \times {@list_of_numbers[3]@} = {@list_of_numbers_n[3]@}\)<br>
+\({@n@} \times {@list_of_numbers[4]@} = {@list_of_numbers_n[4]@}\)<br>
+\({@n@} \times {@list_of_numbers[5]@} = {@list_of_numbers_n[5]@}\)<br>
+\({@n@} \times {@list_of_numbers[6]@} = {@list_of_numbers_n[6]@}\)<br>
+\({@n@} \times {@list_of_numbers[7]@} = {@list_of_numbers_n[7]@}\)<br>
+\({@n@} \times {@list_of_numbers[8]@} = {@list_of_numbers_n[8]@}\)<br>
+\({@n@} \times {@list_of_numbers[8]@} = {@list_of_numbers_n[9]@}\)<br>
+\({@n@} \times {@list_of_numbers[9]@} = {@list_of_numbers_n[10]@}\)</p>
+\({@n*n@}={@max_x@}\)  is indeed the last one within the range specified</p>
+[[/ if]]
+<p>So, the elements of set \(A\) are \({@ta1@}\) </p>
+</li>
+
+<li>
+<p>\( B=\{ y| y \) is a prime factor of \({@composite_number@} \} \).</p>
+<p>The prime factorization of \({@composite_number@} \) is: </p>
+<p>\({@composite_number@} = {@C@} \)</p>
+[[ if test='is(length(factors)=4)' ]]
+<p>So, the prime factors of \({@composite_number@} \) are \({@prime_factors[1]@}, {@prime_factors[2]@},{@prime_factors[3]@},\) and \({@prime_factors[4]@}\).</p>
+[[ elif test='is(length(factors)=3)' ]]
+<p>So, the prime factors of \({@composite_number@} \) are \({@prime_factors[1]@}, {@prime_factors[2]@},\) and \({@prime_factors[3]@}\).</p>
+[[ else ]]
+<p>So, the prime factors of \({@composite_number@} \) are \({@prime_factors[1]@}\) and \({@prime_factors[2]@}\).</p>
+[[/ if]]
+<p>Therefore, the elements of set \(B\) are: \({@ta2@} \).</p>
+</li>
+
+</ol>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[/*Part a*/
+a:1;
+n:rand([7,8,9,10,11]);
+question_test:n;
+min_x:n-2;
+max_x:n*n;
+list_of_numbers : makelist(i, i, a, n-1); 
+list_of_numbers_n:list_of_numbers*n;
+A : makelist(i*n, i, a, n-1);/*A={x∣x is a multiple of n between min_x and max_x}*/
+check_point:is(list_of_numbers_n=A);
+ta1:setify(A);
+
+/*Possible mistakes*/
+A1 : makelist(i*n, i, a, n);
+mistake_nodeTest:setify(A1);
+
+/*Part b*/
+/*generate composite numbers */
+working_list: []; /* Initialize an empty list */  
+            block(     
+             [count: 0, candidate: 4],     
+    while count < 100 do (         
+        factors: ifactors(candidate),         
+        if length(factors) > 2 then (             
+            count: count + 1,            
+            working_list: append(working_list, [candidate]) 
+            /* Append candidate to working list */         ),         
+        candidate: candidate + 1     ),      
+    working_list /* Return the updated working list */ );
+index_num:rand(100)+1;
+composite_number:working_list[index_num]; 
+simp:false;
+C : factor(composite_number);
+factors: ifactors(composite_number); 
+prime_factors:if length(factors)=4  then [factors[1][1],factors[2][1],factors[3][1],factors[4][1]] elseif length(factors)=3  then [factors[1][1],factors[2][1],factors[3][1]] else [factors[1][1],factors[2][1]] ; 
+ta2:setify(prime_factors);]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>List the elements of the following sets:</p>
+<ol class="HELM_parts">
+<li>
+<p>\( A=\{ x| x \) is a multiple of \({@n@}\) between \({@min_x@}\) and \({@max_x@}\} \).</p>
+<p>\(\quad={@ta1@}\) </p>
+</li>
+<li>
+<p>\( B=\{ y| y \) is a prime factor of \({@composite_number@} \} \).</p>
+<p>\(\quad={@ta2@}\) </p>
+</li>
+</ol>]]></text>
+    </questionnote>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="author">Godfrey Wabwire</p>
+<p id="concept">a design document, not public (its link removed by STACKER, 2026-11-27)</p>
+<p id="reviewer">Nixson Kiplagat</p>
+<p id="reviewer">Santiago Borio</p>
+<p id="description">Converting between set builder notation and explicit set definition</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>cross</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta1</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint>{element 1, element 2, element 3, . . . }</syntaxhint>
+      <syntaxattribute>1</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>ta2</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint>{element 1, element 2, element 3, . . . }</syntaxhint>
+      <syntaxattribute>1</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the correct answer*/
+/*Node 2: mistake: using n as in finding the last element*/</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct answer</description>
+        <answertest>Sets</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>using n as in finding the last element</description>
+        <answertest>Sets</answertest>
+        <sans>ans1</sans>
+        <tans>mistake_nodeTest</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>It's great that you included \({@n*n@}\) in your solution!</p>
+<p> However, remember that the instructions specified numbers between \({@min_x@}\) and \({@max_x@} \), not including \({@max_x@} \) itself. Pay close attention to the range limitations provided in the question. Try revisiting the conditions and ensure the elements falls strictly within the given range.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the correct answer*/
+/*Node 2: mistake:If a student provides exponents as the solution for finding the prime factors */</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct answer</description>
+        <answertest>Sets</answertest>
+        <sans>ans2</sans>
+        <tans>ta2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>If a student provides exponents as the solution for finding the prime factors</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>C</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.25</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Great work in identifying the prime factors of  \({@composite_number@}\)! For clarity, in prime factorization, listing the individual primes without exponents or powers emphasizes each unique factor's presence.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>981469163</deployedseed>
+    <deployedseed>565924990</deployedseed>
+    <deployedseed>2013755953</deployedseed>
+    <deployedseed>113414228</deployedseed>
+    <deployedseed>429976809</deployedseed>
+    <deployedseed>259750814</deployedseed>
+    <deployedseed>41168929</deployedseed>
+    <deployedseed>1266450769</deployedseed>
+    <deployedseed>918379122</deployedseed>
+    <deployedseed>1025277996</deployedseed>
+    <deployedseed>1204005816</deployedseed>
+    <deployedseed>1964107150</deployedseed>
+    <deployedseed>780973340</deployedseed>
+    <deployedseed>290675592</deployedseed>
+    <deployedseed>1286017795</deployedseed>
+    <deployedseed>10468799</deployedseed>
+    <deployedseed>343246557</deployedseed>
+    <deployedseed>1384307837</deployedseed>
+    <deployedseed>1007896153</deployedseed>
+    <deployedseed>34556677</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>2</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>mistake_nodeTest</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>C</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.5000000</expectedscore>
+        <expectedpenalty></expectedpenalty>
+        <expectedanswernote>prt1-2-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>0.2500000</expectedscore>
+        <expectedpenalty></expectedpenalty>
+        <expectedanswernote>prt2-2-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

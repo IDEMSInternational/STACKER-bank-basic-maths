@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Solving Rational Equations</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>Solve the following rational equation:</p>
+<p>\(\displaystyle {@quest_expr@}\)</p>
+<p>[[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<p><b><h3>Worked Solution</h3></b></p
+<p>In order to solve the rational expression \({@quest_expr@}\), we need to proceed as follows:</p>
+<p>Let's first solve the left hand side of the rational expression by finding the Least Common Multiple (LCM) and then simplify it,</p>
+<p>\( 
+\begin{align}
+\displaystyle {@expr1-expr2@} & ={@expr3@}\\
+\displaystyle {@(expr1*(x-coef_4)*(x+coef_1)-expr2*(x-coef_4)*(x+coef_1))/((x-coef_4)*(x+coef_1))@} & ={@quest_expr_rhs@}\\
+\displaystyle {@(ratsimp(expr1*(x-coef_4)*(x+coef_1)-expr2*(x-coef_4)*(x+coef_1)))/ratsimp(((x-coef_4)*(x+coef_1)))@} & ={@quest_expr_rhs@}
+\end{align}\)</p>
+<p>Now we equate the two fractions together by cross multiplying them;  </p>
+<p>\( 
+\begin{align}
+\displaystyle {@(ratsimp(expr1*(x-coef_4)*(x+coef_1)-expr2*(x-coef_4)*(x+coef_1)))*denom(quest_expr_rhs)@} & = {@ratsimp(((x-coef_4)*(x+coef_1)))*num(quest_expr_rhs)@}\\
+\displaystyle {@ratsimp((ratsimp(expr1*(x-coef_4)*(x+coef_1)-expr2*(x-coef_4)*(x+coef_1)))*denom(quest_expr_rhs))@} &={@ratsimp(ratsimp(((x-coef_4)*(x+coef_1)))*num(quest_expr_rhs))@}\\
+\displaystyle {@ratsimp((ratsimp(expr1*(x-coef_4)*(x+coef_1)-expr2*(x-coef_4)*(x+coef_1)))*denom(quest_expr_rhs))-(ratsimp(ratsimp(((x-coef_4)*(x+coef_1)))*num(quest_expr_rhs)))@} &=0\\
+\end{align}\)</p>
+<p>Solving the equation, we get the values of \(x\) to be \({@x_1@}\) and \({@x_2@}\). </p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2025012100</text>
+    </stackversion>
+    <questionvariables>
+      <text>coef_2:rand(2)+2;
+coef_4:coef_2+2;
+coef_3:rand(3)+3;
+coef_1:rand(1)+1;
+coef_6:3+coef_3;
+expr1:coef_2/(x-coef_4);
+expr2:coef_3/(x+coef_1);
+expr3:coef_6/(x-coef_1);
+quest_expr:expr1-expr2=expr3;
+
+/*worked solution variables*/
+quest_expr_lhs:lhs(quest_expr);
+quest_expr_rhs:rhs(quest_expr);
+expr_5:(expr1*(x-coef_4)*(x+coef_1)-expr2*(x-coef_4)*(x+coef_1))/((x-coef_4)*(x+coef_1))=quest_expr_rhs;
+expr_6:(ratsimp(expr1*(x-coef_4)*(x+coef_1)-expr2*(x-coef_4)*(x+coef_1)))/ratsimp(((x-coef_4)*(x+coef_1)))=quest_expr_rhs;
+expr_7:(ratsimp(expr1*(x-coef_4)*(x+coef_1)-expr2*(x-coef_4)*(x+coef_1)))*denom(quest_expr_rhs)=ratsimp(((x-coef_4)*(x+coef_1)))*num(quest_expr_rhs);
+expr_8:ratsimp((ratsimp(expr1*(x-coef_4)*(x+coef_1)-expr2*(x-coef_4)*(x+coef_1)))*denom(quest_expr_rhs))=ratsimp(ratsimp(((x-coef_4)*(x+coef_1)))*num(quest_expr_rhs));
+x_1:decimalplaces(rhs(solve(expr_8,x)[1]),2);
+x_2:decimalplaces(rhs(solve(expr_8,x)[2]),2);
+
+/*model answers*/
+ta1:[x=x_1,x=x_2];
+ta2:[x=x_2,x=x_1];
+/*Other variables*/
+expr_9:ratsimp((ratsimp(expr1*(x-coef_4)*(x+coef_1)-expr2*(x-coef_4)*(x+coef_1)))*denom(quest_expr_rhs))-(ratsimp(ratsimp(((x-coef_4)*(x+coef_1)))*num(quest_expr_rhs)))=0;
+
+/*potential mistakes*/
+prt_mistake:expr1*(x-coef_4)*(x+coef_1)-expr2*(x-coef_4)*(x+coef_1)=expr3;
+x1:decimalplaces(rhs(solve(prt_mistake,x)[1]),2);
+
+x2:decimalplaces(rhs(solve(prt_mistake,x)[2]),2);
+mistake_2:[x=x1,x=x2];</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>Rational equation \(={@quest_expr@}\)</p>
+<p> \(={@ta1@}\)</p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Emmaculate Odhiambo</p>
+<p id="concept">NA</p>
+<p id="reviewer">Wastalas Motognon</p>
+<p id="reviewer">[Juma Zevick]</p>
+<p id="description">Solve the following rational equation: a/(x-b) - c/(x+d)=p/(x-q)</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta1</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint>[x=?,x=?]</syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*node 1:checks for the correct answers*/
+/*node 3:taking the numerals in the first expression to be the values of x*/
+mistake_1:[x=coef_2,x=coef_4];
+/*node 4:Failing to multiply the rhs with the lcm*/
+mistake_2:[x=x1,x=x2];</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Compares sa and ta algebraically</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Checks if the student have interchanged the values of x</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta2</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Checks if the student entered numerals in the first expression to be the values of x</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>mistake_1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Check the worked solution</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>prt1-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description>Checks for incorrect answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4</sans>
+        <tans>mistake_2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Multiply the rhs and lhs with the LCM, 
+Hint:check the worked solution
+</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1613431268</deployedseed>
+    <deployedseed>475197402</deployedseed>
+    <deployedseed>1620115142</deployedseed>
+    <deployedseed>1808233172</deployedseed>
+    <deployedseed>2126125720</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>2</testcase>
+      <description>Checking if wrong answer is marked</description>
+      <testinput>
+        <name>ans1</name>
+        <value>[x=0,x=0]</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty></expectedpenalty>
+        <expectedanswernote>prt1-4-F</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

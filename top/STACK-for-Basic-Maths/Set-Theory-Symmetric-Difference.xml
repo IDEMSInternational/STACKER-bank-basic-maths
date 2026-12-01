@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Set Theory: Symmetric Difference</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>Given sets \(A, B,\) and the universal set \(U\):
+<p>\(\quad U = {@U@} \)</p>
+<p>\(\quad A = {@A@}\)</p>
+<p>\(\quad B = {@B@} \)</p>
+<p>Recall that the symmetric difference of two sets \(A\) and \(B\) is the set: \( A \Delta B = (A \setminus B) \cup (B \setminus A) \)</p>
+<p><b>Note: Write elements in a set under curly braces for instance elements \(1,2,3\) as \(\{1,2,3\}\)</b></p>
+<ol class="HELM_parts">
+<p>Find:</p>
+<li>
+<p>\(A \Delta  B = \) [[input:ans1]][[validation:ans1]]</p><p>[[feedback:prt1]]</p>
+</li>
+<li>
+<p>\(A \Delta  A = \) [[input:ans2]][[validation:ans2]]</p><p>[[feedback:prt2]]</p>
+</li>
+</ol>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<h3>Worked Solution</h3>
+<ol>
+  <li>
+    <p>To find the symmetric difference \(A \Delta B\) given sets \(A\), \(B\), and the universal set \(U\):</p>
+    <ul>
+      <li>\( U = {@U@} \)</li>
+      <li>\( A = {@A@} \)</li>
+      <li>\( B = {@B@} \)</li>
+    </ul>
+    <p>The symmetric difference \(A \Delta B\) is calculated by taking elements that are in \(A\) but not in \(B\), and elements that are in \(B\) but not in \(A\), and then combining them.</p>
+    <ul>
+      <li>\( A \setminus B = \{-2, 4\} \)</li>
+      <li>\( B \setminus A = \{1, 5, 6\} \)</li>
+    </ul>
+    <p>Now, \(A \Delta B = (A \setminus B) \cup (B \setminus A) = \{-2, 4\} \cup \{1, 5, 6\} = {@ta1@}\)</p>
+    <p>Therefore, the symmetric difference of sets \(A\) and \(B\), given the universal set \(U\), is \({@ta1@}\).</p>
+  </li>
+  <li>
+    <p>The symmetric difference \(A \Delta A\) involves finding elements that are in \(A\) but not in \(A\) itself.</p>
+   <p> In set theory, when you take the symmetric difference of a set with itself, you get an empty set.</p>
+    <ul>
+      <li>\( A = {@A@} \)</li>
+      <li>\( A \setminus A = {@ta2@} \)</li>
+    </ul>
+    <p>So, \(A \Delta A = {@ta2@}\) (an empty set) for any set \(A\).</p>
+<p>Alternatively;</p>
+<p>\(\begin{align*}
+A \Delta A &= (A \setminus A) \cup (A \setminus A) \\
+&= \emptyset \cup \emptyset \\
+&= \emptyset
+\end{align*}
+\)</p>
+  </li>
+</ol>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>/* Define the sets */ 
+A: {-2, -1, 0, 2, 3, 4}; 
+B: {-1, 0, 1, 2, 3, 5, 6}; 
+U: union(A,B, {7}); 
+p:rand([set(0,1,2),set(2,6),set(2,4,3),set(-1,1)]);
+
+/* Calculate A △ B */ 
+symmetric_difference_A:symmdifference(A,B);
+symmetric_difference_B:symmdifference(B, A);
+symmetric_difference: union(symmetric_difference_A, symmetric_difference_B); 
+
+/* Calculate A △ A */ 
+symmetric_difference_A_A: symmdifference(A,A);
+
+/*Model answers*/
+ta1:symmetric_difference;
+ta2:symmetric_difference_A_A;
+</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>\(\quad U = {@U@} \)</p>
+<p>\(\quad A = {@A@}\)</p>
+<p>\(\quad B = {@B@} \)</p>
+<ol class="HELM_parts">
+<li>
+<p>\(A \triangle  B = {@ta1@}\)</p>
+</li>
+<li>
+<p>\( A \triangle A ={@ta2@} \)</p>
+</li>
+</ol>
+{@p@}]]></text>
+    </questionnote>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="author">Godfrey Wabwire</p>
+<p id="concept">a design document, not public (its link removed by STACKER, 2026-11-27)</p>
+</p>
+<p id="reviewer">Mary</p>
+<p id="reviewer">2</p>
+<p id="description">Finding and proving general statements about the symmetric difference of two sets</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>cross</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta1</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>ta2</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the correct answer*/
+</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct answer</description>
+        <answertest>Sets</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the correct answer*/</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct answer</description>
+        <answertest>Sets</answertest>
+        <sans>ans2</sans>
+        <tans>ta2</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>2083948281</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

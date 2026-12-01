@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Determining the Number of Real Roots for a Function</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p></p><p>How many real roots does the function \(f(x) = {@quest@}\) have?</p><p>[[input:ans1]] [[validation:ans1]]&nbsp;[[feedback:prt1]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>Worked solution version 1 - Completing the square and finding the vertex:</p><p>\(f(x) = {@quest@}\)</p><p>\( = {@aa@}\cdot (x^2 - {@2*bb*x@}) {@sig@} {@abs(aa*bb^2+cc)@} \)</p><p></p><p></p><p>\( = {@aa@}\cdot (x^2 - 2\cdot {@bb*x@}) {@sig@} {@abs(aa*bb^2+cc)@} \)<br></p><p>\( = {@aa@}\cdot (x^2 - 2\cdot {@bb*x@} + {@bb^2@} - {@bb^2@}) {@sig@} {@abs(aa*bb^2+cc)@} \) (we need to add and subtract {@bb^2@} to get a perfect square)<br></p><p>\( = {@aa@}\cdot ({@(x-bb)^2@} - {@bb^2@}) {@sig@} {@abs(aa*bb^2+cc)@} \)</p><p>\( = {@aa@}\cdot ({@(x-bb)^2@}) - {@aa@}\cdot {@bb^2@} {@sig@} {@abs(aa*bb^2+cc)@} \)<br></p><p>\( = {@aa*(x-bb)^2+cc@}\)</p><p>This means that the vertex of the parabola has coordinates \(({@bb@},{@cc@})\). The y-coordinate of the vertex determines the number of roots, if it is negative it will cross the \(x\)-axis twice and the function has two real roots. If it is 0 then it simply touches the \(x\)-axis and the function has a single repeated root. If it is positive the whole parabola will be above the \(x\)-axis and the function has no real roots.</p><p><br></p><p>Worked Solution version 2 - the quadratic formula:</p><p>To find the roots of the function \(f(x) = {@quest@}\) we need to find out how many answers the equation \({@quest@} = 0\) has. We can use the quadratic formula for this:</p><p>\(\displaystyle x = \frac{-b \pm \sqrt{b^2-4\cdot a\cdot c}}{2\cdot a}\)</p><p>In fact, we don't need the whole formula. We can simply look at \(\pm \sqrt{b^2 -4\cdot a\cdot c}\). If we get two answers (a positive and negative) to the square root, then we will get two distinct solutions and hence the function would have two real roots. If the square root is 0 then we get a \(\pm 0\) scenario, which means that both answers to the equation will be the same and the function has a single repeated real root. If the expression inside the square root \(b^2-4\cdot a\cdot c\) is negative then we cannot evaluate the square root so the equation will have no answers, so the function has no real roots.&nbsp;</p><p>As a result, it is sufficient to look at \(b^2 - 4\cdot a \cdot c\) and check whether it's positive, negative or 0.</p><p>\(a = {@aa@}\), \(b = {@-2*aa*bb@}\) and \(c = {@aa*bb^2+cc@}\)</p><p>\(b^2 - 4\cdot a\cdot c = ({@-2*aa*bb@})^2 - 4\cdot {@aa@} \cdot {@clb@}{@aa*bb^2+cc@}{@crb@}\)</p><p>\( = {@(-2*aa*bb)^2@} - {@clb@}{@4*aa*(aa*bb^2+cc)@}{@crb@}\)</p><p>\( = {@(-2*aa*bb)^2-4*aa*(aa*bb^2+cc)@}\), which means the function has {@ta@} real roots.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[aa:rand(2)+2;
+cc:rand([-3,0,3]);
+bb:rand(8);
+quest:expand(aa*(x-bb)^2+cc);
+ta:if cc<0 then 2 elseif cc=0 then 1 else 0;]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text> \(f(x) = {@quest@}={@ta@}\) </text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Mary Sayuni</p>
+<p id="concept">NA</p>
+<p id="reviewer">Emmaculate Odhiambo</p>
+<p id="reviewer"></p>
+<p id="description">This question asks to determine the number of real roots for the given function f(x).</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text><![CDATA[sig:if aa*bb^2+cc<0 then "-" else "+";
+blb:if -2*aa*bb<0 then "(" else "";
+brb:if -2*aa*bb<0 then ")" else "";
+clb:if aa*bb^2+cc<0 then "(" else "";
+crb:if aa*bb^2+cc<0 then ")" else "";]]></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>196706478</deployedseed>
+    <deployedseed>2110493262</deployedseed>
+    <deployedseed>864253801</deployedseed>
+    <deployedseed>1425319020</deployedseed>
+    <deployedseed>1072656110</deployedseed>
+    <deployedseed>1346667503</deployedseed>
+    <deployedseed>1319870518</deployedseed>
+    <deployedseed>171875885</deployedseed>
+    <deployedseed>1795158945</deployedseed>
+    <deployedseed>125276842</deployedseed>
+    <deployedseed>779390508</deployedseed>
+    <deployedseed>780383109</deployedseed>
+    <deployedseed>1996703597</deployedseed>
+    <deployedseed>351009118</deployedseed>
+    <deployedseed>1787729571</deployedseed>
+    <deployedseed>1984741158</deployedseed>
+    <deployedseed>27487482</deployedseed>
+    <deployedseed>846727352</deployedseed>
+    <deployedseed>1382986572</deployedseed>
+    <deployedseed>1570468468</deployedseed>
+    <deployedseed>1900383044</deployedseed>
+    <deployedseed>1497738061</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

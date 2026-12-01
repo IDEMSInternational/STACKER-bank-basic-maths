@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Set containment propositions</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>Using clear mathematical reasoning, prove the following, where \(A\) and \(B\) are sets [in the context of a universal set \(U\)]:</p>
+<p>\( (i) \) {@statement_1@}</p>
+
+<p>[[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</p>
+
+<hr>
+
+<p>\( (ii) \) {@statement_2@}</p>
+
+<p>[[input:ans2]] [[validation:ans2]] [[feedback:prt2]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<h3>Worked Solution</h3>
+\((i)\)
+[[ if test='option_1=1' ]]
+<p>Let \(x \in A \cap B, \) Then \(x \in A\) and \(x \in B.\) In particular \(x \in A\). Therefore \(A \cap B \subseteq A\)</p>
+[[ elif test='option_1=2' ]]
+<p>Let \(x \in A. \) Then \(x \in B\) or \(x \notin B,\) we have that \(x \in A \cap B\) or \(x \in A. \) In either case \(x \in A\) or \(x \in B \). Therefore \(x \in A \cup B\). Therefore \(A \subseteq A \cup B \).</p>
+[[ elif test='option_1=3' ]]
+<p>Suppose \(B \subseteq A. \) Let \(x \in A \cup B\). Then \(x \in A\) or \(x \in B. \) In either case \(x \in A\), by hypothesis. Hence \( A \cup B \subseteq A\). But \(A \subseteq A \cup B \). Therefore \(A=A \cup B. \)</p>
+[[ elif test='option_1=4' ]]
+<p>Suppose \(A \cup B = A. \) Let \(x \in B\). Then \(x \in A \cup B,\) so \(x \in A, \) by hypothesis. Therefore \(B \subseteq A\)</p>
+[[ else ]]
+<p>Suppose \(A \subseteq B\) and suppose \(A \setminus B \neq \emptyset.  \) Then let \(x \in A \setminus B.\) In that case \(x \in A\) and \(x \notin B.\) This would then imply that \(A \nsubseteq B\) contradicting the hypothesis. Thus \(A \setminus B \neq \emptyset. \)</p>
+[[/ if]]
+\( (ii) \)
+[[ if test='option_2=1' ]]
+<p>Let \(x \in A \cap B, \) Then \(x \in A\) and \(x \in B.\) In particular \(x \in A\). Therefore \(A \cap B \subseteq A\)</p>
+[[ elif test='option_2=2' ]]
+<p>Let \(x \in A. \) Then \(x \in B\) or \(x \notin B,\) we have that \(x \in A \cap B\) or \(x \in A. \) In either case \(x \in A\) or \(x \in B \). Therefore \(x \in A \cup B\). Therefore \(A \subseteq A \cup B \).</p>
+[[ elif test='option_2=3' ]]
+<p>Suppose \(B \subseteq A. \) Let \(x \in A \cup B\). Then \(x \in A\) or \(x \in B. \) In either case \(x \in A\), by hypothesis. Hence \( A \cup B \subseteq A\). But \(A \subseteq A \cup B \). Therefore \(A=A \cup B. \)</p>
+[[ elif test='option_2=4' ]]
+<p>Suppose \(A \cup B = A. \) Let \(x \in B\). Then \(x \in A \cup B,\) so \(x \in A, \) by hypothesis. Therefore \(B \subseteq A\)</p>
+[[ else ]]
+<p>Suppose \(A \subseteq B\) and suppose \(A \setminus B \neq \emptyset.  \) Then let \(x \in A \setminus B.\) In that case \(x \in A\) and \(x \notin B.\) This would then imply that \(A \nsubseteq B\) contradicting the hypothesis. Thus \(A \setminus B \neq \emptyset. \)</p>
+[[/ if]]]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[statement_a:"
+<p>\\(A \\cap B \\subseteq A\\)</p>";
+statement_b:"
+<p>\\(A \\subseteq  A \\cup B \\)</p>";
+statement_c:"
+<p>\\(B \\subseteq  A \\Longrightarrow A \\cup B=A \\)</p>";
+statement_d:"
+<p>If \\(A \\cup B=A,\\) then \\(B \\subseteq  A;\\)</p>
+";
+statement_e:"
+<p>If \\(A \\subseteq B,\\) then \\(A \\setminus B=\\emptyset;\\)</p>";
+statement:[statement_a,statement_b,statement_c,statement_d,statement_e];
+
+ta_a:[[1,false, "Let \\(x \\notin A \\cap B, \\) Then \\(x \\notin A\\) and \\(x \\notin B.\\) In particular \\(x \\notin A\\). Therefore \\(A \\cap B \\subseteq A\\)"], [2,true, "Let \\(x \\in A \\cap B, \\) Then \\(x \\in A\\) and \\(x \\in B.\\) In particular \\(x \\in A\\). Therefore \\(A \\cap B \\subseteq A\\)"],[3,false, "Let \\(x \\in A \\cap B, \\) Then \\(x \\in A\\) and \\(x \\notin B.\\) In particular \\(x \\in A\\). Therefore \\(A \\cap B \\subseteq A\\)"]];
+ta_b:[[1,false, "Let \\(x \\in A. \\) Then \\(x \\in B\\) or \\(x \\notin B,\\) we have that \\(x \\notin A \\cap B\\) or \\(x \\in A. \\) In either case \\(x \\in A\\) or \\(x \\in B \\). Therefore \\(x \\notin A \\cup B\\). Therefore \\(A \\subseteq A \\cup B \\). "], [2,false, "Let \\(x \\in A. \\) Then \\(x \\in B\\) and \\(x \\notin B,\\) we have that \\(x \\in A \\cap B\\) or \\(x \\in A. \\) In either case \\(x \\notin A\\) or \\(x \\notin B \\). Therefore \\(x \\in A \\cup B\\). Therefore \\(A \\subseteq A \\cup B \\). "],[3,true, "Let \\(x \\in A. \\) Then \\(x \\in B\\) or \\(x \\notin B,\\) we have that \\(x \\in A \\cap B\\) or \\(x \\in A. \\) In either case \\(x \\in A\\) or \\(x \\in B \\). Therefore \\(x \\in A \\cup B\\). Therefore \\(A \\subseteq A \\cup B \\)."]];
+ta_c:[[1,true, "Suppose \\(B \\subseteq A. \\) Let \\(x \\in A \\cup B\\). Then \\(x \\in A\\) or \\(x \\in B. \\) In either case \\(x \\in A\\), by hypothesis. Hence \\( A \\cup B \\subseteq A\\). But \\(A \\subseteq A \\cup B \\). Therefore \\(A=A \\cup B. \\) "], [2,false, "Let \\(x \\in A. \\) Then \\(x \\in B\\) or \\(x \\notin B,\\) we have that \\(x \\in A \\cap B\\) or \\(x \\in A. \\) In either case \\(x \\in A\\) or \\(x \\in B \\). Therefore \\(x \\in A \\cup B\\). Therefore \\(A = A \\cup B \\) "],[3,false, "Suppose \\(B \\subseteq A. \\) Let \\(x \\in A \\cup B\\). Then \\(x \\notin A\\) or \\(x \\notin B. \\) In either case \\(x \\notin A\\), by hypothesis. Hence \\( A \\cup B \\subseteq A\\). But \\(A \\subseteq A \\cup B \\). Therefore \\(A=A \\cup B. \\) "]];
+ta_d:[[1,true, "Suppose \\(A \\cup B = A. \\) Let \\(x \\in B\\). Then \\(x \\in A \\cup B,\\) so \\(x \\in A, \\) by hypothesis. Therefore \\(B \\subseteq A\\)"], [2,false, "Suppose \\(A \\cup B = A. \\) Let \\(x \\in B\\). Then \\(x \\notin A \\cup B,\\) so \\(x \\notin A, \\) by hypothesis. Therefore \\(B \\subseteq A\\) "],[3,false, "Suppose \\(A \\cup B = A. \\) Let \\(x \\notin B\\). Then \\(x \\in A \\cup B,\\) so \\(x \\in A, \\) by hypothesis. Therefore \\(B \\subseteq A\\) "]];
+ta_e:[[1,true, "Suppose \\(A \\subseteq B\\) and suppose \\(A \\setminus B \\neq \\emptyset.  \\) Then let \\(x \\in A \\setminus B.\\) In that case \\(x \\in A\\) and \\(x \\notin B.\\) This would then imply that  \\(A \\nsubseteq B\\) contradicting the hypothesis. Thus \\(A \\setminus B \\neq \\emptyset.  \\)"], [2,false, "Suppose \\(A \\subseteq B\\) and suppose \\(A \\setminus B = \\emptyset.  \\) Then let \\(x \\notin A \\setminus B.\\) In that case \\(x \\notin A\\) and \\(x \\in B.\\) This would then imply that  \\(A \\nsubseteq B\\) contradicting the hypothesis. Thus \\(A \\setminus B \\neq \\emptyset.  \\)"],[3,false, "Suppose \\(A \\subseteq B\\) and suppose \\(A \\setminus B \\neq \\emptyset.  \\) Then let \\(x \\in A \\setminus B.\\) In that case \\(x \\in A\\) and \\(x \\in B.\\) This would then imply that  \\(A \\subseteq B\\) contradicting the hypothesis. Thus \\(A \\setminus B \\neq \\emptyset.  \\)"]];
+ta:[ta_a,ta_b,ta_c,ta_d,ta_e];
+
+/*random selection of first part displayed*/
+option_1:rand(5)+1;
+statement_1:statement[option_1];
+ta_1:ta[option_1];
+
+/*random selection of second part displayed*/
+option_2:rand_with_prohib(1,5,[option_1]);
+statement_2:statement[option_2];
+ta_2:ta[option_2];]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>{@option_1@}, {@statement_1@}, {@ta_1[1][3]@}</p>
+<p>{@option_2@}, {@statement_2@}, {@ta_2[1][3]@}</p>]]></text>
+    </questionnote>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="author">Nixson Kiplagat</p>
+<p id="concept">a design document, not public (its link removed by STACKER, 2026-11-27)</p>
+<p id="reviewer">Godfrey Wabwire</p>
+<p id="reviewer">[Reviewer 2 Name]</p>
+<p id="description">Proving set containment using Venn diagrams and mathematical arguments</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>radio</type>
+      <tans>ta_1</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options>nonotanswered</options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>radio</type>
+      <tans>ta_2</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options>nonotanswered</options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>mcq_correct(ta_1)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>mcq_correct(ta_2)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1054626652</deployedseed>
+    <deployedseed>741240284</deployedseed>
+    <deployedseed>97105782</deployedseed>
+    <deployedseed>1992321486</deployedseed>
+    <deployedseed>2018941920</deployedseed>
+    <deployedseed>1015996328</deployedseed>
+    <deployedseed>1583422102</deployedseed>
+    <deployedseed>694738524</deployedseed>
+    <deployedseed>1969956800</deployedseed>
+    <deployedseed>41918916</deployedseed>
+    <deployedseed>1731004289</deployedseed>
+    <deployedseed>636333064</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>first(mcq_correct(ta_1))</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>first(mcq_correct(ta_2))</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

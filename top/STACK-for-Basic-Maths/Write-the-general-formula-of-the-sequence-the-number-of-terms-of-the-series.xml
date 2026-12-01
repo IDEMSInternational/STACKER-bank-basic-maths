@@ -1,0 +1,426 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Write the general formula of the sequence, the number of terms of the series</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>Consider the following series: \(\displaystyle {@term1@} + {@term2@} + {@term3@} + {@term4@} + ... + {@termtl@} + {@termsl@} + {@terml@}\)</p>
+<p>This series is the sum of the terms of a sequence \(a_r\), starting with the 0th term (i.e. the first term is \(a_0\)). The last term of the sequence is the \(nth\) term \(a_n\). So, the series can be written as \(\displaystyle \sum_{r=0}^{n} a_r\).</p>
+<p>1. Write the general formula the sequence of being added up \(a_r\) in terms of \(r\).</p>
+<p>\(a_r = \)[[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</p>
+<p>2. How many terms does \(a_r\) have?</p>
+<p>[[input:ans2]] terms [[validation:ans2]] [[feedback:prt2]]</p>
+<p>3. Write the series in summation form.</p>
+<p>Note: the syntax for a sum is:</p> 
+<p>sum(expression,variable,first sum value,last sum value)</p> 
+<p>For example, \(\displaystyle \sum_{p=2}^{12}3^p\) is entered as sum(3^p,p,2,12).</p>
+<p>[[input:ans3]] [[validation:ans3]] [[feedback:prt3]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2022071300</text>
+    </stackversion>
+    <questionvariables>
+      <text>simp:false;
+aa:ev(rand(5)+2,simp);
+bb:rand_with_prohib(2,6,[aa]);
+nn:ev(2*(rand(8)+1)+10,simp);
+term1:aa^nn;
+term2:aa^(ev(nn-1,simp))*bb;
+term3:aa^(ev(nn-2,simp))*bb^2;
+term4:aa^(ev(nn-3,simp))*bb^3;
+termtl:aa^2*bb^(ev(nn-2,simp));
+termsl:aa*bb^(ev(nn-1,simp));
+terml:bb^nn;
+
+ta1:aa^((ev(nn,simp))-r)*bb^(r);
+ta2:ev(nn+1,simp);
+ta3:sum(ta1,r,0,nn);</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>Bases [a,b] = [{@aa@},{@bb@}]. Number of terms n+1 = {@ev(nn+1,simp)@}</p>
+<p>Final answer = sum(a^(n-r)*b^r,r,0,n) = {@ta3@}</p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>1</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta1</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>ta2</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>algebraic</type>
+      <tans>ta3</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>0</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>1</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Worked Solution:</p>
+<p>Note that all the terms in the sequence have a power of {@aa@} and {@bb@} except for the first and last terms, and the second and second to last only have {@bb@} and {@aa@} without powers respectively. However, we know that \({@aa@}^0=1\) and \({@aa@}^1 = {@aa@}\), and similarly \({@bb@}^0=1\) and \({@bb@}^1 = {@bb@}\)</p>
+<p>So we can rewrite the sequence as \(\displaystyle {@aa^nn*bb^0@},{@aa^(ev(nn-1,simp))*bb^1@},{@term3@},{@term4@},...,{@termtl@},{@aa^1*bb^(ev(nn-1,simp))@},{@aa^0*bb^nn@}\).</p>
+<p>Now we can see that the power of {@aa@} goes dwon from {@nn@} to {@0@} and the power of {@bb@} goes up from {@0@} to {@nn@}. Also, we can see that the sum of the powers is always {@nn@}. So if we want a formula for the \(r\)th term of the sequence it can help to write the first few terms considering this information:</p>
+<p>\(a_0= {@aa^nn*bb^0@} = {@aa@}^{{@nn@}-0}\cdot {@bb^0@}\)</p>
+<p>\(a_1= {@aa^(ev(nn-1,simp))*bb^1@} = {@aa^(nn-1)@}\cdot {@bb^1@}\)</p>
+<p>\(a_2= {@aa^(ev(nn-2,simp))*bb^2@} = {@aa^(nn-2)@}\cdot {@bb^2@}\)</p>
+<p>\(a_3= {@aa^(ev(nn-3,simp))*bb^3@} = {@aa^(nn-3)@}\cdot {@bb^3@}\)</p>
+<p>So, we can write the \(r\)th term as \(a_r = {@aa^(nn-r)@}\cdot {@bb^r@}\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>0</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>ta2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>1</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Worked Solution:</p>
+<p>By looking at the powers of {@aa@}, we note that they go from {@nn@} down to 0, including 0. Therefore, we can count {@nn@} terms and the term including a power of 0, so there are a total of \({@nn@}+1 = {@ta2@}\) terms.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>0</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>consans3:sum(ans1,r,0,ev(ans2-1,simp));
+err:sum(ta1,r,0,ev(nn+1,simp));</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>ta3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt3-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>+</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>1</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Worked Solution:</p>
+<p>From the syntax hint we know that the answer should be entered as </p>
+<p>sum(expression,variable,first sum value,last sum value).</p>
+<p>The expression is our result of part 1, which should be {@ta1@}.</p>
+<p>The variable we are working with is \(r\).</p>
+<p>The first value of \(r\) we are adding from is 0, so the first sum value is 0.</p>
+<p>The last value of \(r\) we are adding to is {@nn@}, so the lasr sum value is {@nn@}.</p>
+<p>Therefore, the answer is \(\displaystyle \sum_{r=0}^{{@nn@}}{@ta1@}\), which can be entered as</p>
+<p>sum({@aa@}^({@nn@}-\(r\))*{@bb@}^\(r\),\(r\),0,{@nn@}).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>consans3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt3-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Your answer is incorrect but consistent with your previous answers.</p>
+<p></p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>prt3-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>err</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt3-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Even though there are {@ta2@} terms, the value of \(r\) that we add up to is \({@nn@}\).</p>
+<p></p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt3-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>591133516</deployedseed>
+    <deployedseed>45145018</deployedseed>
+    <deployedseed>1895153575</deployedseed>
+    <deployedseed>234829203</deployedseed>
+    <deployedseed>2110284502</deployedseed>
+    <deployedseed>1033356898</deployedseed>
+    <deployedseed>892422208</deployedseed>
+    <deployedseed>1820314574</deployedseed>
+    <deployedseed>1966095397</deployedseed>
+    <deployedseed>1913376272</deployedseed>
+    <deployedseed>1824240292</deployedseed>
+    <deployedseed>876186576</deployedseed>
+    <deployedseed>1479261809</deployedseed>
+    <deployedseed>1800673874</deployedseed>
+    <deployedseed>416277123</deployedseed>
+    <deployedseed>1553238657</deployedseed>
+    <deployedseed>344936570</deployedseed>
+    <deployedseed>1812178288</deployedseed>
+    <deployedseed>1131153858</deployedseed>
+    <deployedseed>1410682717</deployedseed>
+    <deployedseed>2059326463</deployedseed>
+    <deployedseed>466240577</deployedseed>
+    <deployedseed>871900826</deployedseed>
+    <deployedseed>1299292894</deployedseed>
+    <deployedseed>1747142039</deployedseed>
+    <deployedseed>1199992177</deployedseed>
+    <deployedseed>1654487967</deployedseed>
+    <deployedseed>1587361624</deployedseed>
+    <deployedseed>610622573</deployedseed>
+    <deployedseed>1874068886</deployedseed>
+    <deployedseed>1808227783</deployedseed>
+    <deployedseed>960449904</deployedseed>
+    <deployedseed>282731756</deployedseed>
+    <deployedseed>986519272</deployedseed>
+    <deployedseed>883669406</deployedseed>
+    <deployedseed>571661575</deployedseed>
+    <deployedseed>682092626</deployedseed>
+    <deployedseed>1186875484</deployedseed>
+    <deployedseed>967593754</deployedseed>
+    <deployedseed>432384441</deployedseed>
+    <deployedseed>1724558193</deployedseed>
+    <deployedseed>1378229183</deployedseed>
+    <deployedseed>1824860022</deployedseed>
+    <deployedseed>166650741</deployedseed>
+    <deployedseed>1573107042</deployedseed>
+  </question>
+</quiz>

@@ -1,0 +1,636 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Set Operations and Power Sets: Intersection, Union, and Power Set Computations</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Consider the following sets \(A = {@A@}\) and \(B = {@B@}\). Then answer the questions below:</p>
+<p><b>Note: Write elements in a set under curly braces for instance elements \(1,2,3\) as \(\{1,2,3\}\, , \mathcal{P}(X) \) denotes the powerset of \(X\) and the empty set should be typed as \(\{\}\). </b></p>
+
+<ol>
+    <li>
+        <p>Find:</p>
+        <ol type="a">
+            <li>\(A \cap B =\) [[input:ans1]] [[validation:ans1]] </li><p>[[feedback:prt1]]</p>
+            <li>\(A \cup B =\) [[input:ans2]] [[validation:ans2]] </li><p>[[feedback:prt2]]</p>
+        </ol>
+    </li>
+    <li>
+        <p>Determine the power sets:</p>
+        <ol type="a">
+            <li>\(\mathcal{P}(A) =\) [[input:ans3]] [[validation:ans3]] </li><p>[[feedback:prt3]]</p>
+            <li>\(\mathcal{P}(B) =\) [[input:ans4]] [[validation:ans4]] </li><p>[[feedback:prt4]]</p>
+            <li>\(\mathcal{P}(A \cap B) =\) [[input:ans5]] [[validation:ans5]]</li><p>[[feedback:prt5]]</p>
+            <li>\(\mathcal{P}(A \cup B) =\) [[input:ans6]] [[validation:ans6]]</li><p>[[feedback:prt6]]</p>
+        </ol>
+    </li>
+</ol>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked solution</h3>
+<ol>
+    <li>
+        <strong>Operations on Sets A and B:</strong>
+        <ol type="a">
+            <li>
+                \(A \cap B\) represents the intersection of sets \(A\) and \(B\), which includes elements common to both \(A\) and \(B\).
+                <br>
+                \(A = {@A@}\) and \(B = {@B@}\)
+                <br>
+                \(A \cap B\) = \(\{x | x \in A \text{ and } x \in B\}\)
+                <br>
+                So, \(A \cap B = {@ta1@}\).
+            </li>
+            <li>
+                \(A \cup B\) represents the union of sets \(A\) and \(B\), which includes all elements from both \(A\) and \(B\) without duplication.
+                <br>
+                \(A \cup B = \{x | x \in A \text{ or } x \in B\}\)
+                <br>
+                \(A \cup B = {@ta2@}\) because it contains all unique elements from sets \(A\) and \(B\).
+            </li>
+        </ol>
+    </li>
+    <li>
+        <strong>Power Sets of Sets \(A\) and \(B\):</strong>
+        <ol type="a">
+            <li>
+                \(\mathcal{P}(A)\) - Power set of set \(A\)
+                <br>
+                Set \(A\) has {@cardinality(A)@} elements: \(A = {@A@}\)
+                <br>
+                Power set \(\mathcal{P}(A)\) includes all subsets of \(A\):
+                <br>
+                \(\mathcal{P}(A) = {@ta3@}\)
+            </li>
+            <li>
+                \(\mathcal{P}(B)\) - Power set of set \(B\)
+                <br>
+                Set \(B\) has {@cardinality(B)@} elements: \(B = {@B@}\)
+                <br>
+                Power set \(\mathcal{P}(B)\) includes all subsets of \(B\):
+                <br>
+                \(\mathcal{P}(B) = {@ta4@}\)
+            </li>
+            <li>
+                \(\mathcal{P}(A \cap B)\) - Power set of the intersection of \(A\) and \(B\)
+                <br>
+                \(A \cap B = {@ta1@}\)
+                <br>
+                Power set \(\mathcal{P}(A \cap B)\) includes all subsets of \(A \cap B\):
+                <br>
+                \(\mathcal{P}(A \cap B) = {@ta5@}\)
+            </li>
+            <li>
+                \(P(A \cup B)\) - Power set of the union of \(A\) and \(B\)
+                <br>
+                \(A \cup B = {@ta2@}\)
+                <br>
+                Power set \(\mathcal{P}(A \cup B)\) includes all subsets of \(A \cup B\):
+                <br>
+                \(\mathcal{P}(A \cup B) = {@ta6@}\)
+            </li>
+        </ol>
+    </li>
+</ol>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>/* Define sets A and B */ 
+a:rand_with_step(-10,20,1);
+b:rand(10)+1;
+c:rand_with_prohib(-10,20,[a,b]);
+d:rand_with_prohib(-10,20,[a,b,c]);
+set_a:{a,b,c};
+set_b:{b,c};
+set_c:{a,b};
+set_d:{a,b,d};
+A:rand([set_a,set_b]);
+B:rand([set_c,set_d]);
+
+/* Intersection of sets A and B */ 
+intersection_AB: intersection(A, B);
+/* Union of sets A and B */ 
+union_AB: union(A, B); 
+/* Power set of set A */ 
+power_set_A: powerset(A); 
+/* Power set of set B */ 
+power_set_B: powerset(B); 
+/* Power set of the intersection of A and B */ 
+intersection_power_set: powerset(intersection_AB); 
+/* Power set of the union of A and B */
+union_power_set: powerset(union_AB); 
+
+/*Model answers*/
+ta1:intersection_AB;
+ta2:union_AB;
+ta3:power_set_A;
+ta4:power_set_B;
+ta5:intersection_power_set;
+ta6:union_power_set;</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<ol>
+    <li>
+        <ol type="a">
+            <li>
+              \(A = {@A@}\) and \(B = {@B@}\)
+                So, \(A \cap B = {@ta1@}\).
+            </li>
+            <li>
+                \(A \cup B = {@ta2@}\) 
+            </li>
+        </ol>
+    </li>
+    <li>
+        <ol type="a">
+            <li>
+                \(\mathcal{P}(A) = {@ta3@}\)
+            </li>
+            <li>
+                \(\mathcal{P}(B) = {@ta4@}\)
+            </li>
+            <li>
+                \(\mathcal{P}(A \cap B) = {@ta5@}\)
+            </li>
+            <li>
+
+                \(\mathcal{P}(A \cup B) = {@ta6@}\)
+            </li>
+        </ol>
+    </li>
+</ol>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Godfrey Wabwire</p>
+<p id="concept">a design document, not public (its link removed by STACKER, 2026-11-27)</p>
+<p id="reviewer"> Nixson Kiplagat</p>
+<p id="reviewer"> 2</p>
+<p id="description">Example of whether the power set distributes over union and intersection using small sets of integers</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i> Your answer is partially correct.</span>]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta1</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint>{element 1, element 2, . . . }</syntaxhint>
+      <syntaxattribute>1</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>ta2</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint>{element 1, element 2, . . . }</syntaxhint>
+      <syntaxattribute>1</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>algebraic</type>
+      <tans>ta3</tans>
+      <boxsize>20</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint>{element 1, element 2, . . . }</syntaxhint>
+      <syntaxattribute>1</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans4</name>
+      <type>algebraic</type>
+      <tans>ta4</tans>
+      <boxsize>20</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint>{element 1, element 2, . . . }</syntaxhint>
+      <syntaxattribute>1</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans5</name>
+      <type>algebraic</type>
+      <tans>ta5</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint>{element 1, element 2, . . . }</syntaxhint>
+      <syntaxattribute>1</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans6</name>
+      <type>algebraic</type>
+      <tans>ta6</tans>
+      <boxsize>40</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint>{element 1, element 2,element 3, element 4,element 5, element 6, . . . }</syntaxhint>
+      <syntaxattribute>1</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>Sets</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>Sets</answertest>
+        <sans>ans2</sans>
+        <tans>ta2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>Sets</answertest>
+        <sans>ans3</sans>
+        <tans>ta3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt4</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>Sets</answertest>
+        <sans>ans4</sans>
+        <tans>ta4</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt4-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt5</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>Sets</answertest>
+        <sans>ans5</sans>
+        <tans>ta5</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt5-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt5-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt6</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>Sets</answertest>
+        <sans>ans6</sans>
+        <tans>ta6</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt6-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt6-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>123560130</deployedseed>
+    <deployedseed>2131084841</deployedseed>
+    <deployedseed>2110540667</deployedseed>
+    <deployedseed>1951965048</deployedseed>
+    <deployedseed>549287712</deployedseed>
+    <deployedseed>1849565838</deployedseed>
+    <deployedseed>620167329</deployedseed>
+    <deployedseed>524132895</deployedseed>
+    <deployedseed>1559340766</deployedseed>
+    <deployedseed>787800809</deployedseed>
+    <deployedseed>273361916</deployedseed>
+    <deployedseed>1985165584</deployedseed>
+    <deployedseed>689487063</deployedseed>
+    <deployedseed>1547769342</deployedseed>
+    <deployedseed>842275364</deployedseed>
+    <deployedseed>1220337165</deployedseed>
+    <deployedseed>1547466719</deployedseed>
+    <deployedseed>1925939684</deployedseed>
+    <deployedseed>2038902294</deployedseed>
+    <deployedseed>604592472</deployedseed>
+    <deployedseed>1182648016</deployedseed>
+    <deployedseed>537693519</deployedseed>
+    <deployedseed>1006077484</deployedseed>
+    <deployedseed>483495213</deployedseed>
+    <deployedseed>533089999</deployedseed>
+    <deployedseed>1566407304</deployedseed>
+    <deployedseed>206357650</deployedseed>
+    <deployedseed>1747090040</deployedseed>
+    <deployedseed>963213430</deployedseed>
+    <deployedseed>1506587663</deployedseed>
+    <deployedseed>978309865</deployedseed>
+    <deployedseed>872663436</deployedseed>
+    <deployedseed>2029916989</deployedseed>
+    <deployedseed>1250438751</deployedseed>
+    <deployedseed>185186259</deployedseed>
+    <deployedseed>684089848</deployedseed>
+    <deployedseed>1979213011</deployedseed>
+    <deployedseed>714508974</deployedseed>
+    <deployedseed>1585246148</deployedseed>
+    <deployedseed>311531538</deployedseed>
+    <deployedseed>1985176413</deployedseed>
+    <deployedseed>845478202</deployedseed>
+    <deployedseed>1588442659</deployedseed>
+    <deployedseed>275936705</deployedseed>
+    <deployedseed>75518886</deployedseed>
+    <deployedseed>41048456</deployedseed>
+    <deployedseed>1921286354</deployedseed>
+    <deployedseed>1220133165</deployedseed>
+    <deployedseed>37248705</deployedseed>
+    <deployedseed>1629323851</deployedseed>
+    <deployedseed>1850350131</deployedseed>
+    <deployedseed>442281505</deployedseed>
+    <deployedseed>1897511933</deployedseed>
+    <deployedseed>1955084107</deployedseed>
+    <deployedseed>660262092</deployedseed>
+    <deployedseed>481696531</deployedseed>
+    <deployedseed>1550414528</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>ta3</value>
+      </testinput>
+      <testinput>
+        <name>ans4</name>
+        <value>ta4</value>
+      </testinput>
+      <testinput>
+        <name>ans5</name>
+        <value>ta5</value>
+      </testinput>
+      <testinput>
+        <name>ans6</name>
+        <value>ta6</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt4</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt4-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt5</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt5-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt6</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt6-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

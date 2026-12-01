@@ -1,0 +1,409 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Solving Simultaneous Equations Using Substitution and Quadratic Equation</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Solve these simultaneous equations using the steps below</p>
+
+<p style="margin-left: 30px">\(\begin{align*}
+&{@Eqn1@} \quad &(1) \\
+&{@Eqn2@} \quad &(2)
+\end{align*}\)</p>
+
+<p>(a) Substitute equation \((2)\) into equation \((1)\)  to obtain a quadratic equation in \(x\) only. We will call this equation \((3)\).</p>
+<p style="margin-left: 30px">[[input:ans1]] \(\quad (3)\) [[validation:ans1]]</p>
+<p>[[feedback:prt1]]</p>
+
+<br>
+
+<p>(b) Solve the quadratic.</p>
+<p style="margin-left: 30px">\(x = \) [[input:ans2]] [[validation:ans2]] or \(x = \) [[input:ans3]] [[validation:ans3]]</p>
+<p>[[feedback:prt2]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p>We are given the equations,</p>
+<p style="margin-left: 30px">\(\begin{align*}
+y &= x^2 + {@bb@} x + {@cc@} \quad &(1) \\
+y &= x + {@cc@} \quad &(2) 
+\end{align*}\)</p>
+
+<br>
+
+<p>(a) Substituting equation \((2)\) into equation \((1)\)</p>
+<p style="margin-left: 30px">\(x^2 + {@bb@} x + {@cc@} = x + {@cc@}\)</p>
+<p style="margin-left: 30px">\({@Eqn3@}\)</p>
+
+<br>
+
+<p>(b) We now solve \({@Eqn3@}\) for \(x\).</p>
+<p>Writing equation in factored form, so we can set each factor to zero and solve for \(x\),</p>
+<p style="margin-left: 30px"> \(x(x + {@bb-1@}) = 0 \)</p>
+<p style="margin-left: 30px">\( x = 0, \quad x + {@bb-1@}=0 \)
+<p>So the solutions are,</p>
+<p style="margin-left: 30px"> \( \quad x = 0 \) </p>
+<p style="margin-left: 30px"> \( \quad x = {@-(bb-1)@} \) </p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>bb:rand(5)+3;
+cc:rand(8)+2;
+Eqn1:y=x^2+bb*x+cc;
+Eqn2:y=x+cc;
+Eqn3:x^2+(bb-1)*x=0;
+Eqn4: x^2+bb*x+cc=x+cc;
+Eqn5:x*(x+(bb-1))=0;
+
+WrongEqn:x^2+(bb+1)*x=0;
+Solnx1:0;
+Solnx2:1-bb;</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>\({@Eqn1@} \quad (1)\)</p>
+<p>\({@Eqn2@} \quad (2)\)</p>
+<p>The quadratic equation just with \(x\) only:</p>
+<p style="margin-left: 30px">\({@Eqn3@}\)</p>
+<p>Solving the quadratic we get;</p>
+<p style="margin-left: 30px">\(x = {@Solnx1@}\) or \(x ={@Solnx2@} \)</p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Nixson Kiplagat</p>
+<p id="concept">N/A</p>
+<p id="reviewer">Emmaculate Odhiambo</p>
+<p id="reviewer"></p>
+<p id="description">This question involves solving a system of simultaneous equations by substituting one equation into the other and then solving the resulting quadratic equation for the variable x.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>Eqn3</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>1</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>Solnx1</tans>
+      <boxsize>4</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>algebraic</type>
+      <tans>Solnx2</tans>
+      <boxsize>4</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the correct answer */
+/*Node 2: Checks for the correct answer with the wrong sign*/</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>Eqn3</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Checks for the correct answer with the wrong sign</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>WrongEqn</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Remember to change the sign when you move the \(x\) to the left hand side.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the correct answer*/
+Setta:{Solnx1,Solnx2};
+SetSans:{ans2,ans3};
+
+/*Node 2: Checks for one consistent answer with incorrect part (a)*/
+sol: solve(ans1,x); 
+FTsol1: rhs(sol[1]);
+FTsol2:rhs(sol[2]);
+FTSols:{FTsol1,FTsol2};
+
+/*Node 3: Checks if one of the student answers is correct*/
+somecorrect: if ans1=Eqn3 and cardinality(intersect(Setta,SetSans))=1 then 1 else 0;
+
+/*Node 4: Checks if one of the student answers is correct*/
+someconsist: if cardinality(intersect(FTSols,SetSans))=1 then 1 else 0;</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct answer</description>
+        <answertest>Sets</answertest>
+        <sans>SetSans</sans>
+        <tans>Setta</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Checks for one consistent answer with incorrect part (a)</description>
+        <answertest>Sets</answertest>
+        <sans>SetSans</sans>
+        <tans>FTSols</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>The answers you have given are not the correct solutions to the system of equations given.
+<br>However, you have correctly solved the equation that you gave in part (a).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt2-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Checks if one of the student answers is correct</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>somecorrect</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Your answer \(x = {@listify(intersect(Setta,SetSans))[1]@}\) is correct.
+<br>However, your other answer, \(x = {@listify(setdifference(Setta,SetSans))[1]@}\) does not solve the quadratic that you have determined in part (a).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>prt2-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description>Checks if one of the student answers is consistent</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>someconsist</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>The answers you have given are not the correct solutions to the system of equations given.
+<br>However, you answer \(x = {@listify(intersect(FTSols,SetSans))[1]@}\) is a correct solution to the equation that you gave in part (a).
+<br>Your other answer, \(x = {@listify(setdifference(FTSols,SetSans))[1]@}\) is not a solution to this equation.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1285933081</deployedseed>
+    <deployedseed>1821681354</deployedseed>
+    <deployedseed>520276151</deployedseed>
+    <deployedseed>682950101</deployedseed>
+    <deployedseed>471844744</deployedseed>
+    <deployedseed>375479066</deployedseed>
+    <deployedseed>653011805</deployedseed>
+    <deployedseed>769537850</deployedseed>
+    <deployedseed>818360921</deployedseed>
+    <deployedseed>1499151237</deployedseed>
+    <deployedseed>2014939353</deployedseed>
+    <deployedseed>358987860</deployedseed>
+    <deployedseed>235740473</deployedseed>
+    <deployedseed>896181565</deployedseed>
+    <deployedseed>1222850200</deployedseed>
+    <deployedseed>554102881</deployedseed>
+    <deployedseed>1185010659</deployedseed>
+    <deployedseed>886374863</deployedseed>
+    <deployedseed>587207652</deployedseed>
+    <deployedseed>1527137593</deployedseed>
+    <deployedseed>1790157068</deployedseed>
+    <deployedseed>254960351</deployedseed>
+    <deployedseed>402921203</deployedseed>
+    <deployedseed>1654984674</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Test case assuming the teacher's input gets full marks.</description>
+      <testinput>
+        <name>ans1</name>
+        <value>Eqn3</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>Solnx1</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>Solnx2</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <tags>
+      <tag><text>Bridging</text>
+</tag>
+      <tag><text>Bridging Week 2</text>
+</tag>
+    </tags>
+  </question>
+</quiz>

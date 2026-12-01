@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>AlgMap-12.1</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Solve the following equations to find the values of \(x\) and \(y\) </p>
+
+<p> \[{@sysl[1,1]@}={@sysr[1,1]@}\] </p> 
+
+<p>\[{@sysl[2,1]@}={@sysr[2,1]@}\] </p> 
+
+<p>\({@B@}=\) [[input:ans]] [[validation:ans]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>We will solve this system of equations by elimination. To do so, we need to ensure that the coefficients of either \(x\) or \(y\) are the same in both equations.</p>
+
+[[ if test='same_coeff_x' ]]
+<p>In this case, the coefficients of \(x\) are the same so we will eliminate \(x\) from the system by subtracting the equations and simplifying:</p>
+
+<p>\( ({@sysl[1,1]@}) - ({@sysl[2,1]@}) = {@sysr[1,1]@} - {@sysr[2,1]@} \)</p>
+
+<p>\( {@sysl[1,1] - sysl[2,1]@} = {@sysr[1,1] - sysr[2,1]@} \)</p>
+
+[[ if test='simp_needed_y' ]]
+<p>And so, \(y = {@ta[2][1]@}\)</p>
+[[/ if]]
+
+<p>Substituting this value into the first equation gives us:</p>
+
+<p>\( {@ev(sysl[1,1],y=ta[2][1])@} = {@sysr[1,1]@}\)</p>
+
+<p>And so \(x = {@ta[1][1]@}\)</p>
+
+[[/ if]]
+
+
+
+
+[[ if test='same_coeff_y' ]]
+<p>In this case, the coefficients of \(y\) are the same so we will eliminate \(y\) from the system by subtracting the equations and simplifying:</p>
+
+<p>\( ({@sysl[1,1]@}) - ({@sysl[2,1]@}) = {@sysr[1,1]@} - {@sysr[2,1]@} \)</p>
+
+<p>\( {@sysl[1,1] - sysl[2,1]@} = {@sysr[1,1] - sysr[2,1]@} \)</p>
+
+[[ if test='simp_needed_x' ]]
+<p>And so, \(x = {@ta[2][1]@}\)</p>
+[[/ if]]
+
+<p>Substituting this value into the first equation gives us:</p>
+
+<p>\( {@ev(sysl[1,1],x=ta[1][1])@} = {@sysr[1,1]@}\)</p>
+
+<p>And so \(y = {@ta[2][1]@}\)</p>
+
+[[/ if]]
+
+
+
+
+
+[[ if test='same_coeff_none' ]]
+
+<p>In this case, the coefficients of \(x\) and \(y\) the two equations are different so we will eliminate \(x\) from the system by multiplying each equation by a relevant constant, subtracting the equations and simplifying:</p>
+
+<p>Multiplying \( {@sysl[1,1]@} = {@sysr[1,1]@} \) by \({@coeff(sysl[2,1],x)@}\) gives us \( {@expand(coeff(sysl[2,1],x)*sysl[1,1]) = coeff(sysl[2,1],x)*sysr[1,1]@} \).</p>
+
+<p>Multiplying \( {@sysl[2,1]@} = {@sysr[2,1]@} \) by \({@coeff(sysl[1,1],x)@}\) gives us \( {@expand(coeff(sysl[1,1],x)*sysl[2,1]) = coeff(sysl[1,1],x)*sysr[2,1]@} \).</p>
+
+<p>Subtracting the equations, simplifying and solving gives us:</p>
+
+<p>\( ({@expand(coeff(sysl[2,1],x)*sysl[1,1])@}) - ({@expand(coeff(sysl[1,1],x)*sysl[2,1])@}) = {@coeff(sysl[2,1],x)*sysr[1,1]@} - {@coeff(sysl[1,1],x)*sysr[2,1]@} \)</p>
+
+<p>\( {@expand(coeff(sysl[2,1],x)*sysl[1,1]) - expand(coeff(sysl[1,1],x)*sysl[2,1])@} = {@coeff(sysl[2,1],x)*sysr[1,1] - coeff(sysl[1,1],x)*sysr[2,1]@} \)</p>
+
+<p>\( y = {@ta[2][1]@}\)</p>
+
+<p>Substituting this value into the first equation gives us:</p>
+
+<p>\( {@ev(sysl[1,1],y=ta[2][1])@} = {@sysr[1,1]@}\)</p>
+
+<p>And so \(x = {@ta[1][1]@}\)</p>
+
+[[/ if]]]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2022071300</text>
+    </stackversion>
+    <questionvariables>
+      <text>A:rand(matrix([1,2],[3,4]))+matrix([2,2],[2,2]);
+for i:1 while (determinant(A) = 0) do A:rand(matrix([1,2],[3,4]))+matrix([2,2],[2,2]);
+B:matrix([x],[y]);
+sysl:A.B;
+ta:rand(matrix([3],[3]))+matrix([1],[1]);
+sysr:A.ta;
+ans_sub_0_0:1;
+ans_sub_1_0:3;
+same_coeff_y:if A[1][2] = A[2][2] then true else false; 
+same_coeff_x:if A[1][1] = A[2][1] then true else false;
+same_coeff_none:if (same_coeff_y = false and same_coeff_x = false) then true else false;
+simp_needed_y:if is(notequal(coeff(sysl[1,1] - sysl[2,1],y),1)) then true else false;
+simp_needed_x:if is(notequal(coeff(sysl[1,1] - sysl[2,1],x),1)) then true else false;</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text><![CDATA[<p>[[feedback:prt1]]</p>]]></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text>{@sysl=sysr@}, {@B=ta@}.</text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans</name>
+      <type>matrix</type>
+      <tans>ta</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>1</requirelowestterms>
+      <checkanswertype>1</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans</sans>
+        <tans>ta</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>1-0-T </trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>1-0-F </falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>145211099</deployedseed>
+    <deployedseed>337071643</deployedseed>
+    <deployedseed>572661329</deployedseed>
+    <deployedseed>266378127</deployedseed>
+    <deployedseed>1696621630</deployedseed>
+    <deployedseed>499639064</deployedseed>
+    <deployedseed>2078211361</deployedseed>
+    <deployedseed>1045856953</deployedseed>
+    <deployedseed>1354413522</deployedseed>
+    <deployedseed>580139814</deployedseed>
+    <deployedseed>1801337831</deployedseed>
+    <deployedseed>1158620090</deployedseed>
+    <deployedseed>819339550</deployedseed>
+    <deployedseed>892006509</deployedseed>
+    <deployedseed>2045980330</deployedseed>
+    <deployedseed>1279018978</deployedseed>
+    <deployedseed>1225701385</deployedseed>
+    <deployedseed>489904459</deployedseed>
+    <deployedseed>1242465103</deployedseed>
+    <deployedseed>846036793</deployedseed>
+    <deployedseed>1349004341</deployedseed>
+    <deployedseed>1324838381</deployedseed>
+    <deployedseed>1656349235</deployedseed>
+    <deployedseed>910363832</deployedseed>
+    <deployedseed>1170884859</deployedseed>
+    <deployedseed>169396018</deployedseed>
+    <deployedseed>1573876981</deployedseed>
+    <deployedseed>2144184611</deployedseed>
+    <deployedseed>723869565</deployedseed>
+    <deployedseed>762446053</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans</name>
+        <value>expand(ta)</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>1-0-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

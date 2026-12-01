@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Finding elements in a defined relation</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<br>Given that \(A={@A_set@}\) and \(B= {@B_set@} \), find all elements of the relation \(R\) from \(A\) to \(B\)  defined by the rule \( (a,b) \in R \Leftrightarrow {@rule@} \). 
+<br> 1. Find all elements of \(R\). 
+<br> [[input:ans1]] [[validation:ans1]] [[feedback:prt1]]
+<br> 2. State the range of \(R\).
+<br> [[input:ans2]] [[validation:ans2]] [[feedback:prt2]]]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<h3>Worked solution</h3>
+<p>Given \(A={@A_set@}\) and \(B= {@B_set@} \), we need to find all elements of the relation \(R\) from \(A\) to \(B\) defined by the rule \( (a,b) \in R \Leftrightarrow {@rule@} \) by finding all ordered pairs such that the first element (in \(A\)) is {@sol1@} than or equal to the second element (in \(B\)). </p>
+<p>In this case, we have;</p>
+<p> {@mcq_correct(ta1)[1]@}</p>
+<p>The range of a relation is the set of the second coordinates from the ordered pairs.</p>
+<p>In this case,the range of \(R\) is \( {@ta2@}\)</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[/*Defining the set A*/
+a1: rand(15);
+a2: rand_with_prohib(1,15,[a1]);
+a3: rand_with_prohib(1,15,[a1,a2]);
+A: [a1,a2,a3];
+A_set: setify(A);
+/*Defining the set B*/
+b1: rand(20);
+b2: rand_with_prohib(1,20,[b1]);
+b3:  rand_with_prohib(1,20,[b1,b2]);
+b4:  rand_with_prohib(1,20,[b1,b2,b3]);
+b5:  rand_with_prohib(1,20,[b1,b2,b3,b4]);
+B: [b1,b2,b3,b4,b5];
+B_set: setify(B);
+/*Rule 1 and 2*/
+rule1: a>=b;
+rule2: a<=b;
+rule: rand([rule1,rule2]);
+/*Find all elements of R*/
+
+coordList1: [];  /*Case a>= b*/
+for i in A do (
+for j in B do ( if (i >= j) then coordList1: append(coordList1, [[i,j]]))
+);
+coordList1:setify(coordList1);
+
+coordList2: []; /*case a<=b*/
+for i in A do (
+for j in B do ( if (i <= j) then coordList2: append(coordList2, [[i,j]]))
+);
+coordList2:setify(coordList2);
+
+coordList3: []; /*case a<=b+a*/
+for i in A do (
+for j in B do ( if (i <= j) then coordList3: append(coordList3, [[i,j+1]]))
+);
+coordList3:setify(coordList3);
+
+coordList4: []; /*case a+b<=b*/
+for i in A do (
+for j in B do ( if (i <= j) then coordList4: append(coordList4, [[i+1,j]]))
+);
+coordList4:setify(coordList4);
+
+/*Find the range of R*/
+rangeR1: [];
+for i in A do (
+for j in B do ( if (i >= j) then rangeR1: append(rangeR1, [j]))
+);
+rangeR1;
+rangeR1: setify(rangeR1);
+
+rangeR2: [];
+for i in A do (
+for j in B do ( if (i <= j) then rangeR2: append(rangeR2, [j]))
+);
+rangeR2;
+rangeR2: setify(rangeR2);
+ 
+/*Model answers*/
+ta1a: [[coordList4, false],[coordList1, true],[coordList2,false],[coordList3, false]];
+ta1b: [[coordList1, false],[coordList2, true],[coordList3,false],[coordList4, false]];
+ta1: if rule=rule1 then ta1a else ta1b;
+ta2: if rule=rule1 then rangeR1 else rangeR2;
+
+/*Worked solution*/
+sol1: if rule=rule1 then "greater" else "smaller";]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<br> All the elements of \(R\) are  {@mcq_correct(ta1)[1]@}
+<br> The range of \(R\) is  {@ta2@}
+]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Godfrey Wabwire</p>
+<p id="concept">NA</p>
+<p id="reviewer">Mary Sayuni</p>
+<p id="reviewer">[Juma Zevick]</p>
+<p id="description">Given that A and B , find all elements of the relation R from A to B defined by the rule (a,b)∈R⇔a≥b: Find all elements of R, and State the range of R .</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>radio</type>
+      <tans>ta1</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options>nonotanswered</options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>ta2</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint>{ ... }</syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1:Compares ta and sa algebraically*/</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Compares ta and sa algebraically</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>mcq_correct(ta1)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: check correct answer*/</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Compares ta and sa algebraically</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>ta2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>559644459</deployedseed>
+    <deployedseed>1995424284</deployedseed>
+    <deployedseed>1794348864</deployedseed>
+    <deployedseed>989417585</deployedseed>
+    <deployedseed>2095167985</deployedseed>
+    <deployedseed>1795359324</deployedseed>
+    <deployedseed>1516962315</deployedseed>
+    <deployedseed>1050822311</deployedseed>
+    <deployedseed>979224802</deployedseed>
+    <deployedseed>1521492521</deployedseed>
+    <deployedseed>791662183</deployedseed>
+    <deployedseed>822259626</deployedseed>
+    <deployedseed>1327896522</deployedseed>
+    <deployedseed>1417740131</deployedseed>
+    <deployedseed>1149201792</deployedseed>
+    <deployedseed>1933063381</deployedseed>
+    <deployedseed>323896866</deployedseed>
+    <deployedseed>1793589090</deployedseed>
+    <deployedseed>153638319</deployedseed>
+    <deployedseed>897039064</deployedseed>
+    <deployedseed>696685744</deployedseed>
+    <deployedseed>565545109</deployedseed>
+    <deployedseed>1708563380</deployedseed>
+    <deployedseed>1861070210</deployedseed>
+    <deployedseed>327878040</deployedseed>
+    <deployedseed>341864039</deployedseed>
+    <deployedseed>167106536</deployedseed>
+    <deployedseed>1555291723</deployedseed>
+    <deployedseed>1385807883</deployedseed>
+    <deployedseed>584277645</deployedseed>
+    <deployedseed>904615014</deployedseed>
+    <deployedseed>1146996226</deployedseed>
+    <deployedseed>687312876</deployedseed>
+    <deployedseed>1138998173</deployedseed>
+    <deployedseed>818387602</deployedseed>
+    <deployedseed>385771749</deployedseed>
+    <deployedseed>513177629</deployedseed>
+    <deployedseed>2098252353</deployedseed>
+    <deployedseed>655438706</deployedseed>
+    <deployedseed>768655010</deployedseed>
+    <deployedseed>2090763680</deployedseed>
+    <deployedseed>1186780054</deployedseed>
+    <deployedseed>1950340289</deployedseed>
+    <deployedseed>1581119439</deployedseed>
+    <deployedseed>872416160</deployedseed>
+    <deployedseed>2017737649</deployedseed>
+    <deployedseed>49492782</deployedseed>
+    <deployedseed>795573552</deployedseed>
+    <deployedseed>1745207806</deployedseed>
+    <deployedseed>138131303</deployedseed>
+    <deployedseed>804059073</deployedseed>
+    <deployedseed>1512681907</deployedseed>
+    <deployedseed>1468055958</deployedseed>
+    <deployedseed>1900983673</deployedseed>
+    <deployedseed>791342415</deployedseed>
+    <deployedseed>1414854175</deployedseed>
+    <deployedseed>209784216</deployedseed>
+    <deployedseed>1423903207</deployedseed>
+    <deployedseed>1724723193</deployedseed>
+    <deployedseed>1601909129</deployedseed>
+    <deployedseed>1365314495</deployedseed>
+    <deployedseed>68587811</deployedseed>
+    <deployedseed>474724231</deployedseed>
+    <deployedseed>1491637901</deployedseed>
+    <deployedseed>1525800342</deployedseed>
+    <deployedseed>1116617095</deployedseed>
+    <deployedseed>1619511615</deployedseed>
+    <deployedseed>1093517554</deployedseed>
+    <deployedseed>1917550605</deployedseed>
+    <deployedseed>1478455521</deployedseed>
+    <deployedseed>165160057</deployedseed>
+    <deployedseed>1668764607</deployedseed>
+    <deployedseed>339331961</deployedseed>
+    <deployedseed>1514428478</deployedseed>
+    <deployedseed>170166841</deployedseed>
+    <deployedseed>308715513</deployedseed>
+    <deployedseed>383220663</deployedseed>
+    <deployedseed>2086925467</deployedseed>
+    <deployedseed>1610088545</deployedseed>
+    <deployedseed>1689236554</deployedseed>
+    <deployedseed>1481184809</deployedseed>
+    <deployedseed>1623888144</deployedseed>
+    <deployedseed>840559990</deployedseed>
+    <deployedseed>285120940</deployedseed>
+    <deployedseed>1815040158</deployedseed>
+    <deployedseed>533496479</deployedseed>
+    <deployedseed>961983266</deployedseed>
+    <deployedseed>932342109</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>first(mcq_correct(ta1))</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

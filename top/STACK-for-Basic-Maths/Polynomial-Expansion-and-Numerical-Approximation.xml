@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Polynomial Expansion and Numerical Approximation</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>1. Expand {@fx@} up to the first four terms in increasing powers of \(x\).</p>
+<p>\({@fx@} = \)[[input:ans1]] \(+...\) [[validation:ans1]] [[feedback:prt1]]</p>
+<p>2. Use the substitution \(x = 0.001\) to approximate the value of \({@cc@}^{{@nn@}}\). Give your answer correct to five decimal places.</p>
+<p>\({@cc@}^{{@nn@}} \approx \) [[input:ans2]] (5 d.p.) [[validation:ans2]] [[feedback:prt2]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p>1. Expand {@fx@} up to the first four terms in increasing powers of \(x\).</p>
+<p>\( 
+\begin{align}
+{@fx@} & = \binom{{@nn@}}{0}\cdot 1^{{@nn@}} \cdot ({@-aa*x@})^0 + \binom{{@nn@}}{1}\cdot 1^{{@nn-1@}} \cdot ({@-aa*x@})^1 + \binom{{@nn@}}{2}\cdot 1^{{@nn-2@}} \cdot ({@-aa*x@})^2 + \binom{{@nn@}}{3}\cdot 1^{{@nn-3@}} \cdot ({@-aa*x@})^3 + \cdots \\
+& = 1\cdot 1 \cdot 1-{@nn@}\cdot 1 \cdot {@aa*x@} + {@binomial(nn,2)@}\cdot 1 \cdot {@aa^2*x^2@}-{@binomial(nn,3)@}\cdot 1 \cdot {@aa^3*x^3@}+ \cdots \\
+& = 1-{@nn*aa*x@}+{@binomial(nn,2)*aa^2*x^2@}-{@binomial(nn,3)*aa^3*x^3@} + \cdots
+\end{align}
+\)
+</p>
+<p>2. Use the substitution \(x = 0.001\) to approximate the value of \({@cc@}^{{@nn@}}\). Give your answer correct to five decimal places.</p>
+<p>\( {@fx@} = 1-{@nn*aa*x@}+{@binomial(nn,2)*aa^2*x^2@}-{@binomial(nn,3)*aa^3*x^3@}+...\)</p>
+<p>Substituting \(x = 0.001\) in the left hand side we get \((1-{@aa@}\cdot 0.001)^{{@nn@}} = {@cc@}^{{@nn@}}\).</p>
+<p>Substituting on the right hand side give us:</p>
+<p>\( 
+\begin{align} 
+1-{@nn*aa@}\cdot 0.001+{@binomial(nn,2)*aa^2@}\cdot 0.001^2-{@binomial(nn,3)*aa^3@}\cdot 0.001^3+ \cdots & = 1-{@float(nn*aa*0.001)@}+{@dispdp(float(binomial(nn,2)*aa^2*0.001^2),6)@}-{@dispdp(float(binomial(nn,3)*aa^3*0.001^3),8)@}+ \cdots \\
+& = {@ta2@}
+\end{align}
+\)
+</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>aa:rand(3)+2;
+nn:rand(12)+8;
+ins:1-aa*x;
+fx:ins^nn;
+bb:aa/1000;
+cc:float(1-bb);
+ta1:1-nn*aa*x+nn*(nn-1)/2*(aa*x)^2-nn*(nn-1)*(nn-2)/6*(aa*x)^3;
+ta2:float(round(ev(ta1,x=0.001)*100000)/100000);</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>1. Expand {@fx@} up to the first four terms in increasing powers of \(x\).</p>
+<p>\({@fx@} ={@ta1@} \)</p>
+<p>\({@cc@}^{{@nn@}} \approx  {@ta2@} \) (5 d.p.) </p>
+]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Nixson Kiplagat</p>
+<p id="concept"></p>
+<p id="reviewer">Emmaculate Odhiambo</p>
+<p id="reviewer">Wastalas Motognon</p>
+<p id="description">The question focuses on rationalizing denominators of  given functions</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta1</tans>
+      <boxsize>20</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>ta2</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>incdecans2:float(ev(ta1,x=0.001));
+consans2:float(round(ev(ans1,x=0.001)*100000)/100000);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>ta2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>checks if the answer when x=0.001</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans2</sans>
+        <tans>incdecans2</tans>
+        <testoptions>0.000001</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Your answer is correct but not given to 5 decimal places.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt2-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>checks if the answer is constant</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>consans2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Your answer is incorrect but is consistent with your previous answers.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1624834430</deployedseed>
+    <deployedseed>1851116803</deployedseed>
+    <deployedseed>2112490270</deployedseed>
+    <deployedseed>1567466515</deployedseed>
+    <deployedseed>1589886127</deployedseed>
+    <deployedseed>808182318</deployedseed>
+    <deployedseed>816747032</deployedseed>
+    <deployedseed>1900557908</deployedseed>
+    <deployedseed>133949154</deployedseed>
+    <deployedseed>521444319</deployedseed>
+    <deployedseed>649383431</deployedseed>
+    <deployedseed>1800852937</deployedseed>
+    <deployedseed>245689662</deployedseed>
+    <deployedseed>949633675</deployedseed>
+    <deployedseed>1294981398</deployedseed>
+    <deployedseed>893269294</deployedseed>
+    <deployedseed>2099885217</deployedseed>
+    <deployedseed>1428919402</deployedseed>
+    <deployedseed>1421862018</deployedseed>
+    <deployedseed>862510852</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

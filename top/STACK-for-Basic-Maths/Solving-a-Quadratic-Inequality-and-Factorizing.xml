@@ -1,0 +1,597 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Solving a Quadratic Inequality and Factorizing</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p> The goal of this question is to solve the following quadratic inequality \({@quest@} > 0\).</p>
+
+<br>
+
+<p>(a) Factorise \( {@quest@}\).</p>
+<p>[[input:ans5]] [[validation:ans5]]</p>
+<p>[[feedback:prt5]]</p>
+
+<br>
+
+<p>(b) Now solve the inequality.</p>
+<p>[[input:ans3]] [[validation:ans3]] or [[input:ans4]] [[validation:ans4]]</p>
+<p>[[feedback:prt2]] </p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<h3>Worked solution</h3>
+<p>(a) To factorize the quadratic expression, we need to find two numbers that multiply to give {@c0@} and sum to {@c1@}. 
+<br>These are {@-a1@} and {@-b1@}, so the solution is:</p>  
+<p>\({@quest@} = {@ta1_ta2@}\)</p>
+
+<br>
+
+<p>(b)The solution to the inequality \({@ta1_ta2@} >0\) is {@ta3@} or {@ta4@}.</p>
+<p> Here is the graph that corresponds to the quadratic inequality. Note that the solution to the inequality is the region (highlighted in red) where the graph is above the \(x\)-axis.</p>
+
+<p>{@plot(
+  [
+    ta1_ta2,
+    [discrete,[[a1 -5,0],[a1,0]]],
+    [discrete,[[a1 -5,0.1],[a1,0.1]]],
+    [discrete,[[a1 -5,-0.1],[a1,-0.1]]],
+    [discrete,[[b1,0],[b1 +5,0]]],
+    [discrete,[[b1,0.1],[b1  +5,0.1]]],
+    [discrete,[[b1,-0.1],[b1 +5,-0.1]]]
+  ],
+  [x,a1 -5,b1 +5], 
+  [box, false],
+  [yx_ratio, 1],
+  [xtics, a1 -5, 1, b1 + 5],
+  grid2d,
+  [color,blue,red,red,red,red,red,red]
+)@}</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[a1:rand_with_prohib(-6,4,[0]);
+b1:rand_with_prohib(a1+1,6,[-a1,0]);
+
+quest:expand((x-a1)*(x-b1));
+
+ta1_ta2:(x-a1)*(x-b1);
+
+ta3:x<a1;
+ta4:x>b1;
+
+
+
+/*--------------------------------------------------------------------------------------------*/
+/*Define function S(n) that given a number n, returns the string "+n" if positive (or zero) and "-n" if negative, if n=+1 or -1 it returns + or - respectively*/
+
+S(n):= block([], if (n=1) then return("+") elseif (n=-1) then return("-") elseif (n>=0) then return(vconcat("+", abs(n)))  else  return(vconcat("-", abs(n))));
+
+/*Define function S1(n) that given a number n, returns the string "+n" if positive (or zero) and "-n" if negative (1 and -1 are treated as the other numbers)*/
+
+S1(n):= block([], if (n>=0) then return(vconcat("+", abs(n)))  else  return(vconcat("-", abs(n))));
+
+/*Define function SP(n) that given a number n, returns the string "n" if positive (or zero) and "(-n)" if negative*/
+
+SP(n):= block([], if (n>=0) then return(n)  else  return(vconcat("(-", abs(n), ")")));
+
+/*----------------------------------------------------------------------------------------------------*/
+/*wrong factorisations*/
+wr_sign_1:(x+a1)*(x-b1);
+wr_sign_2:(x-a1)*(x+b1);
+wr_sign_12:(x+a1)*(x+b1);
+
+/*coefficients of quadratic*/
+c1:coeff(quest,x,1);
+c0:coeff(quest,x,0);
+
+
+set_sols:{ta3,ta4}; /*set of solutions for ans3 and ans4*/
+set_student_sol: {ta3,ta4};
+
+]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>Factorize \({@quest@}: {@ta1_ta2@} \)</p>
+<p>Solutions to \({@quest@}>0: {@ta3@}\)  or  \({@ta4@}\)</p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Emmaculate Odhiambo </p>
+<p id="concept">N/A</p>
+<p id="reviewer">Mary</p>
+<p id="reviewer">Juma Zevick</p>
+<p id="description">This question involves solving a quadratic inequality and factorizing it, leading to two possible solutions.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans3</name>
+      <type>algebraic</type>
+      <tans>ta3</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>1</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans4</name>
+      <type>algebraic</type>
+      <tans>ta4</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>1</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans5</name>
+      <type>algebraic</type>
+      <tans>ta1_ta2</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>1</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>1</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text><![CDATA[/*carrying mistake from part a*/
+s_roots: solve(ans5=0,x);
+mm: multiplicities[1];
+s_root_1:rhs(s_roots[1]);
+s_root_2:if mm=1 then rhs(s_roots[2]) else s_root_1;
+left_x: if s_root_1<s_root_2 then s_root_1 else s_root_2;
+right_x: if s_root_1<s_root_2 then s_root_2 else s_root_1;
+
+/*coefficient of quadratic term*/
+sa_c2:coeff(expand(ans5),x,2);
+set_consistent_answer: if sa_c2>0 then set(x<left_x, x>right_x) else set(x>left_x, x<right_x) 
+
+
+
+/*inequalities wrong  way round*/
+set_wr_ineq:set(x<b1,x>a1);
+
+/*inequalities wrong  sign*/
+set_wr_sign:if abs(a1)<abs(b1) then set(x<-a1,x>b1) else set(x<a1,x>-b1);]]></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>set_student_sol</sans>
+        <tans>set_sols</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description></description>
+        <answertest>Sets</answertest>
+        <sans>set_student_sol</sans>
+        <tans>set_wr_ineq</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You have inverted the signs of the inequalities!</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>4</falsenextnode>
+        <falseanswernote>prt2-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description></description>
+        <answertest>Sets</answertest>
+        <sans>set_student_sol</sans>
+        <tans>set_consistent_answer</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Your answer correctly follows from your factorisation in part (a).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt2-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>4</name>
+        <description></description>
+        <answertest>Sets</answertest>
+        <sans>set_student_sol</sans>
+        <tans>set_wr_sign</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-5-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Only one of your ranges is correct!</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-5-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt5</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer is equally commutatively</description>
+        <answertest>EqualComAss</answertest>
+        <sans>ans5</sans>
+        <tans>ta1_ta2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>6</truenextnode>
+        <trueanswernote>prt5-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You have factorised correctly!</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt5-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>You have not factorised correctly!</p>]]></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Checks for correct answer is algequiv</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans5</sans>
+        <tans>(x-a)*(x+b)</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>-</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>6</truenextnode>
+        <trueanswernote>prt5-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You have just entered \( (x+a)  (x+b) \)!</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt5-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>not factorised the inequailty</description>
+        <answertest>EqualComAss</answertest>
+        <sans>ans5</sans>
+        <tans>quest</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>6</truenextnode>
+        <trueanswernote>prt5-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Actually, you have not factorised the inequailty at all!</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>prt5-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description>wrong sign in your factorisation</description>
+        <answertest>EqualComAss</answertest>
+        <sans>ans5</sans>
+        <tans>wr_sign_1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.2</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>6</truenextnode>
+        <trueanswernote>prt5-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>There is a wrong sign in your factorisation! It should be </p>
+<p>{@ta1_ta2@}</p>
+<p>rather than</p>
+<p>{@ans5@}.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>4</falsenextnode>
+        <falseanswernote>prt5-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>4</name>
+        <description>wrong sign in factorisation</description>
+        <answertest>EqualComAss</answertest>
+        <sans>ans5</sans>
+        <tans>wr_sign_2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.2</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>6</truenextnode>
+        <trueanswernote>prt5-5-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>There is a wrong sign in your factorisation! It should be </p>
+<p>\({@ta1_ta2@}\)</p>
+<p>rather than</p>
+<p>{@ans5@}.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>5</falsenextnode>
+        <falseanswernote>prt5-5-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>5</name>
+        <description>wrong sign in factorisation</description>
+        <answertest>EqualComAss</answertest>
+        <sans>ans5</sans>
+        <tans>wr_sign_12</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.2</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>6</truenextnode>
+        <trueanswernote>prt5-6-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>The signs in your factorisation are wrong! It should be </p>
+<p>\({@ta1_ta2@}\)</p>
+<p>rather than</p>
+<p>{@ans5@}.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>6</falsenextnode>
+        <falseanswernote>prt5-6-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>6</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>1</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt5-7-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt5-7-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>943185522</deployedseed>
+    <deployedseed>1116973185</deployedseed>
+    <deployedseed>1331781846</deployedseed>
+    <deployedseed>1395645274</deployedseed>
+    <deployedseed>441532171</deployedseed>
+    <deployedseed>18885242</deployedseed>
+    <deployedseed>1257873370</deployedseed>
+    <deployedseed>1574622727</deployedseed>
+    <deployedseed>1270367718</deployedseed>
+    <deployedseed>1885607913</deployedseed>
+    <deployedseed>533356438</deployedseed>
+    <deployedseed>799233358</deployedseed>
+    <deployedseed>1614255036</deployedseed>
+    <deployedseed>827997614</deployedseed>
+    <deployedseed>136474800</deployedseed>
+    <deployedseed>822651772</deployedseed>
+    <deployedseed>386232237</deployedseed>
+    <deployedseed>894411602</deployedseed>
+    <deployedseed>1391655846</deployedseed>
+    <deployedseed>1989147809</deployedseed>
+    <deployedseed>1185865588</deployedseed>
+    <deployedseed>155653614</deployedseed>
+    <deployedseed>2085198012</deployedseed>
+    <deployedseed>791412902</deployedseed>
+    <deployedseed>1842690818</deployedseed>
+    <deployedseed>1899420884</deployedseed>
+    <deployedseed>1289047668</deployedseed>
+    <deployedseed>641038664</deployedseed>
+    <deployedseed>430460673</deployedseed>
+    <deployedseed>288416926</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans3</name>
+        <value>ta3</value>
+      </testinput>
+      <testinput>
+        <name>ans4</name>
+        <value>ta4</value>
+      </testinput>
+      <testinput>
+        <name>ans5</name>
+        <value>ta1_ta2</value>
+      </testinput>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt5</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt5-7-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>2</testcase>
+      <description></description>
+      <testinput>
+        <name>ans3</name>
+        <value>1</value>
+      </testinput>
+      <testinput>
+        <name>ans4</name>
+        <value>1</value>
+      </testinput>
+      <testinput>
+        <name>ans5</name>
+        <value>wr_sign_12</value>
+      </testinput>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt5</name>
+        <expectedscore>0.2000000</expectedscore>
+        <expectedpenalty></expectedpenalty>
+        <expectedanswernote>prt5-7-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Expanding product of two quadratic terms</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Expand following expression and simplify the result.</p>
+
+<br>
+
+<p hidden>{@simp:false;@}</p>
+<p style="margin-left:30px">\({@expr1@} =\) [[input:ans1]] [[validation:ans1]]</p>
+<p hidden>{@simp:true;@}</p>
+<p>[[feedback:prt1]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked solution:</h3>
+
+<p>We multiply each term in the first bracket by each term in the second bracket and then collect together the terms in the same variable.</p>
+<p hidden>{@simp:false;@}</p>
+<p style="margin-left:30px">\(\begin{align*}
+{@expr1@} &= {@line1@} \\
+&= {@ta1@}
+\end{align*}\)</p>
+<p hidden>{@simp:true;@}</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>/* ---------- Randomization */
+
+/* randomise whether the question has two variables or one */
+no_vars: rand(2)+1;
+/* randomise the variables for the question */
+var: if no_vars=1 then rand([a,b,c,u,v,w,x,y,z]) 
+    else if no_vars=2 then rand([[a,b], [p,q], [s,t], [u,v], [x,y]]);
+
+/* randomise the order of the terms in the brackets */
+var_ord: if no_vars=1 then append(random_permutation([var^2,var,1]), random_permutation([var^2,var,1])) 
+    else if no_vars=2 then append(random_permutation([var[1],var[2],1]), random_permutation([var[1],var[2],1]));
+
+/* randomise the coefficients of terms in the expression */
+coeff1:rand(8)+1;
+coeff2:rand_with_prohib(-8,8,[0,coeff1]);
+coeff3:rand_with_prohib(-8,8,[0,coeff1,coeff2]);
+coeff4:rand(8)+1;
+coeff5:rand_with_prohib(-8,8,[0,coeff4]);
+coeff6:rand_with_prohib(-8,8,[0,coeff4,coeff5]);
+
+/* generate the expression */
+expr1a:coeff1*var_ord[1];
+expr1b:coeff2*var_ord[2];
+expr1c:coeff3*var_ord[3];
+expr1d:coeff4*var_ord[4];
+expr1e:coeff5*var_ord[5];
+expr1f:coeff6*var_ord[6];
+
+simp:false;
+expr1: (expr1a + expr1b + expr1c)*(expr1d + expr1e + expr1f);
+simp:true;
+ta1:ev(expand(expr1),simp);
+
+/* ---------- Worked solution */
+simp:false;
+line1: ev(expr1a*expr1d,simp) + ev(expr1a*expr1e,simp) + ev(expr1a*expr1f,simp) 
+    + ev(expr1b*expr1d,simp) + ev(expr1b*expr1e,simp) + ev(expr1b*expr1f,simp) 
+    + ev(expr1c*expr1d,simp) + ev(expr1c*expr1e,simp) + ev(expr1c*expr1f,simp);
+simp:true;</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>Expand following expression and simplify the result.</p>
+<p>\({@expr1@} = {@ta1@}\)</p>]]></text>
+    </questionnote>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="author">Dan Kelly</p>
+<p id="concept">a design document, not public (its link removed by STACKER, 2026-11-27)</p>
+<p id="reviewer">Emmaculate Odhiambo</p>
+<p id="reviewer">Wastalas Motognon</p>
+<p id="description">Expanding the multiplication of two quadratic terms or a similar expression involving two different variables</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta1</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>check correct answer</description>
+        <answertest>EqualComAss</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>chekc for correct answer unsimplified</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>The answer you have given is equal to the expression provided.
+<br>However, you have not provided the answer in the correct form.</p>
+<p>Ensure that you multiply out all of the brackets in the expression, and that you collect together any like terms in the resulting expansion.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1632350014</deployedseed>
+    <deployedseed>499931366</deployedseed>
+    <deployedseed>193292886</deployedseed>
+    <deployedseed>45272240</deployedseed>
+    <deployedseed>758942888</deployedseed>
+    <deployedseed>575749501</deployedseed>
+    <deployedseed>1050527616</deployedseed>
+    <deployedseed>848618202</deployedseed>
+    <deployedseed>2071528077</deployedseed>
+    <deployedseed>1755956877</deployedseed>
+    <deployedseed>2008542200</deployedseed>
+    <deployedseed>1195161710</deployedseed>
+    <deployedseed>1428269533</deployedseed>
+    <deployedseed>196556832</deployedseed>
+    <deployedseed>612722352</deployedseed>
+    <deployedseed>1028993238</deployedseed>
+    <deployedseed>1694606042</deployedseed>
+    <deployedseed>1883448008</deployedseed>
+    <deployedseed>190481270</deployedseed>
+    <deployedseed>2050315172</deployedseed>
+    <deployedseed>846010338</deployedseed>
+    <deployedseed>358437417</deployedseed>
+    <deployedseed>1131852642</deployedseed>
+    <deployedseed>329943217</deployedseed>
+    <deployedseed>489877850</deployedseed>
+    <deployedseed>732266097</deployedseed>
+    <deployedseed>259943914</deployedseed>
+    <deployedseed>2125526725</deployedseed>
+    <deployedseed>1530853150</deployedseed>
+    <deployedseed>1615070488</deployedseed>
+    <deployedseed>1475562755</deployedseed>
+    <deployedseed>1246840773</deployedseed>
+    <deployedseed>429043336</deployedseed>
+    <deployedseed>746754557</deployedseed>
+    <deployedseed>209012800</deployedseed>
+    <deployedseed>101956323</deployedseed>
+    <deployedseed>76660151</deployedseed>
+    <deployedseed>1235890232</deployedseed>
+    <deployedseed>1959488922</deployedseed>
+    <deployedseed>2031944096</deployedseed>
+    <deployedseed>1745074240</deployedseed>
+    <deployedseed>1426742179</deployedseed>
+    <deployedseed>806492307</deployedseed>
+    <deployedseed>1469359234</deployedseed>
+    <deployedseed>1218281182</deployedseed>
+    <deployedseed>885715882</deployedseed>
+    <deployedseed>1907562362</deployedseed>
+    <deployedseed>198563956</deployedseed>
+    <deployedseed>857825477</deployedseed>
+    <deployedseed>1556884351</deployedseed>
+    <deployedseed>452415072</deployedseed>
+    <deployedseed>1584361366</deployedseed>
+    <deployedseed>109450006</deployedseed>
+    <deployedseed>970241998</deployedseed>
+    <deployedseed>255455332</deployedseed>
+    <deployedseed>1805404775</deployedseed>
+    <deployedseed>823694028</deployedseed>
+    <deployedseed>1604836882</deployedseed>
+    <deployedseed>71586391</deployedseed>
+    <deployedseed>73748694</deployedseed>
+    <deployedseed>470700477</deployedseed>
+    <deployedseed>516173182</deployedseed>
+    <deployedseed>1329263786</deployedseed>
+    <deployedseed>1696919862</deployedseed>
+    <deployedseed>1746008276</deployedseed>
+    <deployedseed>1167244120</deployedseed>
+    <deployedseed>1286340685</deployedseed>
+    <deployedseed>448751194</deployedseed>
+    <deployedseed>2098417768</deployedseed>
+    <deployedseed>1614132096</deployedseed>
+    <deployedseed>645164740</deployedseed>
+    <deployedseed>148997284</deployedseed>
+    <deployedseed>1234769052</deployedseed>
+    <deployedseed>31017794</deployedseed>
+    <deployedseed>1555598360</deployedseed>
+    <deployedseed>1039421775</deployedseed>
+    <deployedseed>330683480</deployedseed>
+    <deployedseed>851883627</deployedseed>
+    <deployedseed>1401510603</deployedseed>
+    <deployedseed>134854601</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

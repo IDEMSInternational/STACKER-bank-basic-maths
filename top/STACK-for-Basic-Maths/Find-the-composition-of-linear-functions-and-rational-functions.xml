@@ -1,0 +1,677 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Find the composition of linear functions and rational functions</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Functions \(f(x),g(x),h(x),i(x)\) are defined as follows:</p>
+<p>\( \displaystyle f(x) = {@f1@}\)</p>
+<p>\( \displaystyle g(x) = {@f2@}\)</p>
+<p>\( \displaystyle h(x) = {@f3@}\), where \(x&gt;{@-pm4*ff/ee@}\)</p>
+<p>\( \displaystyle i(x) = {@f4@}\)</p>
+<p>Find the following compositions of functions, giving your answers in expanded form and fully simplified where appropriate:</p>
+<p></p>
+<p>(a) \(( \displaystyle f \circ g)(x) = \) [[input:ans1]] [[validation:ans1]]</p>
+<p>[[feedback:prt1]]</p>
+<p></p>
+<p>(b) \(( \displaystyle g \circ h)(x) = \) [[input:ans2]] [[validation:ans2]]</p>
+<p>[[feedback:prt2]]</p>
+<p></p>
+<p>(c) \(( \displaystyle i \circ h)(x) = \) [[input:ans3]] [[validation:ans3]]</p>
+<p>[[feedback:prt3]]</p>
+<p></p>
+<p>(d) \(( \displaystyle i \circ f)(x) = \) [[input:ans4]] [[validation:ans4]]<!--[p--></p>
+<p>[[feedback:prt4]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked solution</h3>
+<p>We compose functions by applying the first function in the composition to the second and then simplifying the resulting expression.</p>
+<p></p>
+<p>(a) To compose \(f(x)\) with \(g(x)\), we have,</p>
+<p style="margin-left: 30px;">\(\begin{align*} (f\circ g)(x) &amp;= f(g(x)) \\ &amp;= f({@f2@}) \\ &amp;= {@aa@} ({@f2@}) {@sig1@} {@bb@} \\ &amp;= {@expand(aa*f2)@} {@sig1@} {@bb@} \\ &amp;= {@ta1@} \end{align*}\)</p>
+<p></p>
+<p>(b) To compose \(g(x)\) with \(h(x)\), we have,</p>
+<p style="margin-left: 30px;">\(\begin{align*} (g\circ h)(x) &amp;= g(h(x)) \\ &amp;= g({@f3@}) \\ &amp;= ({@f3@})^2 {@sig3@} {@dd@} \\ &amp;= {@ee*x+pm4*ff@} {@sig3@} {@dd@} \\ &amp;= {@ta2@} \end{align*}\)</p>
+<p></p>
+<p>(c) To compose \(i(x)\) with \(h(x)\), we have,</p>
+<p style="margin-left: 30px;">\(\begin{align*} (i\circ h)(x) &amp;= i(h(x)) \\ &amp;= i({@f3@}) \\ &amp;= \frac{{@gg@}}{{@f3@}^2 + {@hh@}} \\ &amp;= \frac{{@gg@}}{{@expand(f3^2)@} + {@hh@}} \\ &amp;= {@ta3@} \end{align*}\)</p>
+<p></p>
+<p>(d) To compose \(i(x)\) with \(f(x)\), we have,</p>
+<p style="margin-left: 30px;">\(\begin{align*} \displaystyle (i\circ f)(x) &amp;= i(f(x)) \\ &amp;= i({@f1@}) \\ &amp;= \frac{{@gg@}}{({@f1@})^2 + {@hh@}} \\ &amp;= \frac{{@gg@}}{{@expand(f1^2)@} + {@hh@}} \\ &amp;= {@ta4@} \end{align*}\)</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2025012100</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[aa:rand(5)+2;
+pm1:rand([-1,1]);
+bb:rand(12)+3;
+f1:aa*x+pm1*bb;
+
+pm3:rand([-1,1]);
+dd:rand(8)+2;
+f2:x^2+pm3*dd;
+
+ee:rand(5)+2;
+pm4:rand([-1,1]);
+ff:rand(12)+3;
+f3:sqrt(ee*x+pm4*ff);
+
+gg:rand([5,7,11,13,17]);
+hh:rand(8)+1;
+f4:gg/(x^2+hh);
+
+ta1:expand(ev(f1,x=f2));
+ta2:expand(ev(f2,x=f3));
+ta3:expand(ev(f4,x=f3));
+ta4:expand(ev(f4,x=f1));
+
+/* Worked solution variables */
+
+sig1:if pm1=1 then "+" else "-";
+sig3:if pm3=1 then "+" else "-";
+
+err1:expand(ev(f2,x=f1));
+err2:expand(ev(f3,x=f2));
+err3:expand(ev(f3,x=f4));
+err4:expand(ev(f1,x=f4));]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>Functions \(f(x),g(x),h(x),i(x)\) are defined as follows:</p>
+<p>\(  \displaystyle f(x) = {@f1@}\)</p>
+<p>\(  \displaystyle g(x) = {@f2@}\)</p>
+<p>\(  \displaystyle h(x) = {@f3@}\), where \(x&gt;{@-pm4*ff/ee@}\)</p>
+<p>\(  \displaystyle i(x) = {@f4@}\)</p>
+
+<p>(a) \((  \displaystyle f \circ g)(x) ={@ta1@} \) </p>
+
+
+<p>(b) \((  \displaystyle g \circ h)(x) ={@ta2@} \) </p>
+
+
+<p>(c) \((  \displaystyle i \circ h)(x) = {@ta3@}\) </p>
+
+
+<p>(d) \((  \displaystyle i \circ f)(x) = {@ta4@}\) </p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Godfrey Wabwire</p>
+<p id="concept">[URL of Concept Doc]</p>
+<p id="reviewer">Godfrey</p>
+<p id="reviewer">Wastalas Motognon</p>
+<p id="description">Finding composition of linear functions and rational functions</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<p><i class="fa fa-check"></i> Correct answer, well done.</p>]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<p><i class="fa fa-adjust"></i> Your answer is partially correct.</p>]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<p><i class="fa fa-times"></i> Incorrect answer.</p>]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta1</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>ta2</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>algebraic</type>
+      <tans>ta3</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans4</name>
+      <type>algebraic</type>
+      <tans>ta4</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>EqualComAss</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>+</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>not fully simplified.</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You can expand or simplify further.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>+</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>composed in the wrong order.</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>err1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-3-F</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You composed in the wrong order. You should input \(g(x)\) into \(f(x)\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-3-T</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>EqualComAss</answertest>
+        <sans>ans2</sans>
+        <tans>ta2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>+</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>composed in the wrong order.</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>ta2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You can expand or simplify further.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt2-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>composed in the wrong order.</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>err2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You composed in the wrong order. You should input \(h(x)\) into \(g(x)\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>EqualComAss</answertest>
+        <sans>ans3</sans>
+        <tans>ta3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>+</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>ta3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You can expand or simplify further.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt3-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>composed in the wrong order.</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>err3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You composed in the wrong order. You should input \(h(x)\) into \(i(x)\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt4</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>EqualComAss</answertest>
+        <sans>ans4</sans>
+        <tans>ta4</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>+</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt4-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>composed in the wrong order.</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4</sans>
+        <tans>ta4</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You can expand or simplify further.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt4-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>composed in the wrong order.</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4</sans>
+        <tans>err4</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You composed in the wrong order. You should input \(f(x)\) into \(i(x)\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt4-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1454190539</deployedseed>
+    <deployedseed>552755295</deployedseed>
+    <deployedseed>365731529</deployedseed>
+    <deployedseed>986688901</deployedseed>
+    <deployedseed>624425490</deployedseed>
+    <deployedseed>1469871193</deployedseed>
+    <deployedseed>427571575</deployedseed>
+    <deployedseed>2115157982</deployedseed>
+    <deployedseed>992283545</deployedseed>
+    <deployedseed>1684550075</deployedseed>
+    <deployedseed>466345508</deployedseed>
+    <deployedseed>493539494</deployedseed>
+    <deployedseed>787626969</deployedseed>
+    <deployedseed>612507724</deployedseed>
+    <deployedseed>895285885</deployedseed>
+    <deployedseed>755911036</deployedseed>
+    <deployedseed>1397122323</deployedseed>
+    <deployedseed>1024967845</deployedseed>
+    <deployedseed>4010999</deployedseed>
+    <deployedseed>569432088</deployedseed>
+    <deployedseed>1799906616</deployedseed>
+    <deployedseed>1280201564</deployedseed>
+    <deployedseed>568587100</deployedseed>
+    <deployedseed>689570735</deployedseed>
+    <deployedseed>479251568</deployedseed>
+    <deployedseed>211646090</deployedseed>
+    <deployedseed>1400044425</deployedseed>
+    <deployedseed>1109580110</deployedseed>
+    <deployedseed>1368501236</deployedseed>
+    <deployedseed>361571181</deployedseed>
+    <deployedseed>1522490344</deployedseed>
+    <deployedseed>1232318633</deployedseed>
+    <deployedseed>1658831593</deployedseed>
+    <deployedseed>439604448</deployedseed>
+    <deployedseed>1499320247</deployedseed>
+    <deployedseed>1872206776</deployedseed>
+    <deployedseed>1402925173</deployedseed>
+    <deployedseed>948244701</deployedseed>
+    <deployedseed>1507057545</deployedseed>
+    <deployedseed>1788061339</deployedseed>
+    <deployedseed>2087832576</deployedseed>
+    <deployedseed>99874241</deployedseed>
+    <deployedseed>608153633</deployedseed>
+    <deployedseed>338559800</deployedseed>
+    <deployedseed>89052075</deployedseed>
+    <deployedseed>1810967259</deployedseed>
+    <deployedseed>136547386</deployedseed>
+    <deployedseed>22469955</deployedseed>
+    <deployedseed>743183179</deployedseed>
+    <deployedseed>558751964</deployedseed>
+    <deployedseed>1746663727</deployedseed>
+    <deployedseed>1496081886</deployedseed>
+    <deployedseed>775899867</deployedseed>
+    <deployedseed>1712454723</deployedseed>
+    <deployedseed>692680025</deployedseed>
+    <deployedseed>1491492226</deployedseed>
+    <deployedseed>1794727874</deployedseed>
+    <deployedseed>120069470</deployedseed>
+    <deployedseed>136596755</deployedseed>
+    <deployedseed>1067905988</deployedseed>
+    <deployedseed>91794554</deployedseed>
+    <deployedseed>1612876660</deployedseed>
+    <deployedseed>398007020</deployedseed>
+    <deployedseed>547954117</deployedseed>
+    <deployedseed>176150919</deployedseed>
+    <deployedseed>1628967344</deployedseed>
+    <deployedseed>1504261662</deployedseed>
+    <deployedseed>635443992</deployedseed>
+    <deployedseed>259101123</deployedseed>
+    <deployedseed>842023550</deployedseed>
+    <deployedseed>1633394810</deployedseed>
+    <deployedseed>484568194</deployedseed>
+    <deployedseed>1791414968</deployedseed>
+    <deployedseed>626011581</deployedseed>
+    <deployedseed>20133091</deployedseed>
+    <deployedseed>552046356</deployedseed>
+    <deployedseed>1063281194</deployedseed>
+    <deployedseed>889110470</deployedseed>
+    <deployedseed>1499858329</deployedseed>
+    <deployedseed>1334002086</deployedseed>
+    <deployedseed>1740786165</deployedseed>
+    <deployedseed>681583745</deployedseed>
+    <deployedseed>879662087</deployedseed>
+    <deployedseed>1457479543</deployedseed>
+    <deployedseed>2004883160</deployedseed>
+    <deployedseed>82759532</deployedseed>
+    <deployedseed>1765052983</deployedseed>
+    <deployedseed>77832461</deployedseed>
+    <deployedseed>1070321802</deployedseed>
+    <deployedseed>840460101</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>ta3</value>
+      </testinput>
+      <testinput>
+        <name>ans4</name>
+        <value>ta4</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt4</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt4-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

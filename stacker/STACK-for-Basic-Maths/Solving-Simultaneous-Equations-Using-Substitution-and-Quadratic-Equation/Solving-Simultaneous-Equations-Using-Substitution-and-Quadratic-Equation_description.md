@@ -1,0 +1,9 @@
+GOAL: Solve a parabola and a line simultaneously by substituting the line into the quadratic and solving the resulting equation in x.
+DESCRIPTION: The student is given y = x^2 + bb x + cc (1) and y = x + cc (2). In (a) they substitute (2) into (1) and type the resulting quadratic equation in x, equation (3), in one algebraic box; the expected answer is x^2 + (bb-1)x = 0. In (b) they solve it in two boxes, "x = ... or x = ...", with expected values 0 and 1-bb.
+STRUCTURE: Two parts shown together. `prt1` marks (a). `prt2` marks (b) from `ans2` and `ans3`, and also uses the student's (a) answer `ans1` for follow-through.
+RANDOMIZATION: `bb` is an integer 3 to 7 and `cc` is 2 to 9. The roots are always 0 and the negative integer 1-bb.
+ANSWER TESTS: (a) `ans1` against `Eqn3` by algebraic equivalence, which appears to accept rearranged forms of the equation. (b) The set {ans2, ans3} against {0, 1-bb} with the Sets test, so the two values can come in either order.
+FEEDBACK: In (a), the right equation scores 1. `WrongEqn`, x^2+(bb+1)x=0 (the sign not changed when moving x across), scores 0 with a reminder about the sign; other wrong answers get 0 with no comment. In (b), both roots right scores 1. Two values that solve the student's own equation from (a) score 0.5 with a follow-through message. Exactly one right root scores 0 with a message, but only when `ans1` is literally `Eqn3`. Exactly one value consistent with the student's own (a) also scores 0 with a message. Penalty 0.1. The worked solution substitutes, simplifies, factorises as x(x+bb-1)=0 and gives both roots.
+KEYWORDS: substitution in simultaneous equations; rearranging to equal zero; factorising a quadratic with no constant term; zero product property, simultaneous equations, substitution, quadratic, line and parabola, factorise, solve for x
+
+<!-- written from the question by Claude Opus, 2026-11-29; edit it and the build keeps your text -->

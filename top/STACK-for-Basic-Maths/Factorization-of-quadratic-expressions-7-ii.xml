@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Factorization of quadratic expressions 7(ii)</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[Solve the following quadratic equation by factorising:
+\[ {@expand((cf1*v+a)*(cf2*v+b))@} = 0. \]  <br>
+<br>
+Write this quadratic in factored form: [[input:ansf]]\(=0\). [[validation:ansf]]
+[[feedback:fac]]
+<br>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[There are multiple ways of solving quadratic equations but if you can spot how to factorise the quadratic then this method is by far the fastest and simplest. In this example we can factorise the quadratic to give: 
+\[ {@(cf1*v+a)*(cf2*v+b)@} = 0. \]
+Now, notice, that for the above equation to be equal to zero, the factors must be made to equal zero. So we find that:
+\[ {@cf1*v+a@} = 0, \]
+or:
+\[ {@cf2*v+b@} = 0. \] 
+By rearranging these expressions we find that:
+<br>
+\({@v@} = {@ta1@}\) or \({@v@} = {@ta2@}\). Therefore our solution set is:
+\[ {@v@} \in \left\{ {@ta1@} , {@ta2@} \right\}. \]]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>v:rand([x,y,z,t]);
+cf1:rand(5)+1;
+cf2:rand(5)+1;
+a:rand(6)*rand([-1,1]);
+b:(rand(6)+1)*rand([-1,1]);
+
+ta_1:(cf1*v+a)*(cf2*v+b)</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>Quadratic equation: \( {@expand((cf1*v+a)*(cf2*v+b))@} \)</p>
+<p>factor \(= {@ta_1@}  \)</p>
+]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Emaculate Odhiambo</p>
+<p id="concept">a design document, not public (its link removed by STACKER, 2026-11-27)</p>
+<p id="reviewer"></p>
+<p id="reviewer"></p>
+<p id="description">Factorizing quadratic polynomials of different variables, e.g. x, x^3, ab^2</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ansf</name>
+      <type>algebraic</type>
+      <tans>ta_1</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>1</requirelowestterms>
+      <checkanswertype>1</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>fac</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>EqualComAss</answertest>
+        <sans>ansf</sans>
+        <tans>ta_1</tans>
+        <testoptions>v</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>fac-0-T </trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>fac-0-F </falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>2060820372</deployedseed>
+    <deployedseed>1584668898</deployedseed>
+    <deployedseed>584521279</deployedseed>
+    <deployedseed>1003735463</deployedseed>
+    <deployedseed>497584038</deployedseed>
+    <deployedseed>887938784</deployedseed>
+    <deployedseed>1193189753</deployedseed>
+    <deployedseed>525135563</deployedseed>
+    <deployedseed>198574087</deployedseed>
+    <deployedseed>1024221276</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Test case assuming the teacher's input gets full marks.</description>
+      <testinput>
+        <name>ansf</name>
+        <value>ta_1</value>
+      </testinput>
+      <expected>
+        <name>fac</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>fac-0-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

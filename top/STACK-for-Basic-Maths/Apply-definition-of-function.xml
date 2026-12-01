@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Apply definition of function</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Consider the sets, \( A = \{ {@a1@}, {@a2@}, {@a3@}, {@a4@}\}, &emsp; B = \{ {@b1@}, {@b2@}, {@b3@}, {@b4@}, {@b5@}, {@b6@} \} \)</p>
+<p>Then consider the relation,</p>
+<p style="margin-left: 30px">\( f = \{ (a,b) \in A \times B : b = {@func_b@} \} \)</p>
+<p>Is \(f\) a function?</p>
+<p>[[input:ans1]] [[validation:ans1]]</p>
+<p>[[feedback:prt1]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked Solution</h3>
+
+<p>Recall that, for \(f\) to be a function, every element in \(A\) must have exactly one corresponding element in \(B\).</p>
+<p>So we should check that each element in \(A\) satisfies this condition.</p>
+
+<p style="margin-left: 30px">For \(a = {@a1@}\), we have \(b = {@b1@}\) , which is an element of \(B\)</p>
+<p style="margin-left: 30px">For \(a =  {@a2@}\), we have \(b =  {@b5@}\), which is an element of \(B\)</p>
+<p style="margin-left: 30px">For \(a =  {@a3@}\), we have \(b =  {@b2@}\), which is an element of \(B\)</p>
+<p style="margin-left: 30px">For \(a =  {@a4@}\), we have \(b =  {@b7@}\), which is <b>not</b> an element of \(B\)</p>
+
+<p>Therefore, \(f\) is not a function because there is an element in set \(A\) that doesn't correspond to any element in set \(B\).</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>2.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[a1:rand(3)+1;
+a2:a1+1;
+a3:a1+2;
+a4:a1+5;
+coeff_a:rand(4)+1;
+const_func_b:rand_with_prohib(1,4,[coeff_a]);
+func_b:coeff_a*a+const_func_b;
+b1:subst(a1,a,func_b);
+b2:subst(a3,a,func_b);
+b3:subst(a1,a,func_b);
+b4:subst(a1+3,a,func_b);
+b5:subst(a2,a,func_b);
+b6:subst(a1+4,a,func_b);
+b7:subst(a4,a,func_b);
+set_A:{a1,a2,a3,a4};
+set_B:{b1,b2,b3,b4,b5,b6};
+
+/*Model answer*/
+ta:random_permutation([
+  [1, true, "\\(f\\) is not a function because there is an element in set \\(A\\) that doesn't correspond to any element in set \\(B\\)"],
+  [2, false, "\\(f\\) is a function because every element in set \\(A\\) corresponds to an element in set \\(B\\)"],
+  [3, false, "\\(f\\) is not a function because a single element in set \\(A\\) corresponds to multiple elements in set \\(B\\)"]]);]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>Question: \(A=\{ {@a1@},{@a2@},{@a3@},{@a4@}\},B=\{{@b1@},{@b2@},{@b3@},{@b4@},{@b5@},{@b6@}\}\) and \(f=\{(a,b):a \in A,b \in B,b={@func_b@}\}.\)</p>
+<p>Answer: \(f\) is not a function because there is an element in set \(A\) that doesn't correspond to any element in set \(B\)</p>
+]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Emmaculate Odhiambo</p>
+<p id="concept">NA</p>
+<p id="reviewer">Godfrey Wabwire</p>
+<p id="reviewer">Juma Zevick</p>
+<p id="description">Given the sets A, B and f {(a,b):a∈A, b∈B, function?</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>radio</type>
+      <tans>ta</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1:Compares sa and ta algebraically*/</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Checks incorrect reasoning for non-function</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You are correct that \(f\) is not a function.
+<br>However, the reason that you have given is not correct, each element in \(A\) <b>is</b> mapped to to a unique number.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>In fact, \(f\) is <b>not</b> a function.
+<br>This is because there is an element of \(A\) which is not mapped to an element of \(B\).</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>103155401</deployedseed>
+    <deployedseed>737250634</deployedseed>
+    <deployedseed>47334633</deployedseed>
+    <deployedseed>77588747</deployedseed>
+    <deployedseed>3915649</deployedseed>
+    <deployedseed>647152553</deployedseed>
+    <deployedseed>232813963</deployedseed>
+    <deployedseed>1750617016</deployedseed>
+    <deployedseed>1455086506</deployedseed>
+    <deployedseed>1716170828</deployedseed>
+    <deployedseed>1865035458</deployedseed>
+    <deployedseed>1742492095</deployedseed>
+    <deployedseed>1326934089</deployedseed>
+    <deployedseed>576477495</deployedseed>
+    <deployedseed>1072062620</deployedseed>
+    <deployedseed>1787823905</deployedseed>
+    <deployedseed>1780401846</deployedseed>
+    <deployedseed>1193616048</deployedseed>
+    <deployedseed>151764435</deployedseed>
+    <deployedseed>1374364833</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>first(mcq_correct(ta))</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

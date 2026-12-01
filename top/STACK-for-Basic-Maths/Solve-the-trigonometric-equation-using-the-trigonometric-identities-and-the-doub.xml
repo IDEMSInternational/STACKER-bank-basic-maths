@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Solve the trigonometric equation using the trigonometric identities and the double angle formula</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Consider the equation \({@aa*fx1^2@}+{@bb*sin(2*x)@} = 0\), for \(0\leq x &lt; 360\).</p>
+<p>Solve this equation using the the double angle formula to find four distinct solutions. The solutions can be expressed in 2decimalplaces if necessary.</p>
+<p>\(x = \) [[input:ans7]] [[validation:ans7]] or \(x = \) [[input:ans8]] [[validation:ans8]]or \(x = \) [[input:ans9]] [[validation:ans9]] or \(x = \) [[input:ans10]] [[validation:ans10]]</p>
+<p>[[feedback:prt6]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p><strong>Worked Solution:</strong></p>
+<p>The double angle formula for \(\sin(2\cdot x)\) is \(\sin(2\cdot x) = 2\cdot \sin(x) \cdot \cos(x)\) and the equation is \({@aa*fx1^2@}+{@bb*sin(2*x)@} = 0\)</p>
+<p>Making the relevant substitution gives us \({@aa*fx1^2@}+{@bb@}\cdot {@2*sin(x)@}\cdot {@cos(x)@} = 0\).</p>
+<p>Simplifying gives us \({@aa*fx1^2@}+{@2*bb*sin(x)@}\cdot {@cos(x)@} = 0\)</p>
+<p>Recall that \({@fx1^2@} = ({@fx1@})^2\), so {@fx1@} appears in both terms in the equation so it can be taken out as a common factor.</p>
+<p>Factorising gives us \({@fx1*(aa*fx1 + 2*bb*fx2) = 0@}\).</p>
+<p>We know that if \(A\cdot B = 0\) then \(A=0\) or \(B=0\). Using this we can conclude that \({@fx1@}=0\) or \({@aa*fx1 + 2*bb*fx2 = 0@}\).</p>
+<p>We solve the equation \({@fx1=0@}\) first. We can get the solutions directly from the graph of \(f(x) = {@fx1@}\), which are the \(x-\)intercepts, namely \(x={@ta7@}\) or \(x = {@ta8@}\).</p>
+<p>We now focus on the equation \({@aa*fx1 + 2*bb*fx2 = 0@}\).</p>
+<p>Rearranging, we get \({@aa*fx1 = -2*bb*fx2@}\).</p>
+<p>Recall that \(\tan(x) = \displaystyle \frac{\sin(x)}{\cos(x)}\).</p>
+<p>Dividing both sides by \({@fx2@}\) and {@aa@} gives us \(\displaystyle {@ta6@}\).</p>
+<p>We can use a calculator to find \(\tan^{-1} \displaystyle \left({@rhs(ta6)@} \right) = {@dispdp(float(atan(rhs(ta6)))*180/%pi,2)@}\). However, this is outside the required range of values of \(x\). The period of the tan graph is 180, so we can simply add 180 twice to our answer to find the two correct answers:</p>
+<p>\(x = {@dispdp(float(atan(rhs(ta6)))*180/%pi,2)@}+180 = {@ta9@}\) or \(x = {@dispdp(float(atan(rhs(ta6)))*180/%pi,2)@}+360 = {@ta10@}\).</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2025073100</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[aa:rand(12)+5;
+bb:rand(10)+2;
+for k:1 while gcd(aa,2*bb)>1 do (aa:rand(10)+5,bb:rand(8)+2);
+fx1:rand([sin(x),cos(x)]);
+fx2:if fx1 = sin(x) then cos(x) else sin(x);
+ta1:aa*fx1^2+2*bb*fx1*fx2 = 0;
+ta2:fx1*(aa*fx1+2*bb*fx2)=0;
+ta3:fx1=0;
+ta4:aa*fx1+2*bb*fx2=0;
+ta5:aa*fx1=-2*bb*fx2;
+ta6:if fx1 = sin(x) then tan(x)=-2*bb/aa else tan(x)=-aa/(2*bb);
+ta7:if fx1=sin(x) then 0 else 90;
+ta8:if fx1=sin(x) then 180 else 270;
+ta9:if fx1=sin(x) then float(round(float(atan(-2*bb/aa)*180/%pi)*100)/100+180) else float(round(float(atan(-aa/(2*bb))*180/%pi)*100)/100+180);
+ta10:float(round(float(ta9+180)*100)/100);]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>\(x ={@ta7@} \)  or \(x = {@ta8@}\) or \(x ={@ta9@} \) or \(x ={@ta10@} \) </p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Wastalas Motognon</p>
+<p id="concept">NA</p>
+<p id="reviewer">[Reviewer 1 Name]</p>
+<p id="reviewer">[Reviewer 2 Name]</p>
+<p id="description">Solve the trigonometric equation using the trigonometric identities and the double angle formula, by expressing it interms of  sin(2⋅x) in terms of sin(x).</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<p><i class="fa fa-check"></i> Correct answer, well done.</p>]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<p><i class="fa fa-adjust"></i> Your answer is partially correct.</p>]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<p><i class="fa fa-times"></i> Incorrect answer.</p>]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans10</name>
+      <type>algebraic</type>
+      <tans>ta10</tans>
+      <boxsize>7</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans7</name>
+      <type>algebraic</type>
+      <tans>ta7</tans>
+      <boxsize>7</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans8</name>
+      <type>algebraic</type>
+      <tans>ta8</tans>
+      <boxsize>7</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans9</name>
+      <type>algebraic</type>
+      <tans>ta9</tans>
+      <boxsize>7</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt6</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text><![CDATA[setans6:{ans7,ans8,ans9,ans10};
+setta6:{ta7,ta8,ta9,ta10};
+corrans6:intersect(setans6,setta6);
+incorrans6:setdifference(setans6,setta6);
+somecorr6:if cardinality(corrans6)>1 then 1 else 0;]]></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for setta6</description>
+        <answertest>Sets</answertest>
+        <sans>setans6</sans>
+        <tans>setta6</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>2</truenextnode>
+        <trueanswernote>prt6-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>+</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt6-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>checks for if the answer is a cardinality of 1</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>somecorr6</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>2</truenextnode>
+        <trueanswernote>prt6-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Not all of your answers are correct. The set of your correct answers is {@corrans6@} and the set of your incorrect answers is {@incorrans6@}.</p>
+<p></p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt6-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>checks for if the answer is sin(x)</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>fx1</sans>
+        <tans>sin(x)</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>3</truenextnode>
+        <trueanswernote>prt6-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>prt6-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description>checks for if the answer is cos(x)</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>fx1</sans>
+        <tans>cos(x)</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt6-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt6-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1393710466</deployedseed>
+    <deployedseed>1761891829</deployedseed>
+    <deployedseed>341487648</deployedseed>
+    <deployedseed>512546753</deployedseed>
+    <deployedseed>1885116427</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans10</name>
+        <value>ta10</value>
+      </testinput>
+      <testinput>
+        <name>ans7</name>
+        <value>ta7</value>
+      </testinput>
+      <testinput>
+        <name>ans8</name>
+        <value>ta8</value>
+      </testinput>
+      <testinput>
+        <name>ans9</name>
+        <value>ta9</value>
+      </testinput>
+      <expected>
+        <name>prt6</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty></expectedpenalty>
+        <expectedanswernote>prt6-4-F</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

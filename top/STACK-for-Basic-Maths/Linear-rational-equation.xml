@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Linear rational equation</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>Solve the equation \( \displaystyle {@expr1@}= \displaystyle {@expr2@}\)
+<p>\(x=\)[[input:ans1]] [[validation:ans1]][[feedback:prt1]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<p><b>Worked Solution</b></p>
+<p>We first remove the denominators by multiplying both sides of the equation by both denominators, and then solving:</p>
+<p>\( \displaystyle {@expr1@}={@expr2@}\)</p>
+<p>\(\displaystyle {@expr1@}({@den1@})({@den2@})= \displaystyle {@expr2@}({@den1@})({@den2@})\)</p>
+<p>\(\displaystyle ({@num1@})({@den2@})=({@num2@})({@den1@})\)</p>
+<p>\(\displaystyle {@simp1@}={@simp2@}\)</p>
+<p>\(x= \displaystyle {@ta@}\)</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>2.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2022071300</text>
+    </stackversion>
+    <questionvariables>
+      <text>aa:rand(4)+1;
+bb:rand_with_prohib(-4,4,[0,1]);
+cc:rand_with_prohib(-4,4,[0]);
+dd:rand(4)+1;
+ee:rand_with_prohib(-4,4,[0,cc]);
+expr1:(aa*x+bb)/(x+cc);
+expr2:aa*dd*x/(dd*x+ee);
+num1:num(expr1);
+num2:num(expr2);
+den1:denom(expr1);
+den2:denom(expr2);
+func:expr1=expr2;
+lhs_func:num1*den2;
+rhs_func:num2*den1;
+expr:lhs_func=rhs_func;
+simp1:simplify(lhs_func);
+simp2:simplify(rhs_func);
+ta:rhs(solve(expr)[1]);</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>Solve the equation \({@expr1@}={@expr2@}\)
+</p>
+<p>\(x={@ta@}\)</p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Check correct answer*/
+/*Node 2: Inverse the correct response*/
+mistake1: 1/ta;</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>mistake1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text>You inversed your answer. The correct answer should be \({@ta@}\)</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1501127266</deployedseed>
+    <deployedseed>625287507</deployedseed>
+    <deployedseed>508830467</deployedseed>
+    <deployedseed>1161413070</deployedseed>
+    <deployedseed>117144464</deployedseed>
+    <deployedseed>1052273544</deployedseed>
+    <deployedseed>197881648</deployedseed>
+    <deployedseed>659082853</deployedseed>
+    <deployedseed>973874799</deployedseed>
+    <deployedseed>832578842</deployedseed>
+    <deployedseed>1658287458</deployedseed>
+    <deployedseed>773636838</deployedseed>
+    <deployedseed>1457509791</deployedseed>
+    <deployedseed>169841980</deployedseed>
+    <deployedseed>2037677770</deployedseed>
+    <deployedseed>1203886271</deployedseed>
+    <deployedseed>1995379843</deployedseed>
+    <deployedseed>1611400562</deployedseed>
+    <deployedseed>1598251400</deployedseed>
+    <deployedseed>961103856</deployedseed>
+    <deployedseed>1447809624</deployedseed>
+    <deployedseed>2074276919</deployedseed>
+    <deployedseed>1677397926</deployedseed>
+    <deployedseed>696760087</deployedseed>
+    <deployedseed>1726933089</deployedseed>
+    <deployedseed>1531242219</deployedseed>
+    <deployedseed>433192767</deployedseed>
+    <deployedseed>1393985288</deployedseed>
+    <deployedseed>465583138</deployedseed>
+    <deployedseed>1026818750</deployedseed>
+    <deployedseed>1340299375</deployedseed>
+    <deployedseed>1470889248</deployedseed>
+    <deployedseed>274169529</deployedseed>
+    <deployedseed>1881172000</deployedseed>
+    <deployedseed>845232569</deployedseed>
+    <deployedseed>88557122</deployedseed>
+    <deployedseed>281328449</deployedseed>
+    <deployedseed>51560584</deployedseed>
+    <deployedseed>323055342</deployedseed>
+    <deployedseed>468582659</deployedseed>
+    <deployedseed>1922833550</deployedseed>
+    <deployedseed>1131749991</deployedseed>
+    <deployedseed>1633388034</deployedseed>
+    <deployedseed>670610414</deployedseed>
+    <deployedseed>1178831281</deployedseed>
+    <deployedseed>1618912822</deployedseed>
+    <deployedseed>1980451057</deployedseed>
+    <deployedseed>893914226</deployedseed>
+    <deployedseed>1519411713</deployedseed>
+    <deployedseed>440033722</deployedseed>
+    <deployedseed>229520633</deployedseed>
+    <deployedseed>2001577104</deployedseed>
+    <deployedseed>440408204</deployedseed>
+    <deployedseed>2026956303</deployedseed>
+    <deployedseed>130564953</deployedseed>
+    <deployedseed>814232035</deployedseed>
+    <deployedseed>871775806</deployedseed>
+    <deployedseed>1135103300</deployedseed>
+    <deployedseed>1234852590</deployedseed>
+    <deployedseed>1686181901</deployedseed>
+    <deployedseed>1657799658</deployedseed>
+    <deployedseed>295128193</deployedseed>
+    <deployedseed>1445061854</deployedseed>
+    <deployedseed>1772571670</deployedseed>
+    <deployedseed>1681377713</deployedseed>
+    <deployedseed>1226646782</deployedseed>
+    <deployedseed>8126098</deployedseed>
+    <deployedseed>1336183916</deployedseed>
+    <deployedseed>793962757</deployedseed>
+    <deployedseed>569433448</deployedseed>
+    <deployedseed>171236752</deployedseed>
+    <deployedseed>386152983</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

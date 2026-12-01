@@ -1,0 +1,530 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Calculate the profit</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>Mutua bought {@num_trays@} trays of {@eggs_per_tray@} eggs each at shs.{@cost_per_tray@} per tray. On transportation, {@broken_eggs@} eggs broke. He later discovered that {@rotten_eggs@} eggs were rotten. If he sold the rest at shs.{@selling_price_per_tray@} per tray, how much profit did he make?</p>
+    <ol type="a">
+        <li>
+           <p> <strong>Step \(1\):</strong> Calculate the total number of eggs Mutua bought:</p>
+<p>\(\text{Total number of eggs} =\) [[input:ans1]] [[validation:ans1]]</p>
+<p>[[feedback:prt1]]</p>
+        </li>
+        <li>
+            <p> <strong>Step \(2\):</strong> Calculate the total cost of the trays:</p>
+<p>\(\text{Total cost of the trays} =\) [[input:ans2]] [[validation:ans2]]</p>
+<p>[[feedback:prt2]]</p>
+        </li>
+        <li>
+            <p> <strong>Step \(3\):</strong> Calculate the number of eggs remaining after breakage and spoilage:</p>
+<p>\(\text{Total number of eggs remaining} =\) [[input:ans3]] [[validation:ans3]]</p>
+<p>[[feedback:prt3]]</p>
+        </li>
+        <li>
+            <p> <strong>Step \(4\):</strong> Calculate the number of trays Mutua can sell:</p>
+<p>\(\text{Number of trays} =\) [[input:ans4]] [[validation:ans4]]</p>
+<p>[[feedback:prt4]]</p>
+        </li>
+        <li>
+            <p> <strong>Step \(5\):</strong> Calculate the total revenue from selling the eggs:</p>
+<p>\(\text{Total revenue} =\) [[input:ans5]] [[validation:ans5]]</p>
+<p>[[feedback:prt5]]</p>
+        </li>
+        <li>
+            <p> <strong>Step \(6\):</strong> Calculate the profit:</p>
+<p>\(\text{Profit} =\) [[input:ans6]] [[validation:ans6]]</p>
+<p>[[feedback:prt6]]</p>
+        </li>
+    </ol>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p>Mutua bought {@num_trays@} trays of {@eggs_per_tray@} eggs each at shs.{@cost_per_tray@} per tray. On transportation, {@broken_eggs@} eggs broke. He later discovered that {@rotten_eggs@} eggs were rotten. If he sold the rest at shs.{@selling_price_per_tray@} per tray, how much profit did he make?</p>
+    
+    <p>Step-by-Step Solution</p>
+    <ol type="a">
+        <li>
+            <strong>Calculate the total number of eggs Mutua bought:</strong>
+            <p>Each tray has {@eggs_per_tray@} eggs.</p>
+            <p>Number of trays \(= {@num_trays@}\).</p>
+            <p>Total eggs \(= {@num_trays@} \times {@eggs_per_tray@} = {@total_eggs@}\) eggs</p>
+        </li>
+        <li>
+            <strong>Calculate the total cost of the trays:</strong>
+            <p>Cost per tray \(= shs.{@cost_per_tray@}\).<br>
+            Number of trays \(= {@num_trays@}\).</p>
+            <p>Total cost \(= {@num_trays@} \times {@cost_per_tray@} = {@total_cost@}\) shillings</p>
+        </li>
+        <li>
+            <strong>Calculate the number of eggs remaining after breakage and spoilage:</strong>
+            <p>Eggs broken \(= {@broken_eggs@}\).<br>
+            Eggs rotten \(= {@rotten_eggs@}\).</p>
+            <p>Remaining eggs \(= {@total_eggs@} - {@broken_eggs@} - {@rotten_eggs@} = {@remaining_eggs@}\) eggs</p>
+        </li>
+        <li>
+            <strong>Calculate the number of trays Mutua can sell:</strong>
+            <p>Each tray has {@eggs_per_tray@} eggs.</p>
+            <p>Number of trays he can sell \(= {@remaining_eggs@} \div {@eggs_per_tray@} = {@num_trays_sold@}\) trays</p>
+        </li>
+        <li>
+            <strong>Calculate the total revenue from selling the eggs:</strong>
+            <p>Selling price per tray \(= shs.{@selling_price_per_tray@}\).<br>
+            Number of trays sold \(=  {@num_trays_sold@}\) .</p>
+            <p>Total revenue \(=  {@num_trays_sold@}  \times {@selling_price_per_tray@} = {@total_revenue@}\) shillings</p>
+        </li>
+        <li>
+            <strong>Calculate the profit:</strong>
+            <p>Profit \(=\) Total revenue - Total cost</p>
+            <p>Profit \(= {@total_revenue@}  - {@total_cost@} = {@profit@}\) shillings</p>
+        </li>
+    </ol>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>/* Define initial values */
+num_trays: rand_with_step(100,200,2);
+eggs_per_tray: rand_with_step(2,16,2);
+cost_per_tray: rand_with_prohib(90,150,[num_trays]);
+selling_price_per_tray: num_trays+rand(5)*100;
+broken_eggs:rand_with_prohib(6,20,[num_trays,eggs_per_tray]);
+rotten_eggs: rand_with_prohib(10,20,[num_trays,eggs_per_tray,broken_eggs]);
+
+/* Calculate total number of eggs */
+total_eggs: num_trays * eggs_per_tray;
+
+/* Calculate total cost */
+total_cost: num_trays * cost_per_tray;
+
+/* Calculate remaining eggs after breakage and spoilage */
+remaining_eggs: total_eggs - broken_eggs - rotten_eggs;
+
+/* Calculate the number of trays that can be sold */
+num_trays_sold: remaining_eggs / eggs_per_tray;
+
+/* Calculate total revenue */
+total_revenue: num_trays_sold * selling_price_per_tray;
+
+/* Calculate profit */
+profit: total_revenue - total_cost;</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>Mutua bought {@num_trays@} trays of {@eggs_per_tray@} eggs each at shs.{@cost_per_tray@} per tray. On transportation, {@broken_eggs@} eggs broke. He later discovered that {@rotten_eggs@} eggs were rotten. If he sold the rest at shs.{@selling_price_per_tray@} per tray, how much profit did he make?</p>
+            <p>Profit \(= {@total_revenue@}  - {@total_cost@} = {@profit@}\) shillings</p>]]></text>
+    </questionnote>
+    <questiondescription format="html">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>total_eggs</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>total_cost</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>algebraic</type>
+      <tans>remaining_eggs</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans4</name>
+      <type>algebraic</type>
+      <tans>num_trays_sold</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans5</name>
+      <type>algebraic</type>
+      <tans>total_revenue</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans6</name>
+      <type>algebraic</type>
+      <tans>profit</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>total_eggs</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>total_cost</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>remaining_eggs</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt4</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4</sans>
+        <tans>num_trays_sold</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt4-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt5</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans5</sans>
+        <tans>total_revenue</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt5-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt5-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt6</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans6</sans>
+        <tans>profit</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt6-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt6-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1779692049</deployedseed>
+    <deployedseed>38334919</deployedseed>
+    <deployedseed>118686983</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>total_eggs</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>total_cost</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>remaining_eggs</value>
+      </testinput>
+      <testinput>
+        <name>ans4</name>
+        <value>num_trays_sold</value>
+      </testinput>
+      <testinput>
+        <name>ans5</name>
+        <value>total_revenue</value>
+      </testinput>
+      <testinput>
+        <name>ans6</name>
+        <value>profit</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt4</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt4-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt5</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt5-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt6</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt6-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

@@ -1,0 +1,9 @@
+GOAL: The student builds the first three terms of (ax + b)^n from the binomial theorem: identify a, b and n, then each coefficient and power, each term, and their sum.
+DESCRIPTION: The student is given (`aa`x + `bb`)^`pwr` and the binomial theorem, and fills sixteen algebraic boxes: a, b and n; for each of the first three terms, the binomial coefficient, the power of a, the power of b, and the term; and finally the sum of the first three terms.
+STRUCTURE: All parts shown together, one tree per box (`prt1` to `prt16`). Later boxes give follow-through credit from the student's own earlier boxes: each term from its three factors, the powers of a from their a, b^1 and b^2 from their b, and the sum from their three terms.
+RANDOMIZATION: `aa` is 2 or 3, `bb` is 2 to 7, and `pwr` is 5 to 9.
+ANSWER TESTS: a = `aa`x, b = `bb`, n = `pwr`; the coefficients C(`pwr`,0), C(`pwr`,1), C(`pwr`,2); the powers (`aa`x)^`pwr`, (`aa`x)^(`pwr`-1), (`aa`x)^(`pwr`-2) and `bb`^0, `bb`^1, `bb`^2; the three terms and their sum. All by algebraic equivalence. Swapping a and b (a = `bb`, b = `aa`x) is also accepted in full, and the later boxes accept the matching swapped values.
+FEEDBACK: Entering the same thing for a and b gets a message that the two terms differ. Wrong answers that follow from the student's own earlier boxes get 0.5 with "incorrect but consistent with your previous answers" (for b^2 the same message comes with 0). Penalty 0.1 per box. The worked solution goes through every box.
+KEYWORDS: binomial theorem; binomial coefficients nC0, nC1, nC2; powers of a product; zero power equals 1; adding terms, binomial theorem, binomial expansion, first three terms, binomial coefficient, nCr, powers, partial expansion
+
+<!-- written from the question by Claude Opus, 2026-11-29; edit it and the build keeps your text -->

@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Creating a System of Linear Equations with Infinitely Many Solutions</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Given the equation,</p>
+<p>{@eq@}</p>
+<p>Write a second equation such that the two equations form a system of linear equations that have <b>infinitely many</b> solutions.</p>
+<p>[[input:ans1]] [[validation:ans1]]</p>
+<p>[[feedback:prt1]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked Solution</h3>
+
+<p>For a system of two equations with two unknowns to have infinitely many solutions both equations have to be equivalent. So multiplying the given equation \({@eq@}\) by a constant (not \(1\)) on both sides should give you a correct solution. For example , we can multiply both sides by \(2\) to get {@ta@}.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>a1:rand(5)+1;
+b1:rand(5)+1;
+c1:rand(5)+1;
+eq:a1*x+b1*y = c1;
+ta:2*a1*x+2*b1*y=2*c1;</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text>Given {@eq@}. Give equation infinite solutions: {@ta@}</text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Mary Sayuni</p>
+<p id="concept">[URL of Concept Doc]</p>
+<p id="reviewer">Godfrey</p>
+<p id="reviewer">[Juma Zevick]</p>
+<p id="description">Creating a System of Linear Equations with Infinitely Many Solutions</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta</tans>
+      <boxsize>20</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for input ans1</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>compares given equation to students ans</description>
+        <answertest>EqualComAss</answertest>
+        <sans>ans1</sans>
+        <tans>eq</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You entered the exact same equation you were given. While this is correct you should enter a different equation.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>1</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>2046026928</deployedseed>
+    <deployedseed>1789593101</deployedseed>
+    <deployedseed>1213689610</deployedseed>
+    <deployedseed>1044106262</deployedseed>
+    <deployedseed>419985594</deployedseed>
+    <deployedseed>176857577</deployedseed>
+    <deployedseed>1019351488</deployedseed>
+    <deployedseed>1400494148</deployedseed>
+    <deployedseed>691056356</deployedseed>
+    <deployedseed>1305774521</deployedseed>
+    <deployedseed>1830676979</deployedseed>
+    <deployedseed>358788753</deployedseed>
+    <deployedseed>1141377761</deployedseed>
+    <deployedseed>1294111897</deployedseed>
+    <deployedseed>91833416</deployedseed>
+    <deployedseed>418310883</deployedseed>
+    <deployedseed>642550175</deployedseed>
+    <deployedseed>550414801</deployedseed>
+    <deployedseed>1980670195</deployedseed>
+    <deployedseed>575019687</deployedseed>
+    <deployedseed>2074326469</deployedseed>
+    <deployedseed>1843654085</deployedseed>
+    <deployedseed>921429655</deployedseed>
+    <deployedseed>604803585</deployedseed>
+    <deployedseed>1158348528</deployedseed>
+    <deployedseed>1029159161</deployedseed>
+    <deployedseed>963627621</deployedseed>
+    <deployedseed>1324257802</deployedseed>
+    <deployedseed>1952440225</deployedseed>
+    <deployedseed>2014663036</deployedseed>
+    <deployedseed>1888324746</deployedseed>
+    <deployedseed>2055950551</deployedseed>
+    <deployedseed>1368306949</deployedseed>
+    <deployedseed>947379528</deployedseed>
+    <deployedseed>40956844</deployedseed>
+    <deployedseed>435071634</deployedseed>
+    <deployedseed>1419764680</deployedseed>
+    <deployedseed>395741243</deployedseed>
+    <deployedseed>978147727</deployedseed>
+    <deployedseed>1724845071</deployedseed>
+    <deployedseed>1840550694</deployedseed>
+    <deployedseed>670909573</deployedseed>
+    <deployedseed>1339797698</deployedseed>
+    <deployedseed>2081765893</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-2-F</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

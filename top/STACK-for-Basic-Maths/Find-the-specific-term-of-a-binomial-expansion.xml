@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Find the specific term of a binomial expansion</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>Find the \( \displaystyle x^{{@nn2@}}\) term in the expansion of \( \displaystyle {@fx2@}\).</p>
+<p>\( \displaystyle x^{{@nn2@}}\)-term = [[input:ans3]] [[validation:ans3]] [[feedback:prt3]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<p><b><h3>Worked Solution:</b></h3></p>
+<p>Terms in the binomial expansion of \( \displaystyle (a+b)^n\) have the form \( \displaystyle \binom{n}{r}\cdot a^{n-r}\cdot b^r\). Substituting our values, we get \( \displaystyle \binom{{@nn@}}{r}\cdot ({@aa*x^2@})^{{@nn-r@}}\cdot \left( -\frac{{@bb@}}{x} \right)^r \). As we need to find the value of \(r\) that will give us the correct term, we can ignore the signs, the binomial coefficient and the coefficients inside the binomial, and concentrate on the powers of \(x\) of each term, which will be given by \( \displaystyle (x^2)^{@nn-r@} \cdot \left( \frac{1}{x} \right)^r = \frac{x^{{@2*(nn-r)@}}}{x^r} = x^{{@2*nn-3*r@}}\).</p>
+<p>As we need the \( \displaystyle x^{@nn2@}-\)term, \({@2*nn-3*r@} = {@nn2@}\) and \(r = {@pwrb@}\).</p>
+<p>Therefore, the required term is \( \displaystyle \binom{{@nn@}}{{@pwrb@}}\cdot ({@aa*x^2@})^{{@nn@}-{@pwrb@}}\cdot \left( -\frac{{@bb@}}{x} \right)^{@pwrb@}\), which is equivalent to:
+<p>
+\( 
+\begin{align}
+\displaystyle
+ \binom{{@nn@}}{{@pwrb@}}\cdot ({@aa*x^2@})^{{@nn@}-{@pwrb@}}\cdot \left( -\frac{{@bb@}}{x} \right)^{@pwrb@} & =  {@binomial(nn,pwrb)@}\cdot {@aa@}^{{@pwra@}}\cdot (x^2)^{{@pwra@}} \cdot {@bb@}^{{@pwrb@}}\cdot \left( -\frac{1}{x} \right)^{{@pwrb@}}\\
+& = {@binomial(nn,pwrb)@}\cdot {@aa^pwra@} \cdot x^{{@2*pwra@}} \cdot {@bb^pwrb@}\cdot \left( -\frac{1}{x} \right)^{{@pwrb@}} \\
+& =  {@ta3@} \\
+\end{align}
+\) 
+</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2022071300</text>
+    </stackversion>
+    <questionvariables>
+      <text>aa:rand(3)+2;
+bb:rand_with_prohib(2,5,[aa]);
+nn:rand(5)+2;
+ins2:(aa*x^2-bb/x);
+fx2:ins2^nn;
+nn2:nn-(rand(3)+2);
+for i:1 while (gcd(2*nn-nn2,3)=1 or gcd(2*nn-nn2,3)=2) do nn2:nn-(rand(3)+2);
+pwrb:(2*nn-nn2)/3;
+pwra:nn-pwrb;
+ta3:binomial(nn,pwrb)*aa^pwra*(-bb)^pwrb*x^nn2;</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text>{@nn@}, {@nn2@}, ({@pwra@},{@pwrb@}), {@ta3@}</text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans3</name>
+      <type>algebraic</type>
+      <tans>ta3</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>incans3:binomial(nn,pwrb)*aa^pwra*bb^pwrb*x^nn2;</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>ta3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>2</truenextnode>
+        <trueanswernote>prt3-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>incans3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>2</truenextnode>
+        <trueanswernote>prt3-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Please note that the binomial has a \(-\) and not a \(+\). So, we can write {@fx2@} as \(({@aa*x^2@}+(-\frac{{@bb@}}{x}))^{{@nn@}}\). As such, several terms in the expansion will be negative.</p>
+<p>In this case, the term will be negative as you are raising \(-\frac{{@bb@}}{x}\) to an odd power.</p>
+<p></p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt3-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>1</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1572786926</deployedseed>
+    <deployedseed>1979221300</deployedseed>
+    <deployedseed>273417300</deployedseed>
+    <deployedseed>1738488158</deployedseed>
+    <deployedseed>1902309227</deployedseed>
+    <deployedseed>1988690143</deployedseed>
+    <deployedseed>1338003450</deployedseed>
+    <deployedseed>48325394</deployedseed>
+    <deployedseed>771311826</deployedseed>
+    <deployedseed>645986806</deployedseed>
+    <deployedseed>1960698119</deployedseed>
+    <deployedseed>1744019239</deployedseed>
+    <deployedseed>113253272</deployedseed>
+    <deployedseed>955970935</deployedseed>
+    <deployedseed>806596498</deployedseed>
+    <deployedseed>18830970</deployedseed>
+    <deployedseed>1743415721</deployedseed>
+    <deployedseed>82262016</deployedseed>
+    <deployedseed>633226055</deployedseed>
+    <deployedseed>1971820569</deployedseed>
+    <deployedseed>2092526104</deployedseed>
+    <deployedseed>460622427</deployedseed>
+    <deployedseed>1750255311</deployedseed>
+    <deployedseed>988351880</deployedseed>
+    <deployedseed>1176976878</deployedseed>
+    <deployedseed>2126236554</deployedseed>
+    <deployedseed>1297737752</deployedseed>
+    <deployedseed>628705250</deployedseed>
+    <deployedseed>1639318066</deployedseed>
+    <deployedseed>1492674443</deployedseed>
+    <deployedseed>459534783</deployedseed>
+    <deployedseed>1604104478</deployedseed>
+    <deployedseed>235444072</deployedseed>
+    <deployedseed>1658662721</deployedseed>
+    <deployedseed>992750242</deployedseed>
+    <deployedseed>1047334563</deployedseed>
+    <deployedseed>1343205882</deployedseed>
+    <deployedseed>277209542</deployedseed>
+    <deployedseed>1826822570</deployedseed>
+    <deployedseed>196527617</deployedseed>
+    <deployedseed>1007796322</deployedseed>
+    <deployedseed>2101213352</deployedseed>
+    <deployedseed>982757202</deployedseed>
+    <deployedseed>1381871333</deployedseed>
+    <deployedseed>737104272</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans3</name>
+        <value>ta3</value>
+      </testinput>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-3-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

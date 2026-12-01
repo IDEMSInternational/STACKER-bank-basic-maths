@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Calculate the cardinality of a set from a list of items in real life situations</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>A big collection of donations of clothes was organised for a charity event and volunteers are sorting through the donations. One volunteer goes through the first box of donations and tells a second the type of item he finds in order to classify them. The second compiles the following list of items:</p><p>\[{@list3@}\]</p><p>They now want a set of the categories they received. <p><em>Write down the set of categories in the first box using set notation. <br>Note: Be careful with spelling, it should be as it appears in the list. An example of how a set is entered: <code>{"apple","oranges","mangoes"} </code>with words between <code>""</code> and without spaces.</em></p>
+<br>[[input:ans1]] [[validation:ans1]]&nbsp;[[feedback:prt1]]
+<p><br>How many categories did they receive in the first box? [[input:ans2]] [[validation:ans2]]&nbsp;[[feedback:prt2]]
+<br>What is the cardinality of your set? [[input:ans3]] [[validation:ans3]]&nbsp;[[feedback:prt3]] </p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p><h3>Worked solution</h3></p>
+<p>The set of categories in the first box, using set notation, is: \({@set1@}\)</p>
+<p>There are \({@size1@}\) categories in the first box.</p>
+<p>The cardinality of this set (i.e., the number of elements in the set) is \({@size1@}\).]]></text>
+    </generalfeedback>
+    <defaultgrade>1.5000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[list1:["trousers","shirt","shoes","sandals","shorts","sweatshirt","jacket","suit","skirt","dress","coat"];
+listlength:length(list1);
+aa:rand(listlength)+1;
+bb:rand_with_prohib(1,listlength,[aa]);
+cc:rand_with_prohib(1,listlength,[aa,bb]);
+dd:rand_with_prohib(1,listlength,[aa,bb,cc]);
+list2:[list1[aa],list1[bb],list1[cc],list1[dd]];
+list3:[rand(list2),rand(list2),rand(list2),rand(list2),rand(list2),rand(list2),rand(list2)]
+set1:setify(list3);
+size1:cardinality(set1);]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>Set: {@set1@}</p>
+<p> Cardinality: {@size1@}</p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Emmaculate Odhiambo</p>
+<p id="concept">NA</p>
+<p id="reviewer">Nixson Kiplagat</p>
+<p id="reviewer">Wastalas Motognon</p>
+<p id="description">Calculate the cardinality of a set from a list of items in a charity event and volunteers are sorting through the donations.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>set1</tans>
+      <boxsize>30</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint><![CDATA[{"category1","category2",...} (remember: no spaces and "")]]></syntaxhint>
+      <syntaxattribute>1</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>size1</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>algebraic</type>
+      <tans>size1</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>0</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>listans1:listify(ans1);
+listta:listify(set1);
+lengthans1:length(listans1);
+lengthta:length(listta);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for incorrect answer</description>
+        <answertest>Sets</answertest>
+        <sans>ans1</sans>
+        <tans>set1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[We need a set of the categories here. So all we need to do is make sure we write it properly as a set, without repetitions. Sets are written between curly brackets {}. So we would go through the list and include all the elements in the list, without repeating any element which we already included, writing words between "".]]></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>lengthans1</sans>
+        <tans>lengthta</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0.5</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>Your set contains all the elements but it has repetition. Remember that repeated elements in a set are a single element and need to appear only once.</text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>size1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>The number of categories is the number of distinct things that appear in the list. If skirt appears twice in the list, we would only count it once.</text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>size1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>The cardinality is the same as the number of categories in the second part of the question. It is the number of elements in the set of categories.</text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>325400497</deployedseed>
+    <deployedseed>1653644857</deployedseed>
+    <deployedseed>1207548006</deployedseed>
+    <deployedseed>804634571</deployedseed>
+    <deployedseed>1815975375</deployedseed>
+    <deployedseed>1528957843</deployedseed>
+    <deployedseed>2054002447</deployedseed>
+    <deployedseed>2106944954</deployedseed>
+    <deployedseed>2122587794</deployedseed>
+    <deployedseed>1717230580</deployedseed>
+    <deployedseed>159744007</deployedseed>
+    <deployedseed>549269334</deployedseed>
+    <deployedseed>746095468</deployedseed>
+    <deployedseed>1904231351</deployedseed>
+    <deployedseed>1271844463</deployedseed>
+    <deployedseed>2015230524</deployedseed>
+    <deployedseed>456970121</deployedseed>
+    <deployedseed>1943998275</deployedseed>
+    <deployedseed>1569634677</deployedseed>
+    <deployedseed>2081610910</deployedseed>
+    <deployedseed>1801607564</deployedseed>
+    <deployedseed>290182342</deployedseed>
+    <deployedseed>1392063233</deployedseed>
+    <deployedseed>183440503</deployedseed>
+    <deployedseed>184566680</deployedseed>
+    <deployedseed>871295730</deployedseed>
+    <deployedseed>2047289928</deployedseed>
+    <deployedseed>1612815735</deployedseed>
+    <deployedseed>356067593</deployedseed>
+    <deployedseed>304259912</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>set1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>size1</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>size1</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-2-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

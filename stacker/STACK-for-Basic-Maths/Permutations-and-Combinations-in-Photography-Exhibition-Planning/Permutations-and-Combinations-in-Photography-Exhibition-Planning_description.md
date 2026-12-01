@@ -1,0 +1,9 @@
+GOAL: The student counts arrangements and selections of pictures with factorials, permutations nPk and combinations nCk.
+DESCRIPTION: A photographer has `nn` pictures for one long wall. The student answers five counting questions, each in an algebraic box: (1) the number of orders of all `nn` pictures; (2) with two walls holding `kk` and `nmk` pictures, the orders of the `kk` pictures on the first wall; (3) the orders of the remaining `nmk` pictures on the second wall; (4) with only the first wall, the number of different displays of `kk` pictures chosen from `nn`; (5) the number of ways to choose the `nmk` pictures left out.
+STRUCTURE: Five parts shown together, each with its own tree; they build on one scenario and the worked solution reuses earlier parts (part 4 from parts 1 and 3, part 5 from parts 4 and 2), but each is marked on its own.
+RANDOMIZATION: `nn` is an integer 12..16; `kk` is about half of `nn` plus 1 to 4; `nmk` = `nn` - `kk`.
+ANSWER TESTS: (1) nn!; (2) kk!; (3) nmk!; (4) nn!/nmk!; (5) binomial(nn, kk). Each is compared algebraically (any equivalent form), so 16!, binomial(16,10) or the evaluated number all count, except in part 3 where the "!" sign is forbidden and the student must type the number or another form. Mark 1 or 0 per part; penalty 0.1.
+FEEDBACK: No mistakes are recognised. The worked solution explains each count by choices for each position, part 4 both as a falling product and as nn!/nmk!, and part 5 by dividing out the orderings of the chosen pictures.
+KEYWORDS: factorials; permutations of n objects; ordered selections nPk; combinations nCk, permutations, combinations, factorial, arrangements, counting, binomial coefficient, nPr, nCr, photographs
+
+<!-- written from the question by Claude Opus, 2026-11-29; edit it and the build keeps your text -->

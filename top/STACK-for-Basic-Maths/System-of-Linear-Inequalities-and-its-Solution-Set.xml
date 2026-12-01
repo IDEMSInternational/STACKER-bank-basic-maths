@@ -1,0 +1,791 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>System of Linear Inequalities and its Solution Set</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Consider the following graph.
+<br>The yellow region represents the solution set for a system of linear inequalities.</p>
+
+<br>
+
+[[jsxgraph]]
+
+const board = JXG.JSXGraph.initBoard(divid, {
+            boundingbox: [{#-3-bb1#}, {#3+bb1#},  {#3+bb1#},  {#-3-bb1#}], 
+            axis: true,
+            showcopyright:false
+        });
+        var l1 = board.create('line', [{#-c#}, {#b#}, {#a#}]);
+        var ineq_1 = board.create('inequality', [l1]);
+        var l2 = board.create('line', [{#-e#}, {#d#}, 0]);
+        var ineq_2 = board.create('inequality', [l2]);
+        var l3 = board.create('line', [{#-cst#}, {#g#}, {#f#}], {dash: 2});
+        var ineq_3 = board.create('inequality', [l3]);
+ 
+       var inter_1 = board.create('curveintersection', [ineq_1, ineq_2], {visible: false, fillColor: 'yellow', fillOpacity: 0.6});
+       var inter_2 = board.create('curveintersection', [inter_1 , ineq_3], {visible: true, fillColor: 'yellow', fillOpacity: 0.6});
+
+[[/jsxgraph]]
+
+<br> 
+
+<p>(a) Find the equations of the straight lines in the outline of the yellow region.</p>
+
+<br>
+
+<p style="margin-left: 30px">[[input:ans1]] [[validation:ans1]]</p>
+<p>[[feedback:prt1]]</p>
+
+<p style="margin-left: 30px">[[input:ans2]] [[validation:ans2]]</p>
+<p>[[feedback:prt2]]</p>
+
+<p style="margin-left: 30px">[[input:ans3]] [[validation:ans3]]</p>
+<p>[[feedback:prt3]]</p>
+
+<br>
+
+<p>(b) Determine the system of inequalities that represents the yellow region.</p>
+
+<br>
+
+<p style="margin-left: 30px">[[input:ans4]] [[validation:ans4]]</p>
+<p>[[feedback:prt4]]</p>
+
+<p style="margin-left: 30px">[[input:ans5]] [[validation:ans5]]</p>
+<p>[[feedback:prt5]]</p>
+
+<p style="margin-left: 30px">[[input:ans6]] [[validation:ans6]]</p>
+<p>[[feedback:prt6]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked solution</h3>
+
+<p>We have the following graph.
+
+<br>
+
+[[jsxgraph]]
+
+const board = JXG.JSXGraph.initBoard(divid, {
+            boundingbox: [{#-3-bb1#}, {#3+bb1#},  {#3+bb1#},  {#-3-bb1#}], 
+            axis: true,
+            showcopyright:false
+        });
+        var l1 = board.create('line', [{#-c#}, {#b#}, {#a#}]);
+        var ineq_1 = board.create('inequality', [l1]);
+        var l2 = board.create('line', [{#-e#}, {#d#}, 0]);
+        var ineq_2 = board.create('inequality', [l2]);
+        var l3 = board.create('line', [{#-cst#}, {#g#}, {#f#}], {dash: 2});
+        var ineq_3 = board.create('inequality', [l3]);
+ 
+       var inter_1 = board.create('curveintersection', [ineq_1, ineq_2], {visible: false, fillColor: 'yellow', fillOpacity: 0.6});
+       var inter_2 = board.create('curveintersection', [inter_1 , ineq_3], {visible: true, fillColor: 'yellow', fillOpacity: 0.6});
+
+[[/jsxgraph]]
+
+<br>
+
+<p>(a) We first need to determine the equation of each of the straight lines.
+
+<p>First we can consider the vertical line, which will be represented by an equation of the form, \(x = x_0\).
+<br>From the graph, we see clearly that the correct equation is,</p>
+<p style="margin-left: 30px"> \(x = {@d/e@}\)</p>
+
+<p>Then, the other two lines will have the form of a general linear equation, \(y = mx + c\),
+<br>where \(m\) is the gradient of the line and \(c\) is the \(y\)-intercept.</p>
+
+<p>For the solid line, we have \(m = {@-b/a@}\) and \(c = {@c/a@}\). So,</p>
+<p style="margin-left: 30px">\(y = {@-(b/a)*x + c/a@} \)</p>
+
+<p>For the dashed line, we have \(m = {@-g/f@}\) and \(c = {@cst/f@}\). So,</p>
+<p style="margin-left: 30px">\(y = {@-(g/f)*x + cst/f@} \)</p>
+
+<br>
+
+<p>(b) Since the shaded region is contained by the lines that we have determined in part (a), the inequities that represent this region will take the form of the equations from part (a).
+<br>However, we will need to change the equalities in part (a) to inequalities, and choose the correct inequality sign to define the region.</p>
+
+<p>We should note first that the solid lines in the graph represent a weak inequality, so the points on these lines <b>are included</b> in the region.
+<br>Alternatively, the dashed line represents a strict inequality so any points on this line are <b>not included</b> in the region.</p>
+
+<br>
+
+[[ if test="point_in_region" ]]
+
+<p>To determine the direction in which each inequality should act, we can choose a point inside the shaded region (rather than on the boundary) and then take the inequality sign for each equation for which this point gives a true statement.</p>
+
+<p>For example, we can take the point \( ({@x_coord@}, {@y_coord@}) \).
+<br>Considering each equation, we infer that the correct inequalities are the following,</p>
+
+<p style="margin-left: 30px"> \(\left\{
+\begin{array}{lll}
+	{@func2@} \\
+	{@func1@} \\
+	{@func3@}
+\end{array}
+\right.\)</p>
+
+[[ else ]]
+/* The while loop should always find a point contained in the region to use in the feedback above.
+I include this option in case changes to the question randomization result in a point not being found in some cases */
+
+<p>To determine the direction in which each inequality should act, we can choose a point inside the shaded region (rather than on the boundary) and then take the inequality sign for each equation for which this point gives a true statement.</p>
+
+<p>Considering each equation, we infer that the correct inequalities are the following,</p>
+
+<p style="margin-left: 30px"> \(\left\{
+\begin{array}{lll}
+	{@func2@} \\
+	{@func1@} \\
+	{@func3@}
+\end{array}
+\right.\)</p>
+
+[[/ if ]]]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[/*Defining inequality system*/
+a: rand([1,-1]);
+b: -1;
+c: 1;
+d: 1;
+e: rand([1,2,-1,-2]);
+f: 1;
+g: 1;
+cst: rand([1,2]);
+bb1: max(c,e,cst);
+func1: a*y+b*x<=c;
+func2: d*x<=e;
+func3: f*y+g*x<cst;
+
+/*Model answers*/
+ta1: a*y+b*x=c;
+ta2: d*x=e;
+ta3: f*y+g*x=cst;
+
+/*Find a point inside region*/
+x_coord:0;
+y_coord:0;
+point_in_region:false;
+
+for i: 0 step 1 while (abs(x_coord)+abs(y_coord)<10 and not(point_in_region)) do block(
+    
+    if (a*y_coord+b*x_coord<c) and (d*x_coord<e) and (f*y_coord+g*x_coord<cst) then 
+        point_in_region:true
+    
+    else if (a*y_coord-b*x_coord<c) and (-d*x_coord<e) and (f*y_coord-g*x_coord<cst) then block(
+        x_coord: -x_coord,
+        point_in_region:true)
+
+    else if (-a*y_coord+b*x_coord<c) and (d*x_coord<e) and (-f*y_coord+g*x_coord<cst) then block( 
+        y_coord: -y_coord,
+        point_in_region:true)
+
+    else if (-a*y_coord-b*x_coord<c) and (-d*x_coord<e) and (-f*y_coord-g*x_coord<cst) then block(
+        x_coord: -x_coord,
+        y_coord: -y_coord,
+        point_in_region:true)
+    
+    else
+        if x_coord=y_coord then block(
+            y_coord: y_coord + 1,
+            x_coord: 1 - y_coord)
+        else
+            x_coord: x_coord+1
+    
+);
+
+
+
+]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p> Equations of the straight lines in the outline of the yellow region are;</p>
+<p>{@ta1@},{@ta2@},{@ta3@}</p>
+<p>The inequalities that determines the yellow region are;</p>
+<p>{@func1@},{@func1@},{@func1@}</p>
+<p>Point in region for worked solution: \( ({@x_coord@}, {@y_coord@}) \)</p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Emmaculate Odhiambo</p>
+<p id="concept">NA</p>
+<p id="reviewer">Nixson Kiplagat</p>
+<p id="reviewer">Dan Kelly</p>
+<p id="description">This question involves analyzing a graph with intersecting lines and determining the equations of those lines, as well as identifying the specific inequalities that define the yellow region, representing the solution set for the system of linear inequalities.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta1</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>ta2</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>algebraic</type>
+      <tans>ta3</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans4</name>
+      <type>algebraic</type>
+      <tans>func1</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans5</name>
+      <type>algebraic</type>
+      <tans>func2</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans6</name>
+      <type>algebraic</type>
+      <tans>func3</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Check ans1 is correct*/
+tans_list:[ta1,ta2,ta3];
+corr_ans: if member(ans1, tans_list) then 1 else 0;</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Check ans1 is correct</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>corr_ans</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Check ans2 is correct*/
+tans_list:[ta1,ta2,ta3];
+corr_ans: if member(ans2, tans_list) then 1 else 0;
+
+/*Node 2: Check ans2 is not the same as ans1*/
+node2_test: if not(ans2=ans1) then 1 else 0;</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Check ans2 is correct</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>corr_ans</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Check ans2 is not the same as ans1</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>node2_test</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Your equation is correct.
+<br>However, you have repeated this answer more than once.</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Check ans3 is correct*/
+tans_list:[ta1,ta2,ta3];
+corr_ans: if member(ans3, tans_list) then 1 else 0;
+
+/*Node 2: Check ans3 is not the same as ans1 and ans2*/
+node2_test: if not(ans3=ans1) and not(ans3=ans2) then 1 else 0;</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Check ans3 is correct</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>corr_ans</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt3-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Check ans3 is not the same as ans1 and ans2</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>node2_test</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Your answer is correct.
+<br>However you have repeated this answer more than once.</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt4</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Check ans4 is correct*/
+tans_list:[func1,func2,func3];
+corr_ans: if member(ans4, tans_list) then 1 else 0;</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Check func1 is correct</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>corr_ans</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt4-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt5</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Check ans4 is correct*/
+tans_list:[func1,func2,func3];
+corr_ans: if member(ans5, tans_list) then 1 else 0;
+/*Node 2: Check ans5 is not the same as ans4*/
+node2_test: if not(ans5=ans4) then 1 else 0;</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description> Check ans5 is correct</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>corr_ans</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt5-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt5-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Check ans5 is not the same as ans4</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>node2_test</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt5-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt5-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Your  inequality is correct.
+<br>However, you have repeated this answer more than once.</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt6</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Check ans4 is correct*/
+tans_list:[func1,func2,func3];
+corr_ans: if member(ans6, tans_list) then 1 else 0;
+/*Node 2: Check ans6 is not the same as ans5*/
+node2_test: if not(ans6=ans5) then 1 else 0;</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Check ans6 is correct</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>corr_ans</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt6-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt6-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Check ans6 is not the same as ans5</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>node2_test</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt6-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt6-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Your inequality is correct.
+<br>However, you have repeated this answer more than once.</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1775478354</deployedseed>
+    <deployedseed>140992402</deployedseed>
+    <deployedseed>1723034298</deployedseed>
+    <deployedseed>1366837830</deployedseed>
+    <deployedseed>826067035</deployedseed>
+    <deployedseed>778014626</deployedseed>
+    <deployedseed>628762280</deployedseed>
+    <deployedseed>1271595493</deployedseed>
+    <deployedseed>60778367</deployedseed>
+    <deployedseed>573402897</deployedseed>
+    <deployedseed>225331698</deployedseed>
+    <deployedseed>1424446453</deployedseed>
+    <deployedseed>1351375958</deployedseed>
+    <deployedseed>794230981</deployedseed>
+    <deployedseed>1961599860</deployedseed>
+    <deployedseed>368910226</deployedseed>
+    <deployedseed>1444167250</deployedseed>
+    <deployedseed>415412266</deployedseed>
+    <deployedseed>2025269306</deployedseed>
+    <deployedseed>797839620</deployedseed>
+    <deployedseed>2009857342</deployedseed>
+    <deployedseed>839675904</deployedseed>
+    <deployedseed>2143513765</deployedseed>
+    <deployedseed>869655818</deployedseed>
+    <deployedseed>1713099007</deployedseed>
+    <deployedseed>667721519</deployedseed>
+    <deployedseed>424055422</deployedseed>
+    <deployedseed>979807379</deployedseed>
+    <deployedseed>346864487</deployedseed>
+    <deployedseed>336626935</deployedseed>
+    <deployedseed>302813782</deployedseed>
+    <deployedseed>888209813</deployedseed>
+    <deployedseed>271662794</deployedseed>
+    <deployedseed>1630414821</deployedseed>
+    <deployedseed>266642750</deployedseed>
+    <deployedseed>921988297</deployedseed>
+    <deployedseed>1195373258</deployedseed>
+    <deployedseed>996079128</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Test case assuming the teacher's input gets full marks.</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>ta3</value>
+      </testinput>
+      <testinput>
+        <name>ans4</name>
+        <value>func1</value>
+      </testinput>
+      <testinput>
+        <name>ans5</name>
+        <value>func2</value>
+      </testinput>
+      <testinput>
+        <name>ans6</name>
+        <value>func3</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-2-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-2-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt4</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt4-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt5</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt5-2-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt6</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt6-2-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

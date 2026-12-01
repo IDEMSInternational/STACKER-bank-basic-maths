@@ -1,0 +1,556 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Expanding product of three linear terms</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Expand following expression and simplify the result.</p>
+
+<br>
+
+<p hidden>{@simp:false;@}</p>
+<p style="margin-left:30px">\({@expr1@} =\) [[input:ans1]] [[validation:ans1]]</p>
+<p hidden>{@simp:true;@}</p>
+<p>[[feedback:prt1]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked solution</h3>
+
+<p>We can start by expanding the first two brackets to obtain a quadratic term.</p>
+<p hidden>{@simp:false;@}</p>
+<p style="margin-left:30px">\(\begin{align*}
+{@expr1@} &= {@line1@} \\
+\end{align*}\)</p>
+<p hidden>{@simp:true;@}</p>
+
+<p>We then expand the remaining two brackets and ensure that we collect together all of the terms in the same variable.</p>
+<p hidden>{@simp:false;@}</p>
+<p style="margin-left:30px">\(\begin{align*}
+{@line1@} &= {@line2@} \\
+&= {@ta1@}
+\end{align*}\)</p>
+<p hidden>{@simp:true;@}</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>/* ---------- Randomization */
+
+/* randomise whether the question has two variables or one */
+no_vars: rand(2)+1;
+/* randomise the variables for the question */
+var: if no_vars=1 then rand([a,b,c,u,v,w,x,y,z]) 
+    else if no_vars=2 then rand([[a,b], [p,q], [s,t], [u,v], [x,y]]);
+
+/* randomise the order of the terms in the brackets */
+var_ord: if no_vars=1 then append(random_permutation([var,1]), random_permutation([var,1]), random_permutation([var,1])) 
+    else if no_vars=2 then apply(append, random_permutation([
+        random_permutation([var[1],var[2]]),
+        random_permutation([var[1],1]),
+        random_permutation([var[2],1])
+    ]));
+
+/* randomise the coefficients of terms in the expression */
+coeff1:rand(8)+1;
+coeff3:rand_with_prohib(1,8,[coeff1]);
+coeff5:rand_with_prohib(1,8,[coeff1,coeff2]);
+coeff2:rand_with_prohib(-8,8,[0]);
+coeff4:rand_with_prohib(-8,8,[0,coeff4]);
+coeff6:rand_with_prohib(-8,8,[0,coeff4,coeff5]);
+
+/* generate the expression */
+expr1a:coeff1*var_ord[1];
+expr1b:coeff2*var_ord[2];
+expr1c:coeff3*var_ord[3];
+expr1d:coeff4*var_ord[4];
+expr1e:coeff5*var_ord[5];
+expr1f:coeff6*var_ord[6];
+
+simp:false;
+expr1: (expr1a + expr1b)*(expr1c + expr1d)*(expr1e + expr1f);
+simp:true;
+ta1:ev(expand(expr1),simp);
+
+/* ---------- Worked solution */
+
+if no_vars=1 then (
+
+    simp:false,
+    line1: (ev(expr1a*expr1c + expr1a*expr1d + expr1b*expr1c + expr1b*expr1d,simp))*(expr1e + expr1f),
+    quad: ev(expr1a*expr1c + expr1a*expr1d + expr1b*expr1c + expr1b*expr1d,simp),
+    line2: ev(coeff(quad, var, 2)*var^2*expr1e,simp) + ev(coeff(quad, var)*var*expr1e,simp) + ev(subst(var=0, quad)*expr1e,simp)
+        + ev(coeff(quad, var, 2)*var^2*expr1f,simp) + ev(coeff(quad, var)*var*expr1f,simp) + ev(subst(var=0, quad)*expr1f,simp),
+    simp:true
+
+) else if no_vars=2 then (
+
+    simp:false,
+    line1: (ev(expr1a*expr1c,simp) + ev(expr1a*expr1d,simp) + ev(expr1b*expr1c,simp) + ev(expr1b*expr1d,simp))*(expr1e + expr1f),
+    line2: ev(expr1a*expr1c*expr1e,simp) + ev(expr1a*expr1d*expr1e,simp) + ev(expr1b*expr1c*expr1e,simp) + ev(expr1b*expr1d*expr1e,simp)
+        + ev(expr1a*expr1c*expr1f,simp) + ev(expr1a*expr1d*expr1f,simp) + ev(expr1b*expr1c*expr1f,simp) + ev(expr1b*expr1d*expr1f,simp),
+    simp:true
+
+);
+
+/* ---------- Feedback */
+
+/* determine the answers that would be given if the student makes a single sign error in the full expansion of the expression */
+triplet_terms: [expr1a*expr1c*expr1e, expr1a*expr1c*expr1f, expr1a*expr1d*expr1e, expr1a*expr1d*expr1f, expr1b*expr1c*expr1e, expr1b*expr1c*expr1f, expr1b*expr1d*expr1e, expr1b*expr1d*expr1f];
+triplet_coeff: [coeff1*coeff3*coeff5, coeff1*coeff3*coeff6, coeff1*coeff4*coeff5, coeff1*coeff4*coeff6, coeff2*coeff3*coeff5, coeff2*coeff3*coeff6, coeff2*coeff4*coeff5, coeff2*coeff4*coeff6];
+single_sign_error: makelist(ta1-2*triplet_terms[i], i, 1, 8);
+
+/* determine the answers that would be given if the student makes a single sign error when multiplying out brackets 1 and 2 */
+doublet_terms12: [expr1a*expr1c, expr1a*expr1d, expr1b*expr1c, expr1b*expr1d];
+doublet_coeff12: [coeff1*coeff3, coeff1*coeff4, coeff2*coeff3, coeff2*coeff4];
+mult_sign_error12: makelist(expand(((expr1a + expr1b)*(expr1c + expr1d)-2*doublet_terms12[i])*(expr1e + expr1f)), i, 1, 4);
+
+/* determine the answers that would be given if the student makes a single sign error when multiplying out brackets 2 and 3 */
+doublet_terms23: [expr1c*expr1e, expr1c*expr1f, expr1d*expr1e, expr1d*expr1f];
+doublet_coeff23: [coeff3*coeff5, coeff3*coeff6, coeff4*coeff5, coeff4*coeff6];
+mult_sign_error23: makelist(expand(((expr1c + expr1d)*(expr1e + expr1f)-2*doublet_terms23[i])*(expr1a + expr1b)), i, 1, 4);
+
+/* determine the answers that would be given if the student makes a single sign error when multiplying out brackets 1 and 3 */
+doublet_terms13: [expr1a*expr1e, expr1a*expr1f, expr1b*expr1e, expr1b*expr1d];
+doublet_coeff13: [coeff1*coeff5, coeff1*coeff6, coeff2*coeff5, coeff2*coeff6];
+mult_sign_error13: makelist(expand(((expr1a + expr1b)*(expr1e + expr1f)-2*doublet_terms13[i])*(expr1c + expr1d)), i, 1, 4);</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>Expand following expression and simplify the result.</p>
+<p>\({@expr1@} = {@ta1@}\)</p>]]></text>
+    </questionnote>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="author">Emmaculate Odhiambo</p>
+<p id="reviewer">Godfrey Wabwire</p>
+<p id="reviewer">Wastalas Motognon</p>
+<p id="concept">a design document, not public (its link removed by STACKER, 2026-11-27)</p>
+<p id="description">Expanding the multiplication of three linear terms in either one or two variables</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>onum</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta1</tans>
+      <boxsize>25</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>1</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/* check whether the student has made a single sign error in the full expansion of the expression */
+node3_test: if member(ans1, single_sign_error) then 1 else 0;
+/* check whether the student has made a sign error when multiplying out brackets 1 and 2 */
+node4_test: if member(ans1, mult_sign_error12) then 1 else 0;
+/* check whether the student has made a sign error when multiplying out brackets 2 and 3 */
+node5_test: if member(ans1, mult_sign_error23) then 1 else 0;
+/* check whether the student has made a sign error when multiplying out brackets 1 and 3 */
+node6_test: if member(ans1, mult_sign_error13) then 1 else 0;</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>check correct answer</description>
+        <answertest>EqualComAss</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>check correct answer unsimplified</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>The answer you have given is equal to the expression provided.
+<br>However, you have not provided the answer in the correct form.</p>
+<p>Ensure that you multiply out all of the brackets in the expression, and that you collect together any like terms in the resulting expansion.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>single sign error in calculation</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>node3_test</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>It appears that you have made a sign error in your computation. 
+<br>When the expression is fully expanded we should have the following.</p>
+<p style="margin-left:30px">\({@expr1@} = \) 
+
+[[ foreach i="[1,2,3,4,5,6,7,8]" ]]
+<span style={@if ans1=single_sign_error[i] then "color:red" else ""@}>
+\({@if triplet_coeff[i]>0 then (if i=1 then "" else "+") else "-"@} \hspace{3px}
+{@if triplet_coeff[i]>0 then triplet_terms[i] else -triplet_terms[i]@}\)</span>
+[[/ foreach ]]
+
+</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>prt1-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description>sign error in expanding brackets 1 and 2</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>node4_test</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>It appears that you have made a sign error in your computation while multiplying the first and second brackets. 
+<br>When we expand these brackets we should have the following.</p>
+<p style="margin-left:30px">\({@expr1@} = \)
+\((\)
+[[ foreach i="[1,2,3,4]" ]]
+<span style={@if ans1=mult_sign_error12[i] then "color:red" else ""@}>
+\({@if doublet_coeff12[i]>0 then (if i=1 then "" else "+ \\hspace{3px}") else "- \\hspace{3px}"@}
+{@if doublet_coeff12[i]>0 then doublet_terms12[i] else -doublet_terms12[i]@}\)
+</span>
+[[/ foreach ]]
+\()\)
+\(({@expr1e + expr1f@})\)
+</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>4</falsenextnode>
+        <falseanswernote>prt1-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>4</name>
+        <description>sign error in expanding brackets 2 and 3</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>node5_test</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-5-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>It appears that you have made a sign error in your computation while multiplying the second and third brackets. 
+<br>When we expand these brackets we should have the following.</p>
+<p style="margin-left:30px">\({@expr1@} = ({@expr1a + expr1b@})\)
+
+\((\)
+[[ foreach i="[1,2,3,4]" ]]
+<span style={@if ans1=mult_sign_error23[i] then "color:red" else ""@}>
+\({@if doublet_coeff23[i]>0 then (if i=1 then "" else "+ \\hspace{3px}") else "- \\hspace{3px}"@}
+{@if doublet_coeff23[i]>0 then doublet_terms23[i] else -doublet_terms23[i]@}\)
+</span>
+[[/ foreach ]]
+\()\)
+</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>5</falsenextnode>
+        <falseanswernote>prt1-5-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>5</name>
+        <description>sign error in expanding brackets 1 and 3</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>node6_test</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-6-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>It appears that you have made a sign error in your computation while multiplying the first and third brackets. 
+<br>When we expand these brackets we should have the following.</p>
+<p style="margin-left:30px">\({@expr1@} = ({@expr1c + expr1d@})\)
+
+\((\)
+[[ foreach i="[1,2,3,4]" ]]
+<span style={@if ans1=mult_sign_error13[i] then "color:red" else ""@}>
+\({@if doublet_coeff13[i]>0 then (if i=1 then "" else "+ \\hspace{3px}") else "- \\hspace{3px}"@}
+{@if doublet_coeff13[i]>0 then doublet_terms13[i] else -doublet_terms13[i]@}\)
+</span>
+[[/ foreach ]]
+\()\)
+</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-6-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1341235796</deployedseed>
+    <deployedseed>1084513109</deployedseed>
+    <deployedseed>747780153</deployedseed>
+    <deployedseed>1649025291</deployedseed>
+    <deployedseed>1406561837</deployedseed>
+    <deployedseed>341148612</deployedseed>
+    <deployedseed>99603071</deployedseed>
+    <deployedseed>1823772156</deployedseed>
+    <deployedseed>156780402</deployedseed>
+    <deployedseed>900896195</deployedseed>
+    <deployedseed>1655977420</deployedseed>
+    <deployedseed>1879688958</deployedseed>
+    <deployedseed>753520067</deployedseed>
+    <deployedseed>1433508540</deployedseed>
+    <deployedseed>1248605816</deployedseed>
+    <deployedseed>516801335</deployedseed>
+    <deployedseed>1347412232</deployedseed>
+    <deployedseed>1296620996</deployedseed>
+    <deployedseed>968117141</deployedseed>
+    <deployedseed>1833345691</deployedseed>
+    <deployedseed>283480995</deployedseed>
+    <deployedseed>1551614895</deployedseed>
+    <deployedseed>1154669916</deployedseed>
+    <deployedseed>271042358</deployedseed>
+    <deployedseed>1501795362</deployedseed>
+    <deployedseed>655758229</deployedseed>
+    <deployedseed>630097570</deployedseed>
+    <deployedseed>940227458</deployedseed>
+    <deployedseed>287986914</deployedseed>
+    <deployedseed>270028536</deployedseed>
+    <deployedseed>214037603</deployedseed>
+    <deployedseed>937253788</deployedseed>
+    <deployedseed>1981131034</deployedseed>
+    <deployedseed>2048777716</deployedseed>
+    <deployedseed>556290827</deployedseed>
+    <deployedseed>1300142769</deployedseed>
+    <deployedseed>574669596</deployedseed>
+    <deployedseed>1326657815</deployedseed>
+    <deployedseed>574377083</deployedseed>
+    <deployedseed>652533837</deployedseed>
+    <deployedseed>717942459</deployedseed>
+    <deployedseed>1677470539</deployedseed>
+    <deployedseed>739091710</deployedseed>
+    <deployedseed>438459469</deployedseed>
+    <deployedseed>1725173063</deployedseed>
+    <deployedseed>574370585</deployedseed>
+    <deployedseed>1132600613</deployedseed>
+    <deployedseed>2083357362</deployedseed>
+    <deployedseed>12447994</deployedseed>
+    <deployedseed>1207011589</deployedseed>
+    <deployedseed>1592689446</deployedseed>
+    <deployedseed>1426460380</deployedseed>
+    <deployedseed>1832192123</deployedseed>
+    <deployedseed>1092831780</deployedseed>
+    <deployedseed>1930400301</deployedseed>
+    <deployedseed>1608548668</deployedseed>
+    <deployedseed>881735015</deployedseed>
+    <deployedseed>1464594042</deployedseed>
+    <deployedseed>1710868999</deployedseed>
+    <deployedseed>1918648815</deployedseed>
+    <deployedseed>1474721500</deployedseed>
+    <deployedseed>431255230</deployedseed>
+    <deployedseed>941394117</deployedseed>
+    <deployedseed>741046152</deployedseed>
+    <deployedseed>1133957143</deployedseed>
+    <deployedseed>963471707</deployedseed>
+    <deployedseed>763136483</deployedseed>
+    <deployedseed>2370716</deployedseed>
+    <deployedseed>1611961972</deployedseed>
+    <deployedseed>196187896</deployedseed>
+    <deployedseed>1075826301</deployedseed>
+    <deployedseed>1359350549</deployedseed>
+    <deployedseed>2077878154</deployedseed>
+    <deployedseed>1537654174</deployedseed>
+    <deployedseed>1929296921</deployedseed>
+    <deployedseed>1713528196</deployedseed>
+    <deployedseed>1415117106</deployedseed>
+    <deployedseed>1563452496</deployedseed>
+    <deployedseed>1420511919</deployedseed>
+    <deployedseed>2104122415</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Test case assuming the teacher's input gets full marks.</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>2</testcase>
+      <description>correct answer unsimplified</description>
+      <testinput>
+        <name>ans1</name>
+        <value>expr1</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty></expectedpenalty>
+        <expectedanswernote>prt1-2-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>3</testcase>
+      <description>single sign error in expansion</description>
+      <testinput>
+        <name>ans1</name>
+        <value>single_sign_error[1]</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty></expectedpenalty>
+        <expectedanswernote>prt1-3-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>4</testcase>
+      <description>sign error in expanding brackets 1 and 2</description>
+      <testinput>
+        <name>ans1</name>
+        <value>mult_sign_error12[1]</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty></expectedpenalty>
+        <expectedanswernote>prt1-4-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>5</testcase>
+      <description>sign error in expanding brackets 2 and 3</description>
+      <testinput>
+        <name>ans1</name>
+        <value>mult_sign_error23[1]</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt1-5-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>6</testcase>
+      <description>sign error in expanding brackets 1 and 3</description>
+      <testinput>
+        <name>ans1</name>
+        <value>mult_sign_error13[1]</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty></expectedpenalty>
+        <expectedanswernote>prt1-6-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

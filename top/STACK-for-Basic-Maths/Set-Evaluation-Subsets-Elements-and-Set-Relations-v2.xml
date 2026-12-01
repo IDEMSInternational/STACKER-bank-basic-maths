@@ -1,0 +1,367 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Set Evaluation: Subsets, Elements, and Set Relations v2</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>Consider the set:</p>
+<p>\(A={@A@},\)  state how many members \(A\) has, then select all statements that are true:</p>
+<ol class="HELM_parts">
+        <li>
+<p>\(A={@A@}\) has [[input:ans1]] members. [[validation:ans1]][[feedback:prt1]]</p>
+    </li>
+        <li>
+<p>Which of the following statements are true:</p>
+<p>[[input:ans2]] [[validation:ans2]]</p>
+<p>[[feedback:prt2]]</p>
+    </li>
+        </ol>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<h3>Worked Solution</h3>
+
+<ol class="HELM_parts">
+        <li>
+<p>The set \(A={@A@}\) contains \({@ta1@}\) elements. </p>
+    </li>
+        <li>
+<p>Let's evaluate each statement:</p>
+[[ if test="member(1, ta_index)" ]]
+<p> \( \emptyset \subseteq A \)</p><p>This statement is true. The empty set (\(\emptyset\)) is a subset of set \(A\).</p>
+[[/ if ]]
+
+[[ if test="member(2, ta_index)" ]]
+<p> \( \{{@element@}\} \in A \)</p><p>This statement is true, since one of the elements in set \(A\) is a set that contains the element \({@element@}\) (\(\{{@element@}\}\)), the set \(\{{@element@}\}\) is indeed an element of set \(A\).</p>
+[[/ if ]]
+
+[[ if test="member(3, ta_index)" ]]
+<p> \( \{\emptyset\} \subseteq A \)</p><p>This statement is true. The set containing the empty set (\(\{\emptyset\}\)) is a subset of set \(A\).</p>
+[[/ if ]]
+
+[[ if test="member(4, ta_index)" ]]
+<p> \( \{ \emptyset ,\{{@element@}\}\} \subseteq A \)</p><p>This statement is true. The set containing the empty set and the set containing \({@element@}\) is a subset of set \(A\).</p>
+[[/ if ]]
+   </li>
+        </ol>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[/* Define the set A */ 
+element:rand(6);
+A: set(none, {element});
+ta1:cardinality(A);
+
+/* correct answers */
+number_correct:rand(2)+1;
+corr_ans: rand_selection([
+[1, true, sconcat("\\(\\displaystyle \\emptyset  \\subseteq A \\)")],
+[2, true, sconcat("\\(\\displaystyle  \\{",element,"\\} \\in A \\)")],
+[3, true, sconcat("\\(\\displaystyle \\{\\emptyset\\} \\subseteq A \\)")],
+[4, true, sconcat("\\(\\displaystyle  \\{ \\emptyset ,\\{",element,"\\}\\} \\subseteq A \\)")]], number_correct);
+
+/* wrong answers */
+number_incorrect:5-number_correct;
+incorr_ans: rand_selection([
+[5, false, sconcat("\\(\\displaystyle \\emptyset = \\{\\emptyset\\} \\)")],
+[6, false, sconcat("\\(\\displaystyle ",element," \\in A \\)")],
+[7, false, sconcat("\\(\\displaystyle  \\{\\{",element,"\\}\\} \\in A \\)")],
+[8, false, sconcat("\\(\\displaystyle \\{ \\emptyset ,\\{",element,"\\}\\} \\in A \\)")]], number_incorrect);
+
+ma: random_permutation(append(corr_ans, incorr_ans));
+/*Worked Soln*/
+ta_index: sort(makelist(x[1], x, ma));]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>\(A={@A@},\)</p>
+<p>\(A={@A@}\) has {@ta1@}</p>
+<p>Which of the following statements are true:</p>
+<p>{@mcq_correct(ma)@}</p>]]></text>
+    </questionnote>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="author">Godfrey Wabwire</p>
+<p id="concept">a design document, not public (its link removed by STACKER, 2026-11-27)</p>
+<p id="reviewer">Mary</p>
+<p id="reviewer">Santiago Borio</p>
+<p id="description">Determining the truth of statements about elements and subsets of a set containing the empty set</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta1</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>checkbox</type>
+      <tans>ma</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options>nonotanswered</options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the correct answer*/</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the correct answer*/
+
+/*Node 2: Checks if option 5 (incorrect) was provided and selected*/
+true_opt_5:if member(5,ta_index) then ( if member(5,ans2) then 1 else 0 ) else 0;
+
+/*Node 3: Checks if option 6 (incorrect) was provided and selected*/
+true_opt_6:if member(6,ta_index) then ( if member(6,ans2) then 1 else 0 ) else 0;
+
+/*Node 4: Checks if option 7 (incorrect) was provided and selected*/
+true_opt_7:if member(7,ta_index) then ( if member(7,ans2) then 1 else 0 ) else 0;
+
+/*Node 5: Checks if option 8 (incorrect) was provided and selected*/
+true_opt_8:if member(8,ta_index) then ( if member(8,ans2) then 1 else 0 ) else 0;</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>mcq_correct(ma)</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Checks if option 5 (incorrect) was provided and selected</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>true_opt_5</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>2</truenextnode>
+        <trueanswernote>prt2-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p> \( \emptyset = \{\emptyset\} \)</p><p>This statement is not true. The empty set (\(\emptyset\)) is distinct from a set containing the empty set (\(\{\emptyset\}\)) itself.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt2-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Checks if option 6 (incorrect) was provided and selected</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>true_opt_6</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>3</truenextnode>
+        <trueanswernote>prt2-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p> \( {@element@} \in A \)</p><p>This statement is not true. The element \({@element@}\) is not directly an element of set \(A\), but the set containing \({@element@}\), i.e., \(\{{@element@}\}\), is an element of \(A\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>prt2-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description>Checks if option 7 (incorrect) was provided and selected</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>true_opt_7</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>4</truenextnode>
+        <trueanswernote>prt2-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p> \( \{\{{@element@}\}\} \in A \)</p><p> This statement is not true. The set \(\{\{{@element@}\}\}\) is not element of set \(A\).</p>
+<p>However, in set \(A\), the only sets present are \(\emptyset\) and \(\{{@element@}\}\). The set \(\{\{{@element@}\}\}\) is not one of the elements explicitly listed in set \(A\). </p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>4</falsenextnode>
+        <falseanswernote>prt2-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>4</name>
+        <description>Checks if option 8 (incorrect) was provided and selected</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>true_opt_8</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-5-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p> \( \{ \emptyset ,\{{@element@}\}\} \in A \)</p><p>This statement is not true. While the set \(\{ \emptyset ,\{{@element@}\}\}\) is a subset of set \(A\), it is not an element of set \(A\) itself.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-5-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1294168189</deployedseed>
+    <deployedseed>319344940</deployedseed>
+    <deployedseed>1666983331</deployedseed>
+    <deployedseed>904100358</deployedseed>
+    <deployedseed>714818009</deployedseed>
+    <deployedseed>1590262349</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>mcq_correct(ma)</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

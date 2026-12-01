@@ -1,0 +1,905 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Multi-Subject Pass Analysis: Solving for Specific Combinations in a Student Cohort</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Out of \({@FnCnT+FnConly+CnTonly+TnFonly+Fonly+Conly+Tonly+noSubject@}\) students it was found that,  \({@FnCnT+FnConly+TnFonly+Fonly@}\) passed in English, \({@FnCnT+FnConly+CnTonly+Conly@}\) in Mathematics, \({@FnCnT+CnTonly+TnFonly+Tonly@} \) in Science, 
+\({@TnFonly@}\) in English and Mathematics  ,
+ \({@FnConly@}\) in Mathematics and Science , 
+\( {@CnTonly@}\)  in English and Science and \( {@FnCnT@}\) in all the three subjects. Find how many passed</p>
+
+
+
+<p>(i) In English and Mathematics but not in Science?</p>
+<p>[[input:ans1]] [[validation:ans1]]</p>
+<p>[[feedback:prt1]]</p>
+
+
+
+<p>(ii) In Mathematics and Science but not in English ?</p>
+<p>[[input:ans2]] [[validation:ans2]]</p>
+<p>[[feedback:prt2]]</p>
+
+<p>(iii) In Mathematics only ?</p>
+<p>[[input:ans3]] [[validation:ans3]]</p>
+<p>[[feedback:prt3]]</p>
+
+
+<p>(ii) In more than one subject ?</p>
+<p>[[input:ans4]] [[validation:ans4]]</p>
+<p>[[feedback:prt4]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<h3>Worked solution</h3>
+
+<p> It will be useful to write the information in the question as a Venn Diagram:</p>
+
+<p>From the question, the number of students who passed all the three subjects is {@FnCnT@}.</p>
+
+[[jsxgraph height="200px" width="200px"]]
+
+    // CONTROLS:
+
+    // Set background color of Venn Diagram and Highlight color using "colorName" or "#hexCode"
+    var backgroundColor = "white";
+    var highlightColor = "pink";
+
+    // Adjust the labels for the three sections of the Venn Diagram. For LaTeX, use \\(..\\)
+    var factorLabelsOn = true;
+    var factorAName = "English";
+    var factorBName = "Mathematics";
+    var factorCName = "Science";
+    var factorFontSize = 10;
+
+    // Adjust the values in each section of the Venn Diagram. For LaTeX, use \\(..\\)
+    var secLabelsOn = true;
+    var secAnBnCVal = {#FnCnT#};
+    var secFontSize = 15;
+
+    // Adjust which sections of the Venn Diagram are highlighted
+    var highNone = false;
+    var highAnBnC = true;
+
+    // SCRIPT
+
+    // Board:
+
+    JXG.Options.text.useMathJax=true;
+    var board = JXG.JSXGraph.initBoard(divid, {
+      boundingbox: [-6, 6.2, 6, -5.7],
+      keepaspectratio:true,
+      showNavigation:false,
+      showCopyright:false,
+    });
+
+    // Venn Diagram:
+
+    var centerStyle = {
+      fixed:true,
+      visible:false
+    };
+    var centerA = board.create("point", [0,1.732], centerStyle);
+    var centerB = board.create("point", [-1.5,-0.866], centerStyle);
+    var centerC = board.create("point", [1.5,-0.866], centerStyle);
+
+    var circleStyle = {
+      fixed:true,
+      highlight:false,
+      strokeColor:"black",
+    };
+
+    var circleA = board.create("circle", [centerA,3], circleStyle);
+    var circleB = board.create("circle", [centerB,3], circleStyle);
+    var circleC = board.create("circle", [centerC,3], circleStyle);
+
+    // Factor Labels:
+
+    var labelStyle = {
+      visible:factorLabelsOn,
+      fontSize:factorFontSize,
+      fixed:true,
+      highlight:false,
+      useMathJax:true,
+      parse:false,
+      anchorX:"middle",
+      anchorY:"middle"
+    };
+
+    var labelA = board.create("text",[0,5.2,factorAName], labelStyle);
+    var labelB = board.create("text",[-2.2,-4.4,factorBName], labelStyle);
+    var labelC = board.create("text",[2.2,-4.4,factorCName], labelStyle);
+
+    // Values for each section of diagram:
+
+    var secStyle = {
+      visible:secLabelsOn,
+      fontSize:secFontSize,
+      fixed:true,
+      highlight:false,
+      useMathJax:true,
+      parse:false,
+      anchorX:"middle",
+      anchorY:"middle",
+    };
+
+    var secAnBnC = board.create("text", [0,0.1,secAnBnCVal], secStyle);
+
+    // Highlighting:
+
+    var interStyle = {
+      visible:false,
+      fixed:true
+    };
+    var outerInterAB = board.create("intersection", [circleA, circleB, 0], interStyle);
+    var outerInterAC = board.create("intersection", [circleA, circleC, 1], interStyle);
+    var outerInterBC = board.create("intersection", [circleB, circleC, 0], interStyle);
+
+    // Highlighting AnBnC:
+
+    var AnBnCfillStyle = {
+      fixed:true,
+      highlight:false,
+      strokeOpacity:0,
+      fillOpacity:1,
+      layer:3
+    };
+
+    if (highAnBnC) {
+      AnBnCfillStyle.fillColor = highlightColor;
+    } else {
+      AnBnCfillStyle.fillColor = backgroundColor;
+    };
+
+    board.create("sector", [centerC, centerA, centerB], AnBnCfillStyle);
+    board.create("sector", [centerA, centerB, centerC], AnBnCfillStyle);
+    board.create("sector", [centerB, centerC, centerA], AnBnCfillStyle);
+
+    // Highlighting A' n B' n C':
+
+    var backStyle = {
+      fixed:true,
+      highlight:false,
+      borders:{
+        fixed:true,
+        highlight:false,
+        strokeWidth:2,
+        strokeColor:"black"
+      },
+      vertices:{
+        fixed:true,
+        visible:false
+      },
+      fillOpacity:1,
+      layer:0
+    };
+
+    if (highNone) {
+      backStyle.fillColor = highlightColor;
+    } else {
+      backStyle.fillColor = backgroundColor;
+    }
+
+    var background = board.create("polygon", [[-5.2,5.8],[5.2,5.8],[5.2,-5.2],[-5.2,-5.2]], backStyle);
+
+[[/jsxgraph]]
+
+<p><br>The number of student who passed  in English and Mathematics  is \({@TnFonly@}\).<br>So, the number of student who passed in English and Mathematics but not Science is  \({@TnFonly@} - {@FnCnT@} = {@ta1@}\).</p>
+
+[[jsxgraph height="200px" width="200px"]]
+
+    // CONTROLS:
+
+    // Set background color of Venn Diagram and Highlight color using "colorName" or "#hexCode"
+    var backgroundColor = "white";
+    var highlightColor = "pink";
+
+    // Adjust the labels for the three sections of the Venn Diagram. For LaTeX, use \\(..\\)
+    var factorLabelsOn = true;
+    var factorAName = "English";
+    var factorBName = "Mathematics";
+    var factorCName = "Science";
+    var factorFontSize = 10;
+
+    // Adjust the values in each section of the Venn Diagram. For LaTeX, use \\(..\\)
+    var secLabelsOn = true;
+    var secAnBVal = {#ta1#};
+    var secAnBnCVal = {#FnCnT#};
+    var secFontSize = 15;
+
+    // Adjust which sections of the Venn Diagram are highlighted
+    var highNone = false;
+    var highAnB = true;
+    var highAnBnC = false;
+
+    // SCRIPT
+
+    // Board:
+
+    JXG.Options.text.useMathJax=true;
+    var board = JXG.JSXGraph.initBoard(divid, {
+      boundingbox: [-6, 6.2, 6, -5.7],
+      keepaspectratio:true,
+      showNavigation:false,
+      showCopyright:false,
+    });
+
+    // Venn Diagram:
+
+    var centerStyle = {
+      fixed:true,
+      visible:false
+    };
+    var centerA = board.create("point", [0,1.732], centerStyle);
+    var centerB = board.create("point", [-1.5,-0.866], centerStyle);
+    var centerC = board.create("point", [1.5,-0.866], centerStyle);
+
+    var circleStyle = {
+      fixed:true,
+      highlight:false,
+      strokeColor:"black",
+    };
+
+    var circleA = board.create("circle", [centerA,3], circleStyle);
+    var circleB = board.create("circle", [centerB,3], circleStyle);
+    var circleC = board.create("circle", [centerC,3], circleStyle);
+
+    // Factor Labels:
+
+    var labelStyle = {
+      visible:factorLabelsOn,
+      fontSize:factorFontSize,
+      fixed:true,
+      highlight:false,
+      useMathJax:true,
+      parse:false,
+      anchorX:"middle",
+      anchorY:"middle"
+    };
+
+    var labelA = board.create("text",[0,5.2,factorAName], labelStyle);
+    var labelB = board.create("text",[-2.2,-4.4,factorBName], labelStyle);
+    var labelC = board.create("text",[2.2,-4.4,factorCName], labelStyle);
+
+    // Values for each section of diagram:
+
+    var secStyle = {
+      visible:secLabelsOn,
+      fontSize:secFontSize,
+      fixed:true,
+      highlight:false,
+      useMathJax:true,
+      parse:false,
+      anchorX:"middle",
+      anchorY:"middle",
+    };
+
+    var secAnB = board.create("text", [-1.8,1.2,secAnBVal], secStyle);
+    var secAnBnC = board.create("text", [0,0.1,secAnBnCVal], secStyle);
+
+    // Highlighting:
+
+    var interStyle = {
+      visible:false,
+      fixed:true
+    };
+    var outerInterAB = board.create("intersection", [circleA, circleB, 0], interStyle);
+    var outerInterAC = board.create("intersection", [circleA, circleC, 1], interStyle);
+    var outerInterBC = board.create("intersection", [circleB, circleC, 0], interStyle);
+
+    // Highlighting AnBnC:
+
+    var AnBnCfillStyle = {
+      fixed:true,
+      highlight:false,
+      strokeOpacity:0,
+      fillOpacity:1,
+      layer:3
+    };
+
+    if (highAnBnC) {
+      AnBnCfillStyle.fillColor = highlightColor;
+    } else {
+      AnBnCfillStyle.fillColor = backgroundColor;
+    };
+
+    board.create("sector", [centerC, centerA, centerB], AnBnCfillStyle);
+    board.create("sector", [centerA, centerB, centerC], AnBnCfillStyle);
+    board.create("sector", [centerB, centerC, centerA], AnBnCfillStyle);
+
+    // Highlighting AnB/AnC/BnC:
+
+    var AnBfillStyle = {
+      fixed:true,
+      highlight:false,
+      strokeOpacity:0,
+      fillOpacity:1,
+      layer:2
+    };
+
+    if (highAnB) {
+      AnBfillStyle.fillColor = highlightColor;
+    } else {
+      AnBfillStyle.fillColor = backgroundColor;
+    };
+
+    board.create("sector", [centerA, outerInterAB, centerC], AnBfillStyle);
+    board.create("sector", [centerB, centerC, outerInterAB], AnBfillStyle);
+
+    // Highlighting A' n B' n C':
+
+    var backStyle = {
+      fixed:true,
+      highlight:false,
+      borders:{
+        fixed:true,
+        highlight:false,
+        strokeWidth:2,
+        strokeColor:"black"
+      },
+      vertices:{
+        fixed:true,
+        visible:false
+      },
+      fillOpacity:1,
+      layer:0
+    };
+
+    if (highNone) {
+      backStyle.fillColor = highlightColor;
+    } else {
+      backStyle.fillColor = backgroundColor;
+    }
+
+    var background = board.create("polygon", [[-5.2,5.8],[5.2,5.8],[5.2,-5.2],[-5.2,-5.2]], backStyle);
+
+[[/jsxgraph]]
+
+<p><br>Similarly, the number of students who passed in English and Science but not in Mathematics is {@ta_2@}.<br>And,the number of students who passed in Mathematics and Science but not in English  is {@ta2@}.</p>
+
+[[jsxgraph height="200px" width="200px"]]
+
+    // CONTROLS:
+
+    // Set background color of Venn Diagram and Highlight color using "colorName" or "#hexCode"
+    var backgroundColor = "white";
+    var highlightColor = "pink";
+
+    // Adjust the labels for the three sections of the Venn Diagram. For LaTeX, use \\(..\\)
+    var factorLabelsOn = true;
+    var factorAName = "English";
+    var factorBName = "Mathematics";
+    var factorCName = "Science";
+    var factorFontSize = 10;
+
+    // Adjust the values in each section of the Venn Diagram. For LaTeX, use \\(..\\)
+    var secLabelsOn = true;
+    var secAnBVal = {#ta1#};
+    var secAnCVal = {#ta_2#};
+    var secBnCVal = {#ta2#};
+    var secAnBnCVal = {#FnCnT#};
+    var secFontSize = 15;
+
+    // Adjust which sections of the Venn Diagram are highlighted
+    var highNone = false;
+    var highAnC = true;
+    var highBnC = true;
+    var highAnBnC = false;
+
+    // SCRIPT
+
+    // Board:
+
+    JXG.Options.text.useMathJax=true;
+    var board = JXG.JSXGraph.initBoard(divid, {
+      boundingbox: [-6, 6.2, 6, -5.7],
+      keepaspectratio:true,
+      showNavigation:false,
+      showCopyright:false,
+    });
+
+    // Venn Diagram:
+
+    var centerStyle = {
+      fixed:true,
+      visible:false
+    };
+    var centerA = board.create("point", [0,1.732], centerStyle);
+    var centerB = board.create("point", [-1.5,-0.866], centerStyle);
+    var centerC = board.create("point", [1.5,-0.866], centerStyle);
+
+    var circleStyle = {
+      fixed:true,
+      highlight:false,
+      strokeColor:"black",
+    };
+
+    var circleA = board.create("circle", [centerA,3], circleStyle);
+    var circleB = board.create("circle", [centerB,3], circleStyle);
+    var circleC = board.create("circle", [centerC,3], circleStyle);
+
+    // Factor Labels:
+
+    var labelStyle = {
+      visible:factorLabelsOn,
+      fontSize:factorFontSize,
+      fixed:true,
+      highlight:false,
+      useMathJax:true,
+      parse:false,
+      anchorX:"middle",
+      anchorY:"middle"
+    };
+
+    var labelA = board.create("text",[0,5.2,factorAName], labelStyle);
+    var labelB = board.create("text",[-2.2,-4.4,factorBName], labelStyle);
+    var labelC = board.create("text",[2.2,-4.4,factorCName], labelStyle);
+
+    // Values for each section of diagram:
+
+    var secStyle = {
+      visible:secLabelsOn,
+      fontSize:secFontSize,
+      fixed:true,
+      highlight:false,
+      useMathJax:true,
+      parse:false,
+      anchorX:"middle",
+      anchorY:"middle",
+    };
+
+    var secAnB = board.create("text", [-1.8,1.2,secAnBVal], secStyle);
+    var secAnC = board.create("text", [1.8,1.2,secAnCVal], secStyle);
+    var secBnC = board.create("text", [0,-2,secBnCVal], secStyle);
+    var secAnBnC = board.create("text", [0,0.1,secAnBnCVal], secStyle);
+
+    // Highlighting:
+
+    var interStyle = {
+      visible:false,
+      fixed:true
+    };
+    var outerInterAB = board.create("intersection", [circleA, circleB, 0], interStyle);
+    var outerInterAC = board.create("intersection", [circleA, circleC, 1], interStyle);
+    var outerInterBC = board.create("intersection", [circleB, circleC, 0], interStyle);
+
+    // Highlighting AnBnC:
+
+    var AnBnCfillStyle = {
+      fixed:true,
+      highlight:false,
+      strokeOpacity:0,
+      fillOpacity:1,
+      layer:3
+    };
+
+    if (highAnBnC) {
+      AnBnCfillStyle.fillColor = highlightColor;
+    } else {
+      AnBnCfillStyle.fillColor = backgroundColor;
+    };
+
+    board.create("sector", [centerC, centerA, centerB], AnBnCfillStyle);
+    board.create("sector", [centerA, centerB, centerC], AnBnCfillStyle);
+    board.create("sector", [centerB, centerC, centerA], AnBnCfillStyle);
+
+    // Highlighting AnB/AnC/BnC:
+
+    var AnCfillStyle = {
+      fixed:true,
+      highlight:false,
+      strokeOpacity:0,
+      fillOpacity:1,
+      layer:2
+    };
+
+    var BnCfillStyle = {
+      fixed:true,
+      highlight:false,
+      strokeOpacity:0,
+      fillOpacity:1,
+      layer:2
+    };
+
+    if (highAnC) {
+      AnCfillStyle.fillColor = highlightColor;
+    } else {
+      AnCfillStyle.fillColor = backgroundColor;
+    };
+
+    if (highBnC) {
+      BnCfillStyle.fillColor = highlightColor;
+    } else {
+      BnCfillStyle.fillColor = backgroundColor;
+    };
+
+    board.create("sector", [centerC, outerInterAC, centerB], AnCfillStyle);
+    board.create("sector", [centerA, centerB, outerInterAC], AnCfillStyle);
+
+    board.create("sector", [centerB, outerInterBC, centerA], BnCfillStyle);
+    board.create("sector", [centerC, centerA, outerInterBC], BnCfillStyle);
+
+    // Highlighting A' n B' n C':
+
+    var backStyle = {
+      fixed:true,
+      highlight:false,
+      borders:{
+        fixed:true,
+        highlight:false,
+        strokeWidth:2,
+        strokeColor:"black"
+      },
+      vertices:{
+        fixed:true,
+        visible:false
+      },
+      fillOpacity:1,
+      layer:0
+    };
+
+    if (highNone) {
+      backStyle.fillColor = highlightColor;
+    } else {
+      backStyle.fillColor = backgroundColor;
+    }
+
+    var background = board.create("polygon", [[-5.2,5.8],[5.2,5.8],[5.2,-5.2],[-5.2,-5.2]], backStyle);
+
+[[/jsxgraph]]
+
+<p><br>The number of students who passed in English is  {@FnCnT+FnConly+TnFonly+Fonly@}.<br>So, the number of students who passed only in English is \({@FnCnT+FnConly+TnFonly+Fonly@} - ({@ta1@} + {@ta2@}+{@FnCnT@}) = {@ta_2_1@}\).</p>
+<p>Similarly, the number of students who passed only in Science is  {@Conly@}.<br>And, the number of students who passed only in Mathematics is  {@ta3@}.</p>
+<p>The number of students who passed in more than one subject is \({@ta1@}+{@ta2@}+{@ta_2@}+{@FnCnT@}={@ta4@}\)</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>5.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>/* Generating random variables for question text */
+/* Intersection of all between 1 and 9 */
+FnCnT:rand(3)+1;
+/* Intersection of any two only between 11 and 30 */
+FnConly:rand(10)+FnCnT;
+CnTonly:rand_with_prohib(2,10,[FnConly])+FnCnT;
+TnFonly:rand_with_prohib(2,10,[FnConly,CnTonly])+FnCnT;
+/* Any single subject only between 31 and 60 */
+Fonly:rand(30)+31;
+Conly:rand_with_prohib(3,6,[Fonly]);
+Tonly:rand_with_prohib(3,6,[Fonly,Conly]);
+/* No subject between 11 and 30 */
+noSubject:rand(3)+2;
+
+/* Solution to (a) */
+aSol:Fonly+Conly+Tonly;
+
+
+/* Solution to (b) */
+bSol:noSports;
+
+
+ta1:TnFonly-FnCnT;
+ta2: FnConly-FnCnT;
+ta_2:CnTonly-FnCnT;
+ta_2_1:(FnCnT+FnConly+TnFonly+Fonly)-(ta1+ta2+FnCnT); 
+Conly:(FnCnT+CnTonly+TnFonly+Tonly)-(ta2+ta_2+FnCnT); 
+ta3:(FnCnT+FnConly+CnTonly+Conly)-(ta1+ta_2+FnCnT); 
+ta4:ta1+ta2+ta_2+FnCnT;</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>{@FnCnT+FnConly+CnTonly+TnFonly+Fonly+Conly+Tonly+noSubject@}students had subjects which they passed.</p>
+<p>\({@FnCnT+FnConly+TnFonly+Fonly@}\) passed in English, \({@FnCnT+FnConly+CnTonly+Conly@}\) in Mathematics , \({@FnCnT+CnTonly+TnFonly+Tonly@} \) in Science, 
+\({@TnFonly@}\) in English and Mathematics  ,
+ \({@FnConly@}\) in Mathematics and Science , 
+\( {@CnTonly@}\)  in English and Science and \( {@FnCnT@}\) in all the three subjects.</p>
+]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Emmaculate Odhiambo</p>
+<p id="Concept doc">https://docs.google.com/document/d/1AN8t1x74vdXDVf65oLIt_wvmDYmYJFPAis6D0gV7YIQ/edit#heading=h.6lvo5jsbk3rv</p>
+<p id="reviewer">Nixson Kiplagat</p>
+<p id="reviewer">Santiago Borio</p>
+<p id="description">This question requires the student to analyze the passing rates of given students across English, Mathematics, and Science.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta1</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>ta_2</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>algebraic</type>
+      <tans>ta3</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans4</name>
+      <type>algebraic</type>
+      <tans>ta4</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>3.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/* Node 1: Check correct answer */
+
+</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>2.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/* Node 1: Check correct answer */
+</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>ta_2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>ta3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt4</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4</sans>
+        <tans>ta4</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt4-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1025846942</deployedseed>
+    <deployedseed>1038067333</deployedseed>
+    <deployedseed>589910225</deployedseed>
+    <deployedseed>2022505480</deployedseed>
+    <deployedseed>1815816631</deployedseed>
+    <deployedseed>1197820499</deployedseed>
+    <deployedseed>1270324784</deployedseed>
+    <deployedseed>1714515490</deployedseed>
+    <deployedseed>224087965</deployedseed>
+    <deployedseed>493642125</deployedseed>
+    <deployedseed>705813741</deployedseed>
+    <deployedseed>859022883</deployedseed>
+    <deployedseed>8950764</deployedseed>
+    <deployedseed>753669991</deployedseed>
+    <deployedseed>1929615605</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Test case assuming the teacher's input gets full marks.</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>ta3</value>
+      </testinput>
+      <testinput>
+        <name>ans4</name>
+        <value>ta4</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt2-1-F</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt4</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt4-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

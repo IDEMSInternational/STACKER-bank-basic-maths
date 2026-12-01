@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Area and perimeter of composite shapes 2</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>Find the Area and perimeter of the following shape. (Give your answers as a multiple of \(\pi\). Hint  enter \(\pi\) as \(%pi\), for example, \(36*\pi\) can be entered as \(36 *\%pi\))</p>
+<p></p>
+<p>
+[[jsxgraph height='200px']]
+
+    // creating the board
+    JXG.Options.text.useMathJax=true;
+    var board = JXG.JSXGraph.initBoard(divid, {
+      boundingbox: [-3, 5, 4, -2],
+      axis: false, 
+      showCopyright: false,
+      showNavigation: false,
+      keepaspectratio: true
+    });
+    
+    // setting display styles for objects
+    var circleStyle = {
+      fixed: true,
+      highlight: false,
+      strokeWidth:2,
+    };
+
+    var fillStyle = {
+      fixed: true,
+      highlight: false,
+      color:'red',
+      opacity:0.4,
+      layer:1
+    };
+
+    var textStyle = {
+      parse:false,
+      useMathJax:true
+    };
+
+   
+
+   
+   var A = board.create('point', [-3,2],{
+            name: 'A'
+            ,visible:false, fixed: true});
+
+    var B = board.create('point', [-1,2],{
+      name: 'B'
+      ,visible:false, fixed: true});
+
+    var C = board.create('point',  [1,2],{
+      name: 'C'
+      ,visible:false, fixed: true});
+    var D = board.create('point', [3,2],{
+      name: 'D'
+      ,visible:false, fixed: true});
+
+var vector = board.create('arrow',[A,B],{strokeColor:'red', fixed: true});
+//alternative version of the last line:
+var vector = board.create('segment',[A,B], {name: '{#diameter_smallcircle#} cm',firstArrow: true, withLabel:true, visible:true,strokeColor:'red', fixed: true, label:{offset:[-15, 10]}});
+
+var vector = board.create('arrow',[B,C],{strokeColor:'red', fixed: true});
+//alternative version of the last line:
+var vector = board.create('segment',[B,C], {name: '{#diameter_smallcircle#} cm', firstArrow: true,withLabel:true, visible:true,strokeColor:'red', fixed: true,label:{offset:[-15, 10]}});
+
+var vector = board.create('arrow',[C,D],{strokeColor:'red', fixed: true});
+//alternative version of the last line:
+var vector = board.create('segment',[C,D], {name: '{#diameter_smallcircle#} cm',firstArrow: true, withLabel:true, visible:true,strokeColor:'red', fixed: true,label:{offset:[-15, 10]}});
+
+    var circle1 = board.create("semicircle",[D,A],{strokeWidth:2,strokeColor:'red', fixed: true});
+    var circle2 = board.create("semicircle",[A,B],{strokeWidth:2,strokeColor:'red', fixed: true});
+    var circle3 = board.create("semicircle",[C,B],{strokeWidth:2,strokeColor:'red', fixed: true});
+    var circle4 = board.create("semicircle",[C,D],{strokeWidth:2,strokeColor:'red', fixed: true});
+    
+
+    
+
+[[/jsxgraph]]
+</p>
+
+<p>Area \(=\) [[input:ans1]] \(cm^2\)[[validation:ans1]][[feedback:prt1]] </p>
+<p>Perimeter \(=\) [[input:ans2]] \(cm\) [[validation:ans2]][[feedback:prt2]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<h3>Worked solution</h3>
+<p>We first note that the shape is made of two semicircles of diameter \({@diameter_smallcircle@}\) and one semicircle of diameter \({@diameter_large@}\) with a semicircle of diameter \({@diameter_smallcircle@}\) removed.</p>
+<p>Area \(=\) (large semicircle area - small semicircle area) \(+ 2 \times \) small semicircle area</p>
+<p>\( \quad \quad =\) large semicircle area \(+\) small semicircle area</p>
+<p>\( \quad \quad = \frac{1} {2}\times \pi \times {@radius_large^2@}+\frac{1} {2} \times \pi \times {@smallcircle_radius@}\)</p>
+<p>\( \quad \quad={@ta1@}\)</p>
+<p>Perimeter \(=\) large semicircle length \(+ 3 \times \) small semicircle length</p>
+<p>\( \quad \quad = \frac{1} {2}\times 2 \times \pi \times {@radius_large@}+3 \times \frac{1} {2} \times 2 \times \pi \times {@smallcircle_radius@}\)</p>
+<p>\( \quad \quad={@ta2@}\)</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2022071300</text>
+    </stackversion>
+    <questionvariables>
+      <text>/*rem 3,perimeters and area*/
+diameter_smallcircle:rand(30)+9;/*diameter of small semicircle*/
+diameter_large:diameter_smallcircle*3;/*diameter of large semicircle*/
+smallcircle_radius:diameter_smallcircle/2; /*radius of small circle*/
+radius_large:diameter_large/2;/*radius of small circle*/
+/*area*/
+large_circle_area:1/2*%pi*(radius_large^2);/*area of the large semicircle*/
+small_circle_area:1/2*%pi*(smallcircle_radius^2);/*area of small semicircle*/
+ta1:large_circle_area+small_circle_area;
+/*perimeter*/
+largecircle_length:1/2*2*%pi*(radius_large);
+smallcircle_length:3*1/2*2*%pi*(smallcircle_radius);
+ta2:largecircle_length+smallcircle_length;</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text>\({@diameter_smallcircle@}={@ta1@},{@ta2@}\)</text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta1</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>ta2</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>ta2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>148471447</deployedseed>
+    <deployedseed>2086317466</deployedseed>
+    <deployedseed>1438509571</deployedseed>
+    <deployedseed>1592411383</deployedseed>
+    <deployedseed>628814360</deployedseed>
+    <deployedseed>1699183700</deployedseed>
+    <deployedseed>1138853771</deployedseed>
+    <deployedseed>1959316295</deployedseed>
+    <deployedseed>1303059731</deployedseed>
+    <deployedseed>1436845332</deployedseed>
+    <deployedseed>167562481</deployedseed>
+    <deployedseed>632695012</deployedseed>
+    <deployedseed>1231674566</deployedseed>
+    <deployedseed>1829670478</deployedseed>
+    <deployedseed>1805051427</deployedseed>
+    <deployedseed>1312448057</deployedseed>
+    <deployedseed>1487858708</deployedseed>
+    <deployedseed>2105670085</deployedseed>
+    <deployedseed>1166526363</deployedseed>
+    <deployedseed>1844954403</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

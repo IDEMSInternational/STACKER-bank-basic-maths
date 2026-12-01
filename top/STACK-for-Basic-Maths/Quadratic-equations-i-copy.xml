@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="calculated">
+    <name>
+      <text>Quadratic equations (i) (copy)</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<h4 style="text-align: left;">solve the quadratic equation below:</h4>
+<p></p>
+<p><sup>  @\( x^2 -2x+1=0 \)</sup></p>
+<p></p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Factorize the quadratic equation</p>
+<h4><sup><span style="font-size: 22.5px;">@</span>  "\( x^2 -2x+1=0 \") to obtain;</sup></h4>
+<p><sup>\( (x-1) (x-1)=0 \)</sup></p>
+<p><sup>\( x-1 =0 or x-1 =0 \)<br></sup></p>
+<p><sup>this solves to \( x=1 \)</sup></p>
+<p><sup> </sup></p>
+<p></p>
+<p></p>
+<p></p>
+<p></p>]]></text>
+    </generalfeedback>
+    <defaultgrade>2.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <synchronize>1</synchronize>
+    <single>0</single>
+    <answernumbering>abc</answernumbering>
+    <shuffleanswers>1</shuffleanswers>
+    <correctfeedback>
+      <text></text>
+    </correctfeedback>
+    <partiallycorrectfeedback>
+      <text></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback>
+      <text></text>
+    </incorrectfeedback>
+<answer fraction="100">
+<text>{a-b}{c-d}</text>
+    <tolerance>0</tolerance>
+    <tolerancetype>2</tolerancetype>
+    <correctanswerformat>2</correctanswerformat>
+      <correctanswerlength>1</correctanswerlength>
+      <feedback format="html">
+        <text><![CDATA[<p dir="ltr" style="text-align: left;">The correct answer is <strong>x = 1</strong></p>]]></text>
+      </feedback>
+    </answer>
+<answer fraction="0">
+<text>{a-b}{c-d}</text>
+    <tolerance>0</tolerance>
+    <tolerancetype>2</tolerancetype>
+    <correctanswerformat>1</correctanswerformat>
+      <correctanswerlength>2</correctanswerlength>
+      <feedback format="html">
+        <text><![CDATA[<p dir="ltr" style="text-align: left;">The correct answer is <strong>x = 1</strong></p>]]></text>
+      </feedback>
+    </answer>
+    <unitgradingtype>0</unitgradingtype>
+    <unitpenalty>0.1000000</unitpenalty>
+    <showunits>3</showunits>
+    <unitsleft>0</unitsleft>
+<dataset_definitions>
+<dataset_definition>
+    <status><text>shared</text>
+</status>
+    <name><text>a-b</text>
+</name>
+    <type>calculated</type>
+    <distribution><text>uniform</text>
+</distribution>
+    <minimum><text>1.0</text>
+</minimum>
+    <maximum><text>10.0</text>
+</maximum>
+    <decimals><text>1</text>
+</decimals>
+    <itemcount>0</itemcount>
+</dataset_definition>
+<dataset_definition>
+    <status><text>shared</text>
+</status>
+    <name><text>c-d</text>
+</name>
+    <type>calculated</type>
+    <distribution><text>uniform</text>
+</distribution>
+    <minimum><text>1.0</text>
+</minimum>
+    <maximum><text>10.0</text>
+</maximum>
+    <decimals><text>1</text>
+</decimals>
+    <itemcount>0</itemcount>
+</dataset_definition>
+</dataset_definitions>
+  </question>
+</quiz>

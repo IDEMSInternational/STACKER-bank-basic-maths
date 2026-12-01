@@ -1,0 +1,9 @@
+GOAL: List the Cartesian product of two small sets as ordered pairs, and count the elements of the Cartesian product of two other sets.
+DESCRIPTION: Part (a) gives two sets `A` and `B` of up to three elements (numbers and multiples of x or y) and asks for A x B, typed as a set of pairs in square brackets, {[x1,y1],[x2,y2],...}. Part (b) gives two sets `C` and `D` of 2 to 6 elements and asks for the number of elements of C x D. Both boxes are algebraic.
+STRUCTURE: Two independent parts shown together, marked by `prt1` and `prt2`.
+RANDOMIZATION: `A` and `B` share the entry `shared_entry` (0 to 9) and each has another integer 0 to 9 and a multiple 0 to 9 of x (for `A`) or y (for `B`); repeats merge, so a set may have fewer than three elements. `len_C` and `len_D` are integers from 2 to 6; `C` and `D` are random selections of that many items from a pool of six built from random integers and multiples of x, y, z.
+ANSWER TESTS: (a) the key `t_ans1` is cartesian_product(`A`, `B`), compared by algebraic equivalence, so the pairs may come in any order but each pair's order matters. (b) the key `t_ans2` is `len_C`*`len_D`, by algebraic equivalence.
+FEEDBACK: (a) After a wrong answer, it recognises the union of the sets, their intersection, and B x A, each with 0 and an explanation of the Cartesian product (order of the factors for B x A). For any other wrong set it then lists the pairs the student gave that are not in A x B and the pairs of A x B that are missing, all scoring 0. (b) It recognises the size of the union of `C` and `D` and the sum `len_C`+`len_D`, both 0, with an explanation. The general feedback defines the product, gives A x B, and explains n(C x D) = n(C)*n(D) with a table.
+KEYWORDS: sets; ordered pairs; Cartesian product; cardinality; multiplication principle, Cartesian product, ordered pairs, sets, relations, cardinality, counting
+
+<!-- written from the question by Claude Opus, 2026-11-29; edit it and the build keeps your text -->

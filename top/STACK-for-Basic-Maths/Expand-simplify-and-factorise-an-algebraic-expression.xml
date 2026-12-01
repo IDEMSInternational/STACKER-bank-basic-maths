@@ -1,0 +1,435 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Expand, simplify and factorise an algebraic expression</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>(a) Expand the following expression and collect any like terms.</p>
+<p style="margin-left: 30px">\( {@a1*var1@} ({@a2*var1^p1@}+{@a3*var1^p2@})-{@a4@} ({@a5*var1^p3@}-{@a6*var1^p4@}) = \) [[input:ans1]] [[validation:ans1]]</p>
+<p>[[feedback:prt1]]</p>
+
+<br>
+
+<p>(b) Factorise fully the following expression:</p>
+<p style="margin-left: 30px">\({@c1*var2^p5*var3^p6@}+{@c2*var2^p7*var3^p8@}-{@c3*var2^p9*var3^p10@} = \) [[input:ans2]] [[validation:ans2]]
+<p>[[feedback:prt2]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked solution</h3>
+
+<p>(a) We first need to expand both sets of brackets:</p>
+
+<p style="margin-left: 30px">\(\begin{align*} 
+{@a1*var1@} ({@a2*var1^p1@}+{@a3*var1^p2@}) - {@a4@} ({@a5*var1^p3@}-{@a6*var1^p4@}) 
+&= {@a1*var1@} \cdot {@a2*var1^p1@} + {@a1*var1@} \cdot {@a3*var1^p2@} - {@a4@} \cdot {@a5*var1^p3@} - {@a4@} \cdot ({@-a6*var1^p4@}) \\
+&= {@a1*var1*a2*var1^p1@} + {@a1*var1*a3*var1^p2@} - {@a4*a5*var1^p3@} + {@a4*a6*var1^p4@} 
+\end{align*}\)</p>
+
+<p>We now might have to collect the like terms, if there are any, to get a final answer of, \({@ta1@}\)</p>
+
+<br>
+
+<p>(b) We first need to identify the highest common factor of the coefficients, and the highest common factor of each variable in order to extract the full highest common factor between all of the terms.</p>
+
+<p>In the case of the coefficients, we have {@c1@}, {@c2@} and {@c3@}, whose highest common factor is {@2^pm2*3^pm3@}.</p>
+
+<p>Next, we determine the largest power of {@var2@} that is common to each of the terms, which is {@var2^(min(p5,p7,p9))@}.</p>
+
+<p>Similarly, we determine the largest power of {@var3@}, that is common to each of the terms, which is {@var3^(min(p6,p8,p10))@}.</p>
+
+<p>So we know that the highest common factor of the three terms in the expression is {@2^pm2*3^pm3*var2^(min(p5,p7,p9))*var3^(min(p6,p8,p10))@}.</p>
+
+<br>
+
+<p>We now note that, 
+
+<p style="margin-left: 30px">\( {@term1@} = {@2^pm2*3^pm3*var2^(min(p5,p7,p9))*var3^(min(p6,p8,p10))@} \cdot {@term1/(2^pm2*3^pm3*var2^(min(p5,p7,p9))*var3^(min(p6,p8,p10)))@} \)</p>
+
+<p style="margin-left: 30px">\( {@term2@} = {@2^pm2*3^pm3*var2^(min(p5,p7,p9))*var3^(min(p6,p8,p10))@} \cdot {@term2/(2^pm2*3^pm3*var2^(min(p5,p7,p9))*var3^(min(p6,p8,p10)))@} \) </p>
+
+<p style="margin-left: 30px">\( {@term3@} = {@2^pm2*3^pm3*var2^(min(p5,p7,p9))*var3^(min(p6,p8,p10))@} \cdot {@term3/(2^pm2*3^pm3*var2^(min(p5,p7,p9))*var3^(min(p6,p8,p10)))@} \)</p>
+
+<br>
+
+<p>So, extracting the highest common factor gives us,</p>
+<p style="margin-left: 30px">\({@quest2@} = {@ta2@}\)</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>var1:rand([a,b,c,d]);
+a1:rand(5)+2;
+a2:rand(7)+2;
+p1:rand(3)+2;
+a3:rand_with_prohib(2,8,[a2]);
+p2:rand_with_prohib(2,4,[p1]);
+a4:rand(5)+2;
+a5:rand(7)+2;
+p3:rand(3)+3;
+a6:rand_with_prohib(2,8,[a5]);
+p4:rand_with_prohib(2,6,[p3]);
+quest1:a1*var1*(a2*var1^p1+a3*var1^p2)-a4*(a5*var1^p3-a6*var1^p4);/*first expression*/
+ta1:expand(quest1);/*first expression in simplified form*/
+ta1_a:factor(ta1);
+var3:rand([p,q,r,s]);
+var2:rand([a,b,c,d]);
+p5:rand(4)+2;
+p6:rand(5)+2;
+p7:rand_with_prohib(3,6,[p5]);
+p8:rand(4)+3;
+p9:rand_with_prohib(3,7,[p5,p7]);
+p10:rand(4)+2;
+p21:rand(3)+1;
+p22:rand_with_prohib(1,3,[p21]);
+p23:rand(3)+1;
+pm2:min(p21,p22,p23);
+p31:rand(3)+1;
+p32:rand(3)+1;
+p33:rand_with_prohib(1,3,[p31]);
+pm3:min(p31,p32,p33);
+p51:rand(2);
+p52:0;
+p53:rand_with_prohib(0,1,[p51]);
+c1:2^p21*3^p31*5^p51;
+c2:2^p22*3^p32*5^p52;
+c3:2^p23*3^p33*5^p53;
+term1:c1*var2^p5*var3^p6;
+term2:c2*var2^p7*var3^p8;
+term3:c3*var2^p9*var3^p10;
+quest2:term1+term2-term3;/*second expression*/
+hcf:simplify(term1*term2*term3/lcm(term1,term2,term3));
+
+ta2:hcf*simplify(quest2/hcf);/*second expression factorized*/
+ta2_alt:-hcf*simplify(-quest2/hcf)
+</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>first expression: \( {@a1*var1@}\cdot ({@a2*var1^p1@}+{@a3*var1^p2@})-{@a4@}\cdot ({@a5*var1^p3@}-{@a6*var1^p4@})\)</p>
+<p>answer: {@ta1@}</p>
+<p>second expression:  \({@c1*var2^p5*var3^p6@}+{@c2*var2^p7*var3^p8@}-{@c3*var2^p9*var3^p10@}\)</p>
+<p>answer: {@ta2@}</p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Emmaculate Odhiambo</p>
+<p id="concept">N/A</p>
+<p id="reviewer">Godfrey Wabwire</p>
+<p id="reviewer">Dan Kelly</p>
+<p id="description"> Given an algebraic expression, need to expand, simplify and factorize. </p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta1</tans>
+      <boxsize>20</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>ta2</tans>
+      <boxsize>20</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Comparing ta with sa algebraically</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Compares sa with factorized ta </description>
+        <answertest>Expanded</answertest>
+        <sans>ans1</sans>
+        <tans>ta1_a</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Comparing ta with sa algebraically</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>ta2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>The answer you have given is is not equivalent to \({@quest2@}\).</p>]]></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Checks for correct answer</description>
+        <answertest>EqualComAss</answertest>
+        <sans>ans2</sans>
+        <tans>ta2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt2-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Checks for alternate correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>ta2_alt</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>The answer you have given is equal to {@quest1@}.
+<br>However you have not factorized the expression fully.</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1971864648</deployedseed>
+    <deployedseed>212154553</deployedseed>
+    <deployedseed>680430527</deployedseed>
+    <deployedseed>1410269873</deployedseed>
+    <deployedseed>257945857</deployedseed>
+    <deployedseed>1191522384</deployedseed>
+    <deployedseed>1772808073</deployedseed>
+    <deployedseed>724285927</deployedseed>
+    <deployedseed>222101506</deployedseed>
+    <deployedseed>861040804</deployedseed>
+    <deployedseed>1596340885</deployedseed>
+    <deployedseed>426220096</deployedseed>
+    <deployedseed>1192115231</deployedseed>
+    <deployedseed>1353231188</deployedseed>
+    <deployedseed>1797243047</deployedseed>
+    <deployedseed>556901775</deployedseed>
+    <deployedseed>977306156</deployedseed>
+    <deployedseed>1757062596</deployedseed>
+    <deployedseed>988621995</deployedseed>
+    <deployedseed>379301257</deployedseed>
+    <deployedseed>972647428</deployedseed>
+    <deployedseed>825096519</deployedseed>
+    <deployedseed>12570424</deployedseed>
+    <deployedseed>289924302</deployedseed>
+    <deployedseed>1311311529</deployedseed>
+    <deployedseed>1823560958</deployedseed>
+    <deployedseed>1534545769</deployedseed>
+    <deployedseed>719605811</deployedseed>
+    <deployedseed>1562820405</deployedseed>
+    <deployedseed>109562137</deployedseed>
+    <deployedseed>181223664</deployedseed>
+    <deployedseed>1239465653</deployedseed>
+    <deployedseed>480633773</deployedseed>
+    <deployedseed>769608428</deployedseed>
+    <deployedseed>912971106</deployedseed>
+    <deployedseed>931731876</deployedseed>
+    <deployedseed>1795360136</deployedseed>
+    <deployedseed>1369006707</deployedseed>
+    <deployedseed>376710277</deployedseed>
+    <deployedseed>187538564</deployedseed>
+    <deployedseed>705283850</deployedseed>
+    <deployedseed>2029714241</deployedseed>
+    <deployedseed>414440550</deployedseed>
+    <deployedseed>139849023</deployedseed>
+    <deployedseed>1983277657</deployedseed>
+    <deployedseed>362790087</deployedseed>
+    <deployedseed>1569553336</deployedseed>
+    <deployedseed>252346489</deployedseed>
+    <deployedseed>112523271</deployedseed>
+    <deployedseed>1748741095</deployedseed>
+    <deployedseed>94909281</deployedseed>
+    <deployedseed>515972901</deployedseed>
+    <deployedseed>1180195640</deployedseed>
+    <deployedseed>1980457342</deployedseed>
+    <deployedseed>446133031</deployedseed>
+    <deployedseed>1544196560</deployedseed>
+    <deployedseed>1771052030</deployedseed>
+    <deployedseed>39891363</deployedseed>
+    <deployedseed>429547789</deployedseed>
+    <deployedseed>2110892211</deployedseed>
+    <deployedseed>104529027</deployedseed>
+    <deployedseed>175830658</deployedseed>
+    <deployedseed>907950451</deployedseed>
+    <deployedseed>1933050615</deployedseed>
+    <deployedseed>1101771258</deployedseed>
+    <deployedseed>1116987755</deployedseed>
+    <deployedseed>1330717875</deployedseed>
+    <deployedseed>295228255</deployedseed>
+    <deployedseed>518030099</deployedseed>
+    <deployedseed>1913832409</deployedseed>
+    <deployedseed>816251305</deployedseed>
+    <deployedseed>1475062811</deployedseed>
+    <deployedseed>466780809</deployedseed>
+    <deployedseed>994470137</deployedseed>
+    <deployedseed>1905412423</deployedseed>
+    <deployedseed>1323051324</deployedseed>
+    <deployedseed>971576156</deployedseed>
+    <deployedseed>1154353681</deployedseed>
+    <deployedseed>973245769</deployedseed>
+    <deployedseed>1979920938</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-3-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-2-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

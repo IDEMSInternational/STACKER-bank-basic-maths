@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Determining the Universal Set for Given Sets A, B, and C</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>Given the sets \(A = {@A@}, \, B = {@B@},\)  and \(C = {@C@}\).</p>
+<p> Select the universal set of all the <b>three sets</b> from the following:</p>
+<p>[[input:ans2]] [[validation:ans2]]</p>
+<p>[[feedback:prt2]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p>Given the sets \(A = {@A@}, \, B = {@B@},\)  and \(C = {@C@}\).</p>
+<p>The universal set must contain all the elements from the sets \(A,\, B\), and \(C\). </p>
+<p>\(U={@universal_set_2@}\): This set contains all the elements from the sets \(A,\, B,\) and \(C\)</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[/* Define sets A, B, and C */
+n1:rand(4)+2;
+n2:rand(4)+2;
+n3:rand(4)+3;
+A:setify(makelist((rand_with_prohib(1,10,[n2])),i,1,n1));
+B:setify(makelist((rand_with_prohib(2,10,[n1])),i,1,n2));
+C:setify(makelist((rand_with_prohib(2,10,[n1,n2])),i,1,n3));
+universal_set_1: union(A,B); 
+universal_set_2: union(A,B,C); /*correct answer*/
+universal_set_3: B;  
+universal_set_4: setdifference(A,C);
+
+/* correct answer */
+corr_ans:[[1, true, sconcat("\\(\\displaystyle  \\{",universal_set_2,"\\} \\)")]];
+
+/* wrong answers */
+incorr_ans: rand_selection([
+[2, false, sconcat("\\(\\displaystyle \\{",universal_set_1,"\\} \\)")],
+[3, false, sconcat("\\(\\displaystyle \\{",universal_set_3,"\\} \\)")],
+[4, false, sconcat("\\(\\displaystyle  \\{",universal_set_4,"\\}\\)")]], 2);
+
+ma: random_permutation(append(corr_ans, incorr_ans));
+/*Worked Soln*/
+ta_index: sort(makelist(x[1], x, ma));]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>Given the sets \(A = {@A@}, \, B = {@B@},\)  and \(C = {@C@}\).</p>
+<p>The universal set \({@universal_set_2@}\)</p>
+<p>The universal set \({@universal_set_1@}\)</p>
+<p>The universal set \({@universal_set_3@}\)</p>
+<p>The universal set \({@universal_set_4@}\)</p>]]></text>
+    </questionnote>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="author">Godfrey Wabwire</p>
+<p id="concept">a design document, not public (its link removed by STACKER, 2026-11-27)</p>
+<p id="reviewer">Mary</p>
+<p id="reviewer">Santiago Borio</p>
+<p id="description">Determining the truth of statements about elements and subsets of a set containing the empty set</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans2</name>
+      <type>radio</type>
+      <tans>ma</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options>nonotanswered</options>
+    </input>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the correct answer*/
+
+/*Node 2: Checks if option 2 (incorrect) was provided and selected*/
+true_opt_2:if member(2,ta_index) then ( if member(2,ans2) then 1 else 0 ) else 0;
+
+/*Node 3: Checks if option 3 (incorrect) was provided and selected*/
+true_opt_3:if member(3,ta_index) then ( if member(3,ans2) then 1 else 0 ) else 0;
+
+/*Node 4: Checks if option 4 (incorrect) was provided and selected*/
+true_opt_4:if member(4,ta_index) then ( if member(4,ans2) then 1 else 0 ) else 0;</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>mcq_correct(ma)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Checks if option 2 (incorrect) was provided and selected</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>true_opt_2</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>2</truenextnode>
+        <trueanswernote>prt2-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>{@universal_set_1@}: This set only contains elements from sets \(A = {@A@}\) and \( B = {@B@},\) and some lacks some elements from set \(C= {@C@}\). Therefore, this is not the universal set.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt2-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Checks if option 3 (incorrect) was provided and selected</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>true_opt_3</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>3</truenextnode>
+        <trueanswernote>prt2-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>{@universal_set_3@}: This set only contains elements from set \( B = {@B@}\). Therefore, this is not the universal set.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>prt2-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description>Checks if option 4 (incorrect) was provided and selected</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>true_opt_4</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>{@universal_set_4@}: This set only contains elements from sets \(A = {@A@}\) and \( C = {@C@},\) and some lacks some elements from set \(B= {@B@}\). Therefore, this is not the universal set.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>319344940</deployedseed>
+    <deployedseed>1666983331</deployedseed>
+    <deployedseed>904100358</deployedseed>
+    <deployedseed>714818009</deployedseed>
+    <deployedseed>1590262349</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans2</name>
+        <value>first(mcq_correct(ma))</value>
+      </testinput>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

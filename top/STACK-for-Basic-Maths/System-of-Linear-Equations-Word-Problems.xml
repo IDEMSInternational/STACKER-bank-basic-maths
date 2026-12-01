@@ -1,0 +1,424 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>System of Linear Equations Word Problems</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Solve the following word problems leading to systems of linear equations.</p>
+
+<p>(a) We have two integers. The sum of \({@no_times_1@}\) times the smaller integer and \({@no_times_2@}\) times the larger integer is \({@a@}\). 
+<br>When \({@aa@}\) times the larger is added to \({@bb@}\) times the smaller, the result is \({@b@}\).
+<br>Find the integers.</p>
+
+<p style="margin-left: 30px">Larger Integer: [[input:ans1]] [[validation:ans1]]</p>
+<p>[[feedback:prt1]]</p>
+
+<p style="margin-left: 30px">Smaller Integer: [[input:ans2]] [[validation:ans2]]</p>
+<p>[[feedback:prt2]]</p>
+
+<br>
+
+<p>(b) In a two-digit number, the sum of the digits is \({@sum@}\). 
+<br>Twice the tens digit {@display_opt@} the units digit by \({@abs(difference)@}\). 
+<br>Find the number.</p>
+
+<p style="margin-left: 30px">The number is [[input:ans3]] [[validation:ans3]]</p>
+<p>[[feedback:prt3]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked solution</h3>
+<p>(a) To solve the problem, we need to first form a linear system from the conditions on the integers given.
+<br>We will write \(x\) for the larger integer and \(y\) for the smaller.</p>
+
+<p>The statement, "the sum of \({@no_times_1@}\) times the smaller integer and \({@no_times_2@}\) times the larger integer is \({@a@}\)", will form a first linear equation.</p>
+<p style="margin-left: 30px">\({@expr1@}\)</p>
+<p>The statement, "when \({@aa@}\) times the larger integer is is added from \({@bb@}\) times the smaller, the result is \({@b@}\)", will form a second linear equation.</p>
+<p style="margin-left: 30px">\({@expr2@}\)</p>
+
+<br>
+
+<p>We can solve for \(x\) in the first linear equation.</p>
+<p style="margin-left: 30px">\(x={@soln1a@}\)</p>
+
+<p>Now, substitute for the value of \(x\) above in the second linear equation and solve for \(y\).</p>
+<p style="margin-left: 30px">\(y={@y_value@}\)</p>
+
+<p>Substituting \(y={@y_value@}\) into \(x={@soln1a@}\) , we have the value of \(x\).</p>
+<p style="margin-left: 30px">\(x={@x_value@}\)</p>
+
+<br>
+
+<p>(b) We will take \(y\) to be the unit digit and \(x\) to be the tens digit.</p>
+<p>The first statement in (b) can be written as a linear equation, \({@c@}\), while the second statement can be written as, \({@eq@}\).
+<br>Solving for \(x\) in the first of these linear equations,</p>
+<p style="margin-left: 30px">\(x={@soln1@}\)</p>
+
+<p>We can substitute this value of \(x\) above into the other linear equation and solve for \(y\).</p>
+<p style="margin-left: 30px">\(y={@units_partB@}\)</p>
+
+<p>Substituting \(y={@units_partB@}\) into \(x={@soln1@}\) , we have the value of \(x\) as</p>
+<p style="margin-left: 30px">\(x={@tens_partB@}\)</p>
+
+<p>Therefore the number that is formed is \({@ta3@}\).</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[/*expression 1*/
+yy:rand(3)+2;
+xx:yy+rand(2)+2;/*value of x and y*/
+no_times_2:rand(5)+3;/*smaller interger*/
+no_times_1:no_times_2+rand(3)+1;/*larger interger*/
+a:no_times_1*yy+no_times_2*xx;
+expr1:no_times_1*y+no_times_2*x=a;
+
+/*expression 2*/
+aa:rand_with_prohib(2,5,[no_times_2]); /*smaller interger*/
+bb:aa+rand(2)+1;/*larger interger*/
+b:aa*xx+bb*yy;
+expr2:aa*x+bb*y=b;
+
+
+/*worked solution variables*/
+expr1:no_times_1*y+no_times_2*x=a;
+expr2:aa*x+bb*y=b;
+soln1a:rhs((solve(expr1,x))[1]);
+soln2a:subst(soln1a,x,expr2);
+y_value:rhs(solve(soln2a,y)[1]);
+sln1a:subst(y_value,y,expr1);
+x_value:rhs(solve(sln1a,x)[1]);
+/*model answers*/
+ta1:xx;
+ta2:yy;
+
+/*part B*/
+num:rand(90)+10;
+tens:floor(num/10);
+units:num-10*tens;
+for i:1 while (2*tens=units) do (num:rand(90)+10,tens:floor(num/10),units:num-10*tens);
+
+sum:tens+units;
+c:x+y=sum;
+difference:2*tens-units;
+eq:2*x-y=difference;
+ta3:num;
+
+display_opt:if difference < 0 then "is smaller than" else if difference > 0 then "exceeds";
+
+/*part B worked solution variables*/
+c:x+y=sum;
+eq:2*x-y=difference;
+soln1:rhs((solve(c,x))[1]);
+soln2:subst(soln1,x,eq);
+units_partB:rhs(solve(soln2,y)[1]);
+sln1:subst(units_partB,y,c);
+tens_partB:rhs(solve(sln1,x)[1]);]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>The sum of \({@no_times_1@}\) times a smaller integer and \({@no_times_2@}\)  times a larger integer is \({@a@}\). 
+<br>When \({@aa@}\) times the larger integer is added from \({@bb@}\) times the smaller, the result is \({@b@}\)
+<p>Larger Integer \(= {@ta1@}\)</p>
+<p>Smaller Integer  \(= {@ta2@}\)</p>
+<p>In a two-digit number, the sum of the digits is \({@sum@}\). Twice the tens digit {@display_opt@} the units digit by \({@abs(difference)@}\)
+<p>The number is \({@ta3@}\)</p>
+]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Emmaculate Odhiambo</p>
+<p id="concept">N/A</p>
+<p id="reviewer">Nixson Kiplagat</p>
+<p id="reviewer">Georg Osang</p>
+<p id="description"> Solve a word problem involving a system of linear equations where the sum of a certain number of times a larger integer and a certain number of times a smaller integer is given, along with a condition involving the integers.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta1</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>ta2</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>numerical</type>
+      <tans>ta3</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1:Checks for the correct smaller integer*/</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct smaller integer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1:Checks for the correct larger integer*/</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct larger integer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>ta2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1:Checks for the correct two digit number*/</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct two digit number</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>ta3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>919432878</deployedseed>
+    <deployedseed>1048678992</deployedseed>
+    <deployedseed>768503784</deployedseed>
+    <deployedseed>1380082607</deployedseed>
+    <deployedseed>604175533</deployedseed>
+    <deployedseed>541502121</deployedseed>
+    <deployedseed>625460174</deployedseed>
+    <deployedseed>1278834900</deployedseed>
+    <deployedseed>779334418</deployedseed>
+    <deployedseed>22253492</deployedseed>
+    <deployedseed>1293976535</deployedseed>
+    <deployedseed>95964179</deployedseed>
+    <deployedseed>1373235621</deployedseed>
+    <deployedseed>1934616092</deployedseed>
+    <deployedseed>422000029</deployedseed>
+    <deployedseed>1450658405</deployedseed>
+    <deployedseed>1156828618</deployedseed>
+    <deployedseed>1378610013</deployedseed>
+    <deployedseed>750896375</deployedseed>
+    <deployedseed>2025933313</deployedseed>
+    <deployedseed>1700419734</deployedseed>
+    <deployedseed>782688682</deployedseed>
+    <deployedseed>1215142929</deployedseed>
+    <deployedseed>1692645620</deployedseed>
+    <deployedseed>1636156819</deployedseed>
+    <deployedseed>1429536477</deployedseed>
+    <deployedseed>1402414868</deployedseed>
+    <deployedseed>1577953175</deployedseed>
+    <deployedseed>871856077</deployedseed>
+    <deployedseed>1833089185</deployedseed>
+    <deployedseed>70930889</deployedseed>
+    <deployedseed>1871701101</deployedseed>
+    <deployedseed>1773278119</deployedseed>
+    <deployedseed>874032800</deployedseed>
+    <deployedseed>1853819860</deployedseed>
+    <deployedseed>76111055</deployedseed>
+    <deployedseed>1754326994</deployedseed>
+    <deployedseed>1544240727</deployedseed>
+    <deployedseed>955091509</deployedseed>
+    <deployedseed>1125468606</deployedseed>
+    <deployedseed>1545002994</deployedseed>
+    <deployedseed>1241754100</deployedseed>
+    <deployedseed>1348132994</deployedseed>
+    <deployedseed>1825707623</deployedseed>
+    <deployedseed>1651604816</deployedseed>
+    <deployedseed>660283237</deployedseed>
+    <deployedseed>263571919</deployedseed>
+    <deployedseed>10812634</deployedseed>
+    <deployedseed>644673297</deployedseed>
+    <deployedseed>780244159</deployedseed>
+    <deployedseed>164401513</deployedseed>
+    <deployedseed>1819219370</deployedseed>
+    <deployedseed>317826529</deployedseed>
+    <deployedseed>1219995433</deployedseed>
+    <deployedseed>1880994878</deployedseed>
+    <deployedseed>93868378</deployedseed>
+    <deployedseed>1169907407</deployedseed>
+    <deployedseed>1496787389</deployedseed>
+    <deployedseed>1768967849</deployedseed>
+    <deployedseed>1489377925</deployedseed>
+    <deployedseed>1122819423</deployedseed>
+    <deployedseed>837818680</deployedseed>
+    <deployedseed>1894983713</deployedseed>
+    <deployedseed>660536012</deployedseed>
+    <deployedseed>1821420515</deployedseed>
+    <deployedseed>1604898617</deployedseed>
+    <deployedseed>689002338</deployedseed>
+    <deployedseed>1692505516</deployedseed>
+    <deployedseed>590085370</deployedseed>
+    <deployedseed>940894163</deployedseed>
+    <deployedseed>1600342247</deployedseed>
+    <deployedseed>558381711</deployedseed>
+    <deployedseed>717360813</deployedseed>
+    <deployedseed>2053016060</deployedseed>
+    <deployedseed>2015803536</deployedseed>
+    <deployedseed>525227085</deployedseed>
+    <deployedseed>905057488</deployedseed>
+    <deployedseed>1228566715</deployedseed>
+    <deployedseed>1225439374</deployedseed>
+    <deployedseed>452010099</deployedseed>
+    <deployedseed>2119006326</deployedseed>
+    <deployedseed>140178426</deployedseed>
+    <deployedseed>971269285</deployedseed>
+    <deployedseed>1143981737</deployedseed>
+    <deployedseed>524019452</deployedseed>
+    <deployedseed>514932490</deployedseed>
+    <deployedseed>1237618463</deployedseed>
+    <deployedseed>1064154220</deployedseed>
+    <deployedseed>1091531915</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

@@ -1,0 +1,9 @@
+GOAL: The student finds the size of the largest set contained in two given number sets, and builds two sets of countries with given sizes and a given size for their union.
+DESCRIPTION: (a) Given A and B, each of five numbers from 1..12, give the cardinality of the largest C with C ⊆ A and C ⊆ B, i.e. |A ∩ B|; one box. (b) From the universal set of ten East and North-East African countries, the student enters sets D and E (as sets of quoted strings) with |D| = k, |E| = l and |D ∪ E| = m, and then D ∪ E itself; three boxes.
+STRUCTURE: Part (a) has its own tree. In part (b), D and E are marked together by one tree, and the union box by another.
+RANDOMIZATION: (a) A and B are five distinct numbers each from 1..12. `aa` is only in A and `bb` only in B, while `gg`..`jj` avoid only `aa` and `bb`, so they may coincide with A's `cc`..`ff`; |A ∩ B| ranges from 0 to 4. (b) k, l and m come from the teacher's example sets, built by sending a random list of indices to D when even and to E when odd. D and E are therefore always disjoint, and m = k + l.
+ANSWER TESTS: (a) `ta1` = |A ∩ B| by value. (b) D and E count as right when |D| = k, |E| = l and |D ∪ E| = m; any sets that meet this are accepted. The union box is compared with the teacher's own union `set_DUE`.
+FEEDBACK: (a) A wrong answer gets 0 and is told the right value. (b) Right size for D but not E gets 0.5, and the same the other way round. Both sizes right but the wrong union size gets 0.75. Each case has a message. The union box gets 1 or 0. Penalty 0.1. The general feedback is a worked solution giving A ∩ B and one example of D and E.
+KEYWORDS: sets in roster notation; subsets; intersection; cardinality; union; universal set, cardinality, intersection, subset, union, sets, roster notation, universal set, example sets, countries, set size
+
+<!-- written from the question by Claude Opus, 2026-11-29; edit it and the build keeps your text -->

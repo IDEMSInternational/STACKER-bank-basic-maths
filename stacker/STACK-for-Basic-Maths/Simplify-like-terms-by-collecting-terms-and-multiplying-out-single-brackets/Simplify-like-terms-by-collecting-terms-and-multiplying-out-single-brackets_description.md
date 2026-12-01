@@ -1,0 +1,9 @@
+GOAL: The student collects like terms in a two-variable linear expression, then expands a single bracket with a negative multiplier and collects terms.
+DESCRIPTION: (a) The student simplifies an expression like 3p − 5r + 4p − 2r to 7p − 7r. (b) The student expands and collects a2·x − b2·(c2·x − d2), for example 3x − 4(2x − 5) = −5x + 20. Two algebraic boxes.
+STRUCTURE: Two independent parts shown together, each with its own tree (`prt1`, `prt2`), each worth 2 marks.
+RANDOMIZATION: (a) `a1`, `b1`, `c1`, `d1` each from 2 to 7. (b) `a2` from 1 to 6, `b2` from 2 to 7, `c2` from 1 to 6 redrawn until b2·c2 > a2 (so the x coefficient is always negative), `d2` from 1 to 6.
+ANSWER TESTS: (a) (a1 + c1)p − (b1 + d1)r under the strict form test (up to order). (b) (a2 − b2·c2)x + b2·d2 under the strict form test (up to order).
+FEEDBACK: (a) An equivalent but unsimplified answer scores 0 with "You haven't simplified fully". An answer of the form α·p + β·r with only the p coefficient right, or only the r coefficient right, scores 0.5 with a message saying which is right. An answer not of that form scores 0 with a message to write it as a·p + b·r. (b) The bracket left unexpanded scores 0 with "not expanded at all". Expanded but not collected, or otherwise equivalent but not simplified, scores 0.5. Wrong sign on the constant (a2·x − b2·c2·x − b2·d2) scores 0.5 with the sign product shown. Wrong sign on the x term scores 0, both signs wrong scores 0, and forgetting to multiply d2 by −b2 scores 0, each with its own explanation. No penalty. The worked solution regroups and collects for (a), and expands and collects for (b).
+KEYWORDS: like terms; collecting terms; expanding a single bracket; multiplying signed numbers, like terms, collect terms, expand brackets, single bracket, negative sign, simplify, linear expression
+
+<!-- written from the question by Claude Opus, 2026-11-29; edit it and the build keeps your text -->

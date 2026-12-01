@@ -1,0 +1,9 @@
+GOAL: The student finds a line's gradient from its equation, the perpendicular gradient, and then an unknown coordinate on the perpendicular line.
+DESCRIPTION: Line L has equation ay - bx = c, e.g. 4y - 6x = 17. Line M passes through A(d, e) and B(f, k) and is perpendicular to L. In three steps the student gives the gradient of L (1 mark), the gradient of M (1 mark) and the value of k (2 marks), each in one algebraic box.
+STRUCTURE: Three parts shown together, each later part marked with follow-through from the earlier answer: M's gradient against -1/(the student's L gradient), and k against the student's M gradient.
+RANDOMIZATION: `aa` from -8..8 and `bb` from -8..8 (neither 0 or ±1, and `bb` ≠ ±`aa`). `cc` from 10..39, redrawn while divisible by lcm(`aa`,`bb`). Point A has `dd` from -8..8 non-zero and `ee` from -8..8 non-zero, not ±`dd`. `ff` is chosen so that f - d is a multiple of `bb`/gcd, making k an integer.
+ANSWER TESTS: Gradient of L `Lgrad` = `bb`/`aa`; gradient of M `Mgrad` = -`aa`/`bb`; k `kk` = `ee` - `aa`*(`ff`-`dd`)/`bb`; each by value (any equivalent form, fractions allowed).
+FEEDBACK: L: the negative of the gradient, its reciprocal, or M's gradient each get 0 with a message naming the slip. M: a value equal to -1/(the student's L gradient) gets the full mark, with a note that it is wrong but consistent. k: a value consistent with the student's M gradient gets the full mark, with a similar note. After the k part, a worked solution is always shown: rearrange L, take the negative reciprocal, equate the gradient through A and B. Penalty 0.1.
+KEYWORDS: gradient; rearranging to y = mx + c; perpendicular gradients; gradient between two points; linear equations, gradient, slope, perpendicular lines, negative reciprocal, coordinate geometry, straight line
+
+<!-- written from the question by Claude Opus, 2026-11-29; edit it and the build keeps your text -->

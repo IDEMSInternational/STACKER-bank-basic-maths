@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Simplifying expressions using power laws (2iii)</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>Simplify \(\displaystyle {@eqn@}\) assuming that all bases are non-zero real numbers, and all exponents are integers. </p>
+<p> \(\displaystyle {@eqn@}= \) [[input:ans1]] [[validation:ans1]][[feedback:prt1]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<h3>Worked solution</h3>
+<p> \(\displaystyle {@eqn@}=\{@ratsimp((var_a/var_b))*((y^(power_a2*n-power_b2*n))/(x^(power_b1*m-power_a1*m)))@}\)</p>
+<p>\(\displaystyle \qquad\qquad \qquad={@ta_1@}\)</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>var_a:rand_with_step(9,63,9);
+var_b:-1*(rand_with_step(9,117,9));
+power_a1:rand(3)+2;
+power_a2:rand_with_step(4,16,2);
+power_b1:power_a1+2;
+power_b2:power_a2/2;
+eqn_1:var_a*x^(power_a1*m)*y^(power_a2*n);
+eqn_2:var_b*x^(power_b1*m)*y^(power_b2*n);
+ta_1:eqn_1/eqn_2;
+simp:false;
+eqn:eqn_1/eqn_2;
+
+</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p> \({@eqn@}={@ta_1@} \) </p>]]></text>
+    </questionnote>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="author">Emmaculate Odhiambo</p>
+<p id="reviewer">Godfrey Wabwire</p>
+<p id="reviewer">Juma Zevick</p>
+<p id="concept">a design document, not public (its link removed by STACKER, 2026-11-27)</p>
+<p id="description">Combining algebraic powers</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta_1</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>EqualComAss</answertest>
+        <sans>ans1</sans>
+        <tans>ta_1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>141443631</deployedseed>
+    <deployedseed>1357736397</deployedseed>
+    <deployedseed>564420223</deployedseed>
+    <deployedseed>1090861587</deployedseed>
+    <deployedseed>2110941421</deployedseed>
+    <deployedseed>1360431263</deployedseed>
+    <deployedseed>340980037</deployedseed>
+    <deployedseed>1126901259</deployedseed>
+    <deployedseed>1411863427</deployedseed>
+    <deployedseed>138263397</deployedseed>
+    <deployedseed>2036235277</deployedseed>
+    <deployedseed>856307808</deployedseed>
+    <deployedseed>12871555</deployedseed>
+    <deployedseed>1908986252</deployedseed>
+    <deployedseed>799207721</deployedseed>
+    <deployedseed>278486342</deployedseed>
+    <deployedseed>859715515</deployedseed>
+    <deployedseed>917351723</deployedseed>
+    <deployedseed>2052463342</deployedseed>
+    <deployedseed>2106226986</deployedseed>
+    <deployedseed>1124083172</deployedseed>
+    <deployedseed>160784931</deployedseed>
+    <deployedseed>131818497</deployedseed>
+    <deployedseed>1342402630</deployedseed>
+    <deployedseed>1144427817</deployedseed>
+    <deployedseed>1838057790</deployedseed>
+    <deployedseed>622340944</deployedseed>
+    <deployedseed>495987320</deployedseed>
+    <deployedseed>2132096005</deployedseed>
+    <deployedseed>1737368282</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Test case assuming the teacher's input gets full marks.</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta_1</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

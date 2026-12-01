@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Determining the form of partial fractions (ii)</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>Write down the form only without solving for constants of the partial fraction decomposition of</p>
+<p>\(\displaystyle \frac{x^4+x^2-{@a1@}}{({@den1@})(x^2+{@a4@})^3}=\) [[input:ans1]] [[validation:ans1]][[feedback:prt1]]</p>
+<p><b>Note:</b> \(C_1\) should be written as \(C1\)</p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p>\(\displaystyle  \frac{x^4+x^2-{@a1@}}{({@den1@})(x^2+{@a4@})^3}=\frac{x^4+x^2-{@a1@}}{(x-{@a2@})(x+{@a3@})(x^2+{@a4@})^3}=\frac{A}{x-{@a2@}}+\frac{B}{x-{@a3@}}+\frac{C_1X+D_1}{(x^2+{@a4@})^2}+\frac{C_2X+D_2}{(x^2+{@a4@})^2}+\frac{C_3X+D_3}{(x^2+{@a4@})^3} \) </p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>a1:rand_with_step(1,5,1);
+a2:rand_with_step(1,5,1);
+a3:rand_with_step(1,5,1);
+a4:rand_with_step(1,5,1);
+den1:expand((x-a2)*(x+a3));
+ta:(A/(x-a2))+(B/(x+a3))+((C1*X+D1)/(x^2+a4))+((C2*X+D2)/(x^2+a4)^2)+((C3*X+D3)/(x^2+a4)^3);
+</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>\(\displaystyle  \frac{x^4+x^2-{@a1@}}{({@den1@})(x^2+{@a4@})}=\frac{A}{x-{@a2@}}+\frac{B}{x-{@a3@}}+\frac{C_1X+D_1}{(x^2+{@a4@})^2}+\frac{C_2X+D_2}{(x^2+{@a4@})^2}+\frac{C_3X+D_3}{(x^2+{@a4@})^3} \) </p>]]></text>
+    </questionnote>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="author">Nixson Kiplagat</p>
+<p id="concept">a design document, not public (its link removed by STACKER, 2026-11-27)</p>
+<p id="reviewer">Emmaculate Odhiambo</p>
+<p id="reviewer">Juma Zevick</p>
+<p id="description">Determining the form of partial fraction decompositions with fully simplified denominators</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta</tans>
+      <boxsize>25</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the correct answer*/</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>577240479</deployedseed>
+    <deployedseed>1609860330</deployedseed>
+    <deployedseed>1329320355</deployedseed>
+    <deployedseed>222747453</deployedseed>
+    <deployedseed>1898041036</deployedseed>
+    <deployedseed>1517906282</deployedseed>
+    <deployedseed>496704258</deployedseed>
+    <deployedseed>193508660</deployedseed>
+    <deployedseed>591894998</deployedseed>
+    <deployedseed>794775817</deployedseed>
+    <deployedseed>2043111749</deployedseed>
+    <deployedseed>2016780739</deployedseed>
+    <deployedseed>780860711</deployedseed>
+    <deployedseed>282606040</deployedseed>
+    <deployedseed>1078900456</deployedseed>
+    <deployedseed>1610654139</deployedseed>
+    <deployedseed>106795072</deployedseed>
+    <deployedseed>1842708777</deployedseed>
+    <deployedseed>1444698359</deployedseed>
+    <deployedseed>584520473</deployedseed>
+    <deployedseed>971161828</deployedseed>
+    <deployedseed>547794198</deployedseed>
+    <deployedseed>944132860</deployedseed>
+    <deployedseed>245657883</deployedseed>
+    <deployedseed>649369319</deployedseed>
+    <deployedseed>83170221</deployedseed>
+    <deployedseed>708173736</deployedseed>
+    <deployedseed>128176004</deployedseed>
+    <deployedseed>107931517</deployedseed>
+    <deployedseed>1787063449</deployedseed>
+    <deployedseed>971122159</deployedseed>
+    <deployedseed>369364521</deployedseed>
+    <deployedseed>2038798826</deployedseed>
+    <deployedseed>426751311</deployedseed>
+    <deployedseed>77189598</deployedseed>
+    <deployedseed>1610039266</deployedseed>
+    <deployedseed>604206</deployedseed>
+    <deployedseed>764800472</deployedseed>
+    <deployedseed>2095659910</deployedseed>
+    <deployedseed>579044794</deployedseed>
+    <deployedseed>1643187992</deployedseed>
+    <deployedseed>433981162</deployedseed>
+    <deployedseed>317021531</deployedseed>
+    <deployedseed>464564707</deployedseed>
+    <deployedseed>597368926</deployedseed>
+    <deployedseed>330028162</deployedseed>
+    <deployedseed>910820081</deployedseed>
+    <deployedseed>1632048052</deployedseed>
+    <deployedseed>1633435637</deployedseed>
+    <deployedseed>39439474</deployedseed>
+    <deployedseed>378852524</deployedseed>
+    <deployedseed>105197344</deployedseed>
+    <deployedseed>1734734713</deployedseed>
+    <deployedseed>550092107</deployedseed>
+    <deployedseed>523794214</deployedseed>
+    <deployedseed>991002791</deployedseed>
+    <deployedseed>551231773</deployedseed>
+    <deployedseed>542353604</deployedseed>
+    <deployedseed>927794967</deployedseed>
+    <deployedseed>558850212</deployedseed>
+    <deployedseed>41905989</deployedseed>
+    <deployedseed>1032359536</deployedseed>
+    <deployedseed>1049554330</deployedseed>
+    <deployedseed>639810047</deployedseed>
+    <deployedseed>1470650636</deployedseed>
+    <deployedseed>951411236</deployedseed>
+    <deployedseed>2028193207</deployedseed>
+    <deployedseed>745434278</deployedseed>
+    <deployedseed>277321347</deployedseed>
+    <deployedseed>842138481</deployedseed>
+    <deployedseed>1632087149</deployedseed>
+    <deployedseed>1827777750</deployedseed>
+    <deployedseed>1191751823</deployedseed>
+    <deployedseed>897111765</deployedseed>
+    <deployedseed>2095340761</deployedseed>
+    <deployedseed>1740528340</deployedseed>
+    <deployedseed>1185148275</deployedseed>
+    <deployedseed>1561623437</deployedseed>
+    <deployedseed>734955624</deployedseed>
+    <deployedseed>435226735</deployedseed>
+    <deployedseed>1044563133</deployedseed>
+    <deployedseed>477444416</deployedseed>
+    <deployedseed>237822992</deployedseed>
+    <deployedseed>2028081305</deployedseed>
+    <deployedseed>1271410672</deployedseed>
+    <deployedseed>830769726</deployedseed>
+    <deployedseed>1390523157</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

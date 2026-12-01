@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Find the value of a, using Factor theorem 6a</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Find the value of \(a\) for which  \({@qx@}\) is a factor of  \({@px@}\) </p>
+<p>\(a =\) [[input:ans1]] [[validation:ans1]]</p>
+<p>[[feedback:prt1]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked Solution</h3>
+
+<p>If  \({@qx@}\) is a factor of \({@px@}\), then the polynomial expression should equal zero when \(x = {@c@}\).</p>
+
+<p>Let's substitute \(x = {@c@}\) into the expression \({@px@}=0\)</p>
+<p>\({@coef_x@}({@c@})^{@power3@} + a({@c@})^{@power2@} - ({@c@})^{@power1@} + {@const@} = 0\)</p>
+
+<p>Solving this equation:</p>
+
+<p>\( 
+\begin{align} {@coef_x@}({@c^(power3)@}) {@if ta*(c^power2)<0 then "-" else "+"@}{@abs((c^power2))*a@}  {@if -(c^power1)+const<0 then "-" else "+"@}{@abs(-(c^power1)+const)@} &= 0 \\
+{@coef_x*(c^power3)@}  {@if (c^power2)<0 then "-" else "+"@}{@abs((c^power2))*a@}   {@if (-(c^power1)+const)<0 then "-" else "+"@}{@abs(-(c^power1)+const)@} &= 0 \\
+{@coef_x*(c^power3)+ a*(c^power2)+(-c^power1)+const@} &= 0 \\
+a &= {@ta@} 
+\end{align}\)</p>
+
+<p>Therefore, the value of \(a\) for which \({@qx@}\) is a factor of \({@px@}\) is \(a = {@ta@}\).</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>/* Define the polynomial */ 
+power1:rand(4)+1;
+power2:power1+1;
+power3:power2+1;
+coef_x:rand(7)+2;
+const:rand_with_prohib(2,15,[power1,power2, power3, coef_x]);
+px : coef_x*x^power3 + a*x^power2 - x^power1 + const;  
+/* Define the factor (x - c) */ 
+c: rand_with_prohib(-9,-1,[power1,power2, power3, coef_x,const]); 
+qx:x - c;
+/* Evaluate f(c) */ 
+p_c: subst(x=c, px);  
+/* Solve for a */ 
+ta:rhs(solve(p_c = 0, a)[1]);
+</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>Find the value of \(a\) for which  \({@qx@}\) is a factor of  \({@px@}\) </p>
+<p>\(a ={@ta@}\) </p>
+]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Godfrey Wabwire</p>
+<p id="concept">a design document, not public (its link removed by STACKER, 2026-11-27)</p>
+<p id="reviewer">Emmaculate Odhiambo</p>
+<p id="reviewer">Wastalas Motognon</p>
+<p id="description">Finding the coefficients of a polynomial given the remainer after long division by a linear factor</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Comparing ta with sa algebraically</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>2022212052</deployedseed>
+    <deployedseed>689449292</deployedseed>
+    <deployedseed>811207079</deployedseed>
+    <deployedseed>1508798193</deployedseed>
+    <deployedseed>958602484</deployedseed>
+    <deployedseed>1413951375</deployedseed>
+    <deployedseed>1752021998</deployedseed>
+    <deployedseed>1506354435</deployedseed>
+    <deployedseed>1198591883</deployedseed>
+    <deployedseed>1414775888</deployedseed>
+    <deployedseed>1264156158</deployedseed>
+    <deployedseed>1731556618</deployedseed>
+    <deployedseed>1784557087</deployedseed>
+    <deployedseed>571237701</deployedseed>
+    <deployedseed>1539487539</deployedseed>
+    <deployedseed>147123180</deployedseed>
+    <deployedseed>2141368105</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

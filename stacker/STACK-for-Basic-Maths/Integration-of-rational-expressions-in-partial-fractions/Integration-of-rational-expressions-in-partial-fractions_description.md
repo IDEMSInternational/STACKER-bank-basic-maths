@@ -1,0 +1,9 @@
+GOAL: The student splits a rational function with three linear factors in the denominator into partial fractions, then integrates it.
+DESCRIPTION: The student is given one combined rational expression whose denominator factors as x(c1·x + c2)(x + c3). Part 1 asks for the three partial fractions, in three boxes joined by "+". Part 2 asks for the indefinite integral of the expression, in one box.
+STRUCTURE: Two parts shown together. `prt2` marks the three fractions as a sum, in any box order. `prt6` marks the integral on its own.
+RANDOMIZATION: `const_1` and `const_2` are drawn from 1 to 5 and `const_3` from 1 to 4. The numerators `zz1`, `zz2` and `zz3` are drawn from -7 to 7, not 0. There is no condition that keeps c1·x + c2 a different factor from x + c3.
+ANSWER TESTS: Part 1: the sum of the three entries must equal zz1/x + zz2/(c1·x + c2) + zz3/(x + c3) as written, up to order (EqualComAss). Part 2: the Int test against the sum of the logarithms plus c, which accepts any antiderivative with a constant.
+FEEDBACK: Part 1: a sum that is equivalent but not in that form gets 0.5, with feedback that it is not written in full partial fractions. One or two exactly correct fractions get 0.5, and the feedback names the right and wrong ones and shows their sum. None correct gets 0 with the same sum shown. The worked solution writes A/x + B/(...) + C/(...), finds A, B and C by substituting the roots, then integrates term by term.
+KEYWORDS: partial fractions with distinct linear factors; finding constants by substituting roots; integrating 1/(ax + b) to a logarithm; constant of integration, partial fractions, rational function, integration, logarithm, linear factors, decomposition, indefinite integral
+
+<!-- written from the question by Claude Opus, 2026-11-29; edit it and the build keeps your text -->

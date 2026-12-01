@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Linear Systems.Linear Inequality 1</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p></p><p>Solve {@quest@}, giving your answer as an inequality.&nbsp;</p><p>Note: \(\geq \) is entered as &gt;=, \(\leq\) is entered as &lt;=, and &gt; and &lt; are entered as &gt; and &lt; respectively.</p><p><span style="font-size: 0.9375rem; font-family: -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, &quot;Helvetica Neue&quot;, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;">[[input:ans1]] [[validation:ans1]]</span><br></p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2018080600</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[aa:rand(9)+2;
+bb:rand_with_prohib(-6,6,[0]);
+cc:rand([-5,5]);
+quest:aa*x+bb>=cc;
+ta:x>=(cc-bb)/aa]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text>[[feedback:prt1]]</text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[rand [a,b,c] = [{@aa@},{@bb@},{@cc@}]. Question: \(a\cdot x + b >= c\) -> {@quest@}. Answer: {@ta@}.]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>EqualComAss</answertest>
+        <sans>ans1</sans>
+        <tans>ta</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1.0000000</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>+</falsescoremode>
+        <falsescore>0.0000000</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.5000000</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Your answer is correct but not fully simplified.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0.0000000</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Worked Solution:</p><p>\({@aa*x+bb@} \geq {@cc@}\)</p><p>\({@aa*x@} \geq {@cc-bb@}\)</p><p>\({@x@} \geq \frac{{@cc-bb@}}{{@aa@}}\)&nbsp;</p><p>\({@ta@}\).</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>220762620</deployedseed>
+    <deployedseed>1259772298</deployedseed>
+    <deployedseed>1994732679</deployedseed>
+    <deployedseed>2133893101</deployedseed>
+    <deployedseed>755308560</deployedseed>
+    <deployedseed>148875198</deployedseed>
+    <deployedseed>1584212021</deployedseed>
+    <deployedseed>1007822175</deployedseed>
+    <deployedseed>892786007</deployedseed>
+    <deployedseed>2137090956</deployedseed>
+    <deployedseed>1513907816</deployedseed>
+    <deployedseed>285500376</deployedseed>
+    <deployedseed>1876733889</deployedseed>
+    <deployedseed>1576760669</deployedseed>
+    <deployedseed>636010469</deployedseed>
+    <deployedseed>1374967110</deployedseed>
+    <deployedseed>333835003</deployedseed>
+    <deployedseed>1981881498</deployedseed>
+    <deployedseed>1759877887</deployedseed>
+    <deployedseed>1009607566</deployedseed>
+    <deployedseed>835560587</deployedseed>
+    <deployedseed>405343512</deployedseed>
+    <deployedseed>1254844353</deployedseed>
+    <deployedseed>1956500476</deployedseed>
+    <deployedseed>1514583048</deployedseed>
+    <deployedseed>1515493566</deployedseed>
+    <deployedseed>1864503006</deployedseed>
+    <deployedseed>1232596594</deployedseed>
+    <deployedseed>1663219647</deployedseed>
+    <deployedseed>1285732702</deployedseed>
+    <deployedseed>1861741149</deployedseed>
+    <deployedseed>1924558867</deployedseed>
+    <deployedseed>14196337</deployedseed>
+    <deployedseed>1295408251</deployedseed>
+    <deployedseed>266568565</deployedseed>
+    <deployedseed>1411747627</deployedseed>
+    <deployedseed>1975268081</deployedseed>
+    <deployedseed>567104405</deployedseed>
+    <deployedseed>2110191813</deployedseed>
+    <deployedseed>751229112</deployedseed>
+  </question>
+</quiz>

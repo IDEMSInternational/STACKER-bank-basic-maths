@@ -1,0 +1,719 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Solving higher order polynomials</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Consider the function \(f(x) = {@quest@}\)</p>
+<ol class="HELM_parts">
+<li>
+<p>Find all {@numfactors@} factors of {@abs(c0)@}. 
+<br><em>Note: You should give your answer as a <b>set</b>.
+<br>To enter a set, write the elements inside “curly braces”, like <code>{1, 2, 3, …}</code></em>.</p>
+<p style="margin-left: 30px">[[input:ans1]] [[validation:ans1]]</p> 
+<p>[[feedback:prt1]]</p>
+</li>
+<li>
+<p>By testing the factors found in part (a) and their negations, find a zero of \(f(x)\).</p>
+<p style="margin-left: 30px">\(x = \) [[input:ans2]] [[validation:ans2]]</p>
+<p>[[feedback:prt2]]</p>
+</li>
+<li>
+<p>Use the Factor Theorem to state the factor of \(f(x)\) corresponding to the zero in part (b). 
+<br><em>Note: Enter your answer in the form <code>x + a</code> or <code>x - a</code></em>.</p>
+<p style="margin-left: 30px">[[input:ans3]] [[validation:ans3]]</p>
+<p>[[feedback:prt3]]</p>
+</li>
+<li>
+<p>Extract the linear factor in part (b) in the expression of \(f(x)\) and write \(f(x)\) in the form \((x-a)(x^2+bx + c)\), where \(x-a\) is the linear factor found in <b>part (c)</b>. </p>
+<p style="margin-left: 30px">\(f(x) = \) [[input:ans4]] [[validation:ans4]]</p>
+<p>[[feedback:prt4]]</p>
+</li>
+<li>
+<p>Fully factorise \(f(x)\) by factorising the quadratic found in <b>part (d)</b>.</p>
+<p style="margin-left: 30px">\(f(x) = \) [[input:ans5]] [[validation:ans5]]</p>
+<p>[[feedback:prt5]]</p>
+</li>
+</ol>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked Solution</h3>
+<ol class="HELM_parts">
+<li>
+
+<p>We can write out all of the factors of {@abs(c0)@} in pairs which multiply to give {@abs(c0)@}.</p>
+
+[[ foreach x="makelist(i, i, ceiling(numfactors/2))" ]]
+
+<p style="margin-left: 30px">\({@abs(c0)@} = {#x#} \times {#factorlist[numfactors + 1 - x]#}\)</p>
+
+[[/ foreach ]]
+
+<p>Therefore, the set of factors of {@abs(c0)@} is {@ta1@}</p>
+
+</li>
+<li>
+
+<p>By testing the factors of {@abs(c0)@} which we previously determined, we find that \(f({@ta2@}) = 0\).
+<br>So, \(x = {@ta2@}\) is a zero of {@f(x)@}.</p>
+
+</li>
+<li>
+
+<p>The Factor Theorem states that, if \(f(x_0) = 0\) then \((x - x_0)\) is a factor of the expression \(f(x)\).
+<br>Then, since \(f({@ta2@}) = 0\), we have that \(({@ta3@})\) is a factor of \(f(x)\).</p>
+
+</li>
+<li>
+
+<p>To extract the factor \(({@ta3@})\) from \({@quest@}\), we begin by writing,</p>
+<p hidden>{@simp:false;@}</p>
+<p style="margin-left: 30px">\(x^3 = {@ta3*x^2 + ta2*x^2@}\)</p>
+
+<p>Then we simplify the expression and proceed to extract ({@ta3@}) from each of the in the polynomial.</p>
+<p style="margin-left: 30px">\(\begin{align*}
+  {@quest@} &= {@ta3*x^2 + ta2*x^2 + c2*x^2 + c1*x + c0@} \\
+  &= {@ta3*x^2@} + ({@ev(ta2+c2,simp)*x^2 + c1*x + c0@}) \\
+  &= {@ta3*x^2@} + ({@ev(ta2+c2,simp)*ta3*x + ev((ta2+c2)*ta2 + c1,simp)*x + c0@}) \\
+  &= {@ta3*x^2 + ev(ta2+c2,simp)*ta3*x + ev((ta2+c2)*ta2 + c1,simp)*ta3@} \\
+  &= {@ta4@}
+\end{align*}\)</p>
+<p hidden>{@simp:true;@}</p>
+
+</li>
+<li>
+
+<p>To fully factorise \(f(x)\), we now need only factorize the quadratic obtained in part (d).</p>
+<p style="margin-left: 30px">\({@expand((x-pm2*bb)*(x-pm3*cc))@} = ({@(x - pm2*bb)@})({@(x - pm3*cc)@})\)</p>
+<p>Therefore, we have that,</p>
+<p style="margin-left: 30px">\(\begin{align*}
+f(x) &= {@quest@} \\
+&= ({@x - pm1*aa@})({@x - pm2*bb@})({@x - pm3*cc@})
+\end{align*}\)</p>
+</li>
+</ol>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[/* Determining the roots of the cubic (sign and abs value) */
+
+pm1:rand([-1,1]);
+aa:rand(5)+1;
+pm2:rand([-1,1]);
+bb:rand_with_prohib(1,5,[aa]);
+pm3:rand([-1,1]);
+cc:rand_with_prohib(1,5,[aa,bb]);
+
+/* Generating the question equation and extracting the roots */
+
+quest:expand((x-pm1*aa)*(x-pm2*bb)*(x-pm3*cc));
+
+c3:1;
+c2:coeff(quest,x,2);
+c1:coeff(quest,x,1);
+c0:coeff(quest,x,0);
+
+/* Part (a) - generating the factor list of c0 */
+
+factorlist:makelist(1,i,1,abs(c0));
+j:1;
+for i:1 thru abs(c0) do (
+    if mod(abs(c0),i) < 1 then (
+        factorlist[j]: i,
+        j: j+1
+    )
+);
+factorset:setify(factorlist);
+factorlist:listify(factorset)
+numfactors:cardinality(factorset);
+
+/* Teacher answers */
+ta1: factorset;
+ta2: pm1*aa;
+ta3: x-pm1*aa;
+ta4: ta3*ratsimp(quest/ta3);
+ta5: (x-pm1*aa)*(x-pm2*bb)*(x-pm3*cc);]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>\(f(x) = {@quest@}\)</p>
+<p>Roots are: \(x = {@pm1*aa@}, x = {@pm2*bb@}, x = {@pm3*cc@}\)</p>
+<p>Factorization is: \(f(x) = ({@x - pm1*aa@})({@x - pm2*bb@})({@x - pm3*cc@})\)</p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Godfrey Wabwire</p>
+<p id="concept">NA</p>
+<p id="reviewer">Emmaculate Odhiambo</p>
+<p id="reviewer">[2]</p>
+<p id="description">Solve the cubic expression by Factor Theorem, find the factors of c, and a zero of a polynomial function from the factors by taking out the linear factor using polynomial long division.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta1</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>ta2</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>algebraic</type>
+      <tans>ta3</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans4</name>
+      <type>algebraic</type>
+      <tans>ta4</tans>
+      <boxsize>13</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans5</name>
+      <type>algebraic</type>
+      <tans>ta5</tans>
+      <boxsize>13</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text><![CDATA[/* Node 1 - Check correct answer */
+/* Node 2 - Feedback answers included which are not factors */
+
+incorr_entries: setdifference(ans1, ta1);
+node2_test: if cardinality(incorr_entries) > 0 then 1 else 0;
+
+incorr_entries_list: rest(listify(incorr_entries),-1);
+incorr_entries_str: "";
+
+if cardinality(incorr_entries) > 1 then (
+    incorr_entries_str: string(pop(incorr_entries_list)),
+    for i in incorr_entries_list do (
+        incorr_entries_str: sconcat(incorr_entries_str, ", ", i)
+    )
+);
+
+/* Node 3 - Feedback factors missed */
+
+missing_entries: setdifference(ta1, ans1);
+node3_test: if cardinality(missing_entries) > 0 then 1 else 0;
+
+missing_entries_list: rest(listify(missing_entries),-1);
+missing_entries_str: "";
+
+if cardinality(missing_entries) > 1 then (
+    missing_entries_str: string(pop(missing_entries_list)),
+    for i in missing_entries_list do (
+        missing_entries_str: sconcat(missing_entries_str, ", ", i)
+    )
+);]]></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Check correct answer</description>
+        <answertest>Sets</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Includes incorrect entries</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>node2_test</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>2</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You have included elements in your answer which are not factors of {@abs(c0)@}.
+<br>{@
+if cardinality(incorr_entries)=1 then 
+    sconcat("Your answer \\(", listify(incorr_entries)[1], "\\) is <b>not</b> a factor of ", abs(c0))
+  else
+    sconcat("Your answers \\(", incorr_entries_str, "\\) and \\(", last(listify(incorr_entries)),"\\) are <b>not</b> factors of ", abs(c0))
+@}.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>All of the elements that you have included in your answer are correct factors of {@abs(c0)@}.</p>]]></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Missing correct entries</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>node3_test</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>There are factors of {@abs(c0)@} which you have not included in your answer.
+<br>{@
+if cardinality(missing_entries)=1 then 
+    sconcat("The number \\(", listify(missing_entries)[1], "\\) <b>is</b> a factor of ", abs(c0))
+  else
+    sconcat("The numbers \\(", missing_entries_str, "\\) and \\(", last(listify(missing_entries)),"\\) <b>are</b> factors of", abs(c0))
+@}.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>You have correctly identified all of the factors of {@abs(co)@} in your answer.</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>sans2:if ev(quest,x=ans2)=0 then 1 else 0;
+/*Node 1: Checks for the correct answer*/</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>sans2</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>\(x= {@ans2@}\) is not a zero of \(f(x)\).
+<br>We can verify this, since \(f({@ans2@}) = {@ev(quest,x=ans2)@} \neq 0\)</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>pos3:{x-pm1*aa,x-pm2*bb,x-pm3*cc};
+otherfactor3:if cardinality(intersect(pos3,{ans3}))=1 then 1 else 0;</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Check answer matches part (b)</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>x-ans2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>3</truenextnode>
+        <trueanswernote>prt3-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>+</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Check answer is a factor</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>otherfactor3</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Your answer is a linear factor of \(f(x)\). 
+<br>However, it's not the one relevant to the zero you have given in part (b).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>+</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Your answer is not a linear factor of \(f(x)\). 
+<br>Furthermore, your answer is not consistent with the zero you have given in part (b).</p>]]></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description>Check answer is a factor</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>otherfactor3</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0.5</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Your answer is consistent with the answer you provided in part (b).
+<br>However, since your answer to part (b) is incorrect, this is not be a linear factor of \(f(x)\).</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt4</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>pos4:{(x-pm1*aa)*ratsimp(quest/(x-pm1*aa)),(x-pm2*bb)*ratsimp(quest/(x-pm2*bb)),(x-pm3*cc)*ratsimp(quest/(x-pm3*cc))};
+otherfactor4:if cardinality(intersect(pos4,{ans4}))=1 then 1 else 0;</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Check correct answer</description>
+        <answertest>EqualComAss</answertest>
+        <sans>ans4</sans>
+        <tans>(ans3)*ratsimp(quest/(x-ans2))</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>+</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt4-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Correct answer using different factor to (c)</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>otherfactor4</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Your answer is a correct partial factorisation of \(f(x)\).
+<br>However, you have extracted a different linear factor to the one which you gave in part (c).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt4-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Your answer is not a correct factorisation of \(f(x)\).
+<br>If you expand your answer, you obtain \({@expand(ans4)@}\), which is <b>not equal</b> to \(f(x)\).</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt5</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Check correct answer*/
+/*Node 2: Check if answer is equivalent*/</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Check correct answer</description>
+        <answertest>EqualComAss</answertest>
+        <sans>ans5</sans>
+        <tans>ta5</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt5-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt5-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Check if answer is equivalent</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans5</sans>
+        <tans>ta5</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt5-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>The answer you have given is equivalent to \(f(x)\).
+<br>However, you have <b>not fully factorized</b> \(f(x)\) to give your answer in the correct form.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt5-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Your answer is not a correct factorisation of \(f(x)\).
+<br>If you expand your answer, you obtain \({@expand(ans5)@}\), which is <b>not equal</b> to \(f(x)\).</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1989933069</deployedseed>
+    <deployedseed>814475444</deployedseed>
+    <deployedseed>873264382</deployedseed>
+    <deployedseed>1636729380</deployedseed>
+    <deployedseed>468066326</deployedseed>
+    <deployedseed>2022656325</deployedseed>
+    <deployedseed>861185706</deployedseed>
+    <deployedseed>1426313097</deployedseed>
+    <deployedseed>1535700219</deployedseed>
+    <deployedseed>1632184479</deployedseed>
+    <deployedseed>45446502</deployedseed>
+    <deployedseed>1616700054</deployedseed>
+    <deployedseed>1658605896</deployedseed>
+    <deployedseed>748480022</deployedseed>
+    <deployedseed>2110563724</deployedseed>
+    <deployedseed>1290479041</deployedseed>
+    <deployedseed>1009093814</deployedseed>
+    <deployedseed>1821796508</deployedseed>
+    <deployedseed>831396723</deployedseed>
+    <deployedseed>347112404</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Test case assuming the teacher's input gets full marks.</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>ta3</value>
+      </testinput>
+      <testinput>
+        <name>ans4</name>
+        <value>ta4</value>
+      </testinput>
+      <testinput>
+        <name>ans5</name>
+        <value>ta5</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-4-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt4</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt4-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt5</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt5-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

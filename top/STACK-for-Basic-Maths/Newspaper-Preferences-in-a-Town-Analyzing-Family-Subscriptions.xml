@@ -1,0 +1,1023 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Newspaper Preferences in a Town: Analyzing Family Subscriptions</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>In a town of \({@total_family@}\) families it was found that,  \({@FnCnT+FnConly+TnFonly+Fonly@}\%\) buy newspaper \(A\), \({@FnCnT+CnTonly+TnFonly+Tonly@} \%\) buy newspaper \(B\), \({@FnCnT+FnConly+CnTonly+Conly@}\%\) buy newspaper \(C\) ,  
+\({@TnFonly+FnCnT@}\%\) buy newspaper \(A\) and \(B\) ,
+ \({@FnConly+FnCnT@}\%\)  buy newspaper \(A\) and \(C\) and 
+\( {@CnTonly+FnCnT@}\%\)  buy newspaper \(B\) and \(C\) .
+If \( {@FnCnT@}\%\) of the families buy all the three newspapers. Find</p>
+
+
+
+<p>(a) The number of families which buy \(A\) <b>only</b>?</p>
+<p>[[input:ans1]] families.[[validation:ans1]]</p>
+<p>[[feedback:prt1]]</p>
+
+
+
+<p>(b)  The number of families which buy <b>none</b> of the newspapers?</p>
+<p>[[input:ans2]] families. [[validation:ans2]]</p>
+<p>[[feedback:prt2]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<h3>Worked solution</h3>
+
+<p>(a) It will be useful to write the information in the question as a Venn Diagram:</p>
+
+<p>From the question, the number of the families who buy all the three newspapers is {@all_news@}.</p>
+
+[[jsxgraph height="200px" width="200px"]]
+
+    // CONTROLS:
+
+    // Set background color of Venn Diagram and Highlight color using "colorName" or "#hexCode"
+    var backgroundColor = "white";
+    var highlightColor = "pink";
+
+    // Adjust the labels for the three sections of the Venn Diagram. For LaTeX, use \\(..\\)
+    var factorLabelsOn = true;
+    var factorAName = "A";
+    var factorBName = "B";
+    var factorCName = "C";
+    var factorFontSize = 10;
+
+    // Adjust the values in each section of the Venn Diagram. For LaTeX, use \\(..\\)
+    var secLabelsOn = true;
+    var secAnBnCVal = {#all_news#};
+    var secFontSize = 15;
+
+    // Adjust which sections of the Venn Diagram are highlighted
+    var highNone = false;
+    var highAnBnC = true;
+
+    // SCRIPT
+
+    // Board:
+
+    JXG.Options.text.useMathJax=true;
+    var board = JXG.JSXGraph.initBoard(divid, {
+      boundingbox: [-6, 6.2, 6, -5.7],
+      keepaspectratio:true,
+      showNavigation:false,
+      showCopyright:false,
+    });
+
+    // Venn Diagram:
+
+    var centerStyle = {
+      fixed:true,
+      visible:false
+    };
+    var centerA = board.create("point", [0,1.732], centerStyle);
+    var centerB = board.create("point", [-1.5,-0.866], centerStyle);
+    var centerC = board.create("point", [1.5,-0.866], centerStyle);
+
+    var circleStyle = {
+      fixed:true,
+      highlight:false,
+      strokeColor:"black",
+    };
+
+    var circleA = board.create("circle", [centerA,3], circleStyle);
+    var circleB = board.create("circle", [centerB,3], circleStyle);
+    var circleC = board.create("circle", [centerC,3], circleStyle);
+
+    // Factor Labels:
+
+    var labelStyle = {
+      visible:factorLabelsOn,
+      fontSize:factorFontSize,
+      fixed:true,
+      highlight:false,
+      useMathJax:true,
+      parse:false,
+      anchorX:"middle",
+      anchorY:"middle"
+    };
+
+    var labelA = board.create("text",[0,5.2,factorAName], labelStyle);
+    var labelB = board.create("text",[-2.2,-4.4,factorBName], labelStyle);
+    var labelC = board.create("text",[2.2,-4.4,factorCName], labelStyle);
+
+    // Values for each section of diagram:
+
+    var secStyle = {
+      visible:secLabelsOn,
+      fontSize:secFontSize,
+      fixed:true,
+      highlight:false,
+      useMathJax:true,
+      parse:false,
+      anchorX:"middle",
+      anchorY:"middle",
+    };
+
+    var secAnBnC = board.create("text", [0,0.1,secAnBnCVal], secStyle);
+
+    // Highlighting:
+
+    var interStyle = {
+      visible:false,
+      fixed:true
+    };
+    var outerInterAB = board.create("intersection", [circleA, circleB, 0], interStyle);
+    var outerInterAC = board.create("intersection", [circleA, circleC, 1], interStyle);
+    var outerInterBC = board.create("intersection", [circleB, circleC, 0], interStyle);
+
+    // Highlighting AnBnC:
+
+    var AnBnCfillStyle = {
+      fixed:true,
+      highlight:false,
+      strokeOpacity:0,
+      fillOpacity:1,
+      layer:3
+    };
+
+    if (highAnBnC) {
+      AnBnCfillStyle.fillColor = highlightColor;
+    } else {
+      AnBnCfillStyle.fillColor = backgroundColor;
+    };
+
+    board.create("sector", [centerC, centerA, centerB], AnBnCfillStyle);
+    board.create("sector", [centerA, centerB, centerC], AnBnCfillStyle);
+    board.create("sector", [centerB, centerC, centerA], AnBnCfillStyle);
+
+    // Highlighting A' n B' n C':
+
+    var backStyle = {
+      fixed:true,
+      highlight:false,
+      borders:{
+        fixed:true,
+        highlight:false,
+        strokeWidth:2,
+        strokeColor:"black"
+      },
+      vertices:{
+        fixed:true,
+        visible:false
+      },
+      fillOpacity:1,
+      layer:0
+    };
+
+    if (highNone) {
+      backStyle.fillColor = highlightColor;
+    } else {
+      backStyle.fillColor = backgroundColor;
+    }
+
+    var background = board.create("polygon", [[-5.2,5.8],[5.2,5.8],[5.2,-5.2],[-5.2,-5.2]], backStyle);
+
+[[/jsxgraph]]
+
+<p><br>The number of families who buy newspapers \(A\) and \(B\) is {@news_AB@}.<br>So, the  number of families who buy newspapers \(A\) and \(B\) but not \(C\) is \({@news_AB_C@} - {@all_news@} = {@family_AB@}\).</p>
+
+[[jsxgraph height="200px" width="200px"]]
+
+    // CONTROLS:
+
+    // Set background color of Venn Diagram and Highlight color using "colorName" or "#hexCode"
+    var backgroundColor = "white";
+    var highlightColor = "pink";
+
+    // Adjust the labels for the three sections of the Venn Diagram. For LaTeX, use \\(..\\)
+    var factorLabelsOn = true;
+    var factorAName = "A";
+    var factorBName = "B";
+    var factorCName = "C";
+    var factorFontSize = 10;
+
+    // Adjust the values in each section of the Venn Diagram. For LaTeX, use \\(..\\)
+    var secLabelsOn = true;
+    var secAnBVal = {#family_AB#};
+    var secAnBnCVal = {#all_news#};
+    var secFontSize = 15;
+
+    // Adjust which sections of the Venn Diagram are highlighted
+    var highNone = false;
+    var highAnB = true;
+    var highAnBnC = false;
+
+    // SCRIPT
+
+    // Board:
+
+    JXG.Options.text.useMathJax=true;
+    var board = JXG.JSXGraph.initBoard(divid, {
+      boundingbox: [-6, 6.2, 6, -5.7],
+      keepaspectratio:true,
+      showNavigation:false,
+      showCopyright:false,
+    });
+
+    // Venn Diagram:
+
+    var centerStyle = {
+      fixed:true,
+      visible:false
+    };
+    var centerA = board.create("point", [0,1.732], centerStyle);
+    var centerB = board.create("point", [-1.5,-0.866], centerStyle);
+    var centerC = board.create("point", [1.5,-0.866], centerStyle);
+
+    var circleStyle = {
+      fixed:true,
+      highlight:false,
+      strokeColor:"black",
+    };
+
+    var circleA = board.create("circle", [centerA,3], circleStyle);
+    var circleB = board.create("circle", [centerB,3], circleStyle);
+    var circleC = board.create("circle", [centerC,3], circleStyle);
+
+    // Factor Labels:
+
+    var labelStyle = {
+      visible:factorLabelsOn,
+      fontSize:factorFontSize,
+      fixed:true,
+      highlight:false,
+      useMathJax:true,
+      parse:false,
+      anchorX:"middle",
+      anchorY:"middle"
+    };
+
+    var labelA = board.create("text",[0,5.2,factorAName], labelStyle);
+    var labelB = board.create("text",[-2.2,-4.4,factorBName], labelStyle);
+    var labelC = board.create("text",[2.2,-4.4,factorCName], labelStyle);
+
+    // Values for each section of diagram:
+
+    var secStyle = {
+      visible:secLabelsOn,
+      fontSize:secFontSize,
+      fixed:true,
+      highlight:false,
+      useMathJax:true,
+      parse:false,
+      anchorX:"middle",
+      anchorY:"middle",
+    };
+
+    var secAnB = board.create("text", [-1.8,1.2,secAnBVal], secStyle);
+    var secAnBnC = board.create("text", [0,0.1,secAnBnCVal], secStyle);
+
+    // Highlighting:
+
+    var interStyle = {
+      visible:false,
+      fixed:true
+    };
+    var outerInterAB = board.create("intersection", [circleA, circleB, 0], interStyle);
+    var outerInterAC = board.create("intersection", [circleA, circleC, 1], interStyle);
+    var outerInterBC = board.create("intersection", [circleB, circleC, 0], interStyle);
+
+    // Highlighting AnBnC:
+
+    var AnBnCfillStyle = {
+      fixed:true,
+      highlight:false,
+      strokeOpacity:0,
+      fillOpacity:1,
+      layer:3
+    };
+
+    if (highAnBnC) {
+      AnBnCfillStyle.fillColor = highlightColor;
+    } else {
+      AnBnCfillStyle.fillColor = backgroundColor;
+    };
+
+    board.create("sector", [centerC, centerA, centerB], AnBnCfillStyle);
+    board.create("sector", [centerA, centerB, centerC], AnBnCfillStyle);
+    board.create("sector", [centerB, centerC, centerA], AnBnCfillStyle);
+
+    // Highlighting AnB/AnC/BnC:
+
+    var AnBfillStyle = {
+      fixed:true,
+      highlight:false,
+      strokeOpacity:0,
+      fillOpacity:1,
+      layer:2
+    };
+
+    if (highAnB) {
+      AnBfillStyle.fillColor = highlightColor;
+    } else {
+      AnBfillStyle.fillColor = backgroundColor;
+    };
+
+    board.create("sector", [centerA, outerInterAB, centerC], AnBfillStyle);
+    board.create("sector", [centerB, centerC, outerInterAB], AnBfillStyle);
+
+    // Highlighting A' n B' n C':
+
+    var backStyle = {
+      fixed:true,
+      highlight:false,
+      borders:{
+        fixed:true,
+        highlight:false,
+        strokeWidth:2,
+        strokeColor:"black"
+      },
+      vertices:{
+        fixed:true,
+        visible:false
+      },
+      fillOpacity:1,
+      layer:0
+    };
+
+    if (highNone) {
+      backStyle.fillColor = highlightColor;
+    } else {
+      backStyle.fillColor = backgroundColor;
+    }
+
+    var background = board.create("polygon", [[-5.2,5.8],[5.2,5.8],[5.2,-5.2],[-5.2,-5.2]], backStyle);
+
+[[/jsxgraph]]
+
+<p><br>Similarly, the number of families who buy newspapers \(A\)  and \(C\) but not \(B\) is {@family_AC@}.<br>And, the number of  families who buy newspapers \(B\) and \(C\) but not \(A\) is {@family_BC@}.</p>
+
+[[jsxgraph height="200px" width="200px"]]
+
+    // CONTROLS:
+
+    // Set background color of Venn Diagram and Highlight color using "colorName" or "#hexCode"
+    var backgroundColor = "white";
+    var highlightColor = "pink";
+
+    // Adjust the labels for the three sections of the Venn Diagram. For LaTeX, use \\(..\\)
+    var factorLabelsOn = true;
+    var factorAName = "A";
+    var factorBName = "B";
+    var factorCName = "C";
+    var factorFontSize = 10;
+
+    // Adjust the values in each section of the Venn Diagram. For LaTeX, use \\(..\\)
+    var secLabelsOn = true;
+    var secAnBVal = {#family_AB#};
+    var secAnCVal = {#family_AC#};
+    var secBnCVal = {#family_BC#};
+    var secAnBnCVal = {#all_news#};
+    var secFontSize = 15;
+
+    // Adjust which sections of the Venn Diagram are highlighted
+    var highNone = false;
+    var highAnC = true;
+    var highBnC = true;
+    var highAnBnC = false;
+
+    // SCRIPT
+
+    // Board:
+
+    JXG.Options.text.useMathJax=true;
+    var board = JXG.JSXGraph.initBoard(divid, {
+      boundingbox: [-6, 6.2, 6, -5.7],
+      keepaspectratio:true,
+      showNavigation:false,
+      showCopyright:false,
+    });
+
+    // Venn Diagram:
+
+    var centerStyle = {
+      fixed:true,
+      visible:false
+    };
+    var centerA = board.create("point", [0,1.732], centerStyle);
+    var centerB = board.create("point", [-1.5,-0.866], centerStyle);
+    var centerC = board.create("point", [1.5,-0.866], centerStyle);
+
+    var circleStyle = {
+      fixed:true,
+      highlight:false,
+      strokeColor:"black",
+    };
+
+    var circleA = board.create("circle", [centerA,3], circleStyle);
+    var circleB = board.create("circle", [centerB,3], circleStyle);
+    var circleC = board.create("circle", [centerC,3], circleStyle);
+
+    // Factor Labels:
+
+    var labelStyle = {
+      visible:factorLabelsOn,
+      fontSize:factorFontSize,
+      fixed:true,
+      highlight:false,
+      useMathJax:true,
+      parse:false,
+      anchorX:"middle",
+      anchorY:"middle"
+    };
+
+    var labelA = board.create("text",[0,5.2,factorAName], labelStyle);
+    var labelB = board.create("text",[-2.2,-4.4,factorBName], labelStyle);
+    var labelC = board.create("text",[2.2,-4.4,factorCName], labelStyle);
+
+    // Values for each section of diagram:
+
+    var secStyle = {
+      visible:secLabelsOn,
+      fontSize:secFontSize,
+      fixed:true,
+      highlight:false,
+      useMathJax:true,
+      parse:false,
+      anchorX:"middle",
+      anchorY:"middle",
+    };
+
+    var secAnB = board.create("text", [-1.8,1.2,secAnBVal], secStyle);
+    var secAnC = board.create("text", [1.8,1.2,secAnCVal], secStyle);
+    var secBnC = board.create("text", [0,-2,secBnCVal], secStyle);
+    var secAnBnC = board.create("text", [0,0.1,secAnBnCVal], secStyle);
+
+    // Highlighting:
+
+    var interStyle = {
+      visible:false,
+      fixed:true
+    };
+    var outerInterAB = board.create("intersection", [circleA, circleB, 0], interStyle);
+    var outerInterAC = board.create("intersection", [circleA, circleC, 1], interStyle);
+    var outerInterBC = board.create("intersection", [circleB, circleC, 0], interStyle);
+
+    // Highlighting AnBnC:
+
+    var AnBnCfillStyle = {
+      fixed:true,
+      highlight:false,
+      strokeOpacity:0,
+      fillOpacity:1,
+      layer:3
+    };
+
+    if (highAnBnC) {
+      AnBnCfillStyle.fillColor = highlightColor;
+    } else {
+      AnBnCfillStyle.fillColor = backgroundColor;
+    };
+
+    board.create("sector", [centerC, centerA, centerB], AnBnCfillStyle);
+    board.create("sector", [centerA, centerB, centerC], AnBnCfillStyle);
+    board.create("sector", [centerB, centerC, centerA], AnBnCfillStyle);
+
+    // Highlighting AnB/AnC/BnC:
+
+    var AnCfillStyle = {
+      fixed:true,
+      highlight:false,
+      strokeOpacity:0,
+      fillOpacity:1,
+      layer:2
+    };
+
+    var BnCfillStyle = {
+      fixed:true,
+      highlight:false,
+      strokeOpacity:0,
+      fillOpacity:1,
+      layer:2
+    };
+
+    if (highAnC) {
+      AnCfillStyle.fillColor = highlightColor;
+    } else {
+      AnCfillStyle.fillColor = backgroundColor;
+    };
+
+    if (highBnC) {
+      BnCfillStyle.fillColor = highlightColor;
+    } else {
+      BnCfillStyle.fillColor = backgroundColor;
+    };
+
+    board.create("sector", [centerC, outerInterAC, centerB], AnCfillStyle);
+    board.create("sector", [centerA, centerB, outerInterAC], AnCfillStyle);
+
+    board.create("sector", [centerB, outerInterBC, centerA], BnCfillStyle);
+    board.create("sector", [centerC, centerA, outerInterBC], BnCfillStyle);
+
+    // Highlighting A' n B' n C':
+
+    var backStyle = {
+      fixed:true,
+      highlight:false,
+      borders:{
+        fixed:true,
+        highlight:false,
+        strokeWidth:2,
+        strokeColor:"black"
+      },
+      vertices:{
+        fixed:true,
+        visible:false
+      },
+      fillOpacity:1,
+      layer:0
+    };
+
+    if (highNone) {
+      backStyle.fillColor = highlightColor;
+    } else {
+      backStyle.fillColor = backgroundColor;
+    }
+
+    var background = board.create("polygon", [[-5.2,5.8],[5.2,5.8],[5.2,-5.2],[-5.2,-5.2]], backStyle);
+
+[[/jsxgraph]]
+
+<p><br>The number of families who buy newspapers \(A\)  is {@news_A@}.<br>So, the number of families who buy only newspapers \(A\)  is \({@news_A@} - {@family_AB@} - {@family_AC@} - {@all_news@} = {@family_A@}\).</p>
+<p>Similarly, the number of families who buy only newspapers \(C\) is {@family_C@}.<br>And, the  number of families who buy only newspapers \(B\)  is {@family_B@}.</p>
+
+[[jsxgraph height="200px" width="200px"]]
+
+    // CONTROLS:
+
+    // Set background color of Venn Diagram and Highlight color using "colorName" or "#hexCode"
+    var backgroundColor = "white";
+    var highlightColor = "pink";
+
+    // Adjust the labels for the three sections of the Venn Diagram. For LaTeX, use \\(..\\)
+    var factorLabelsOn = true;
+    var factorAName = "A";
+    var factorBName = "B";
+    var factorCName = "C";
+    var factorFontSize = 10;
+
+    // Adjust the values in each section of the Venn Diagram. For LaTeX, use \\(..\\)
+    var secLabelsOn = true;
+    var secAVal = {#family_A#};
+    var secBVal = {#family_B#};
+    var secCVal = {#family_C#};
+    var secAnBVal = {#family_AB#};
+    var secAnCVal = {#family_AC#};
+    var secBnCVal = {#family_BC#};
+    var secAnBnCVal = {#all_news#};
+    var secFontSize = 15;
+
+    // Adjust which sections of the Venn Diagram are highlighted
+    var highNone = false;
+    var highA = true;
+    var highB = true;
+    var highC = true;
+    var highAnB = false;
+    var highAnC = false;
+    var highBnC = false;
+
+    // SCRIPT
+
+    // Board:
+
+    JXG.Options.text.useMathJax=true;
+    var board = JXG.JSXGraph.initBoard(divid, {
+      boundingbox: [-6, 6.2, 6, -5.7],
+      keepaspectratio:true,
+      showNavigation:false,
+      showCopyright:false,
+    });
+
+    // Venn Diagram:
+
+    var centerStyle = {
+      fixed:true,
+      visible:false
+    };
+    var centerA = board.create("point", [0,1.732], centerStyle);
+    var centerB = board.create("point", [-1.5,-0.866], centerStyle);
+    var centerC = board.create("point", [1.5,-0.866], centerStyle);
+
+    var circleStyle = {
+      fixed:true,
+      highlight:false,
+      strokeColor:"black",
+    };
+
+    var circleA = board.create("circle", [centerA,3], circleStyle);
+    var circleB = board.create("circle", [centerB,3], circleStyle);
+    var circleC = board.create("circle", [centerC,3], circleStyle);
+
+    // Factor Labels:
+
+    var labelStyle = {
+      visible:factorLabelsOn,
+      fontSize:factorFontSize,
+      fixed:true,
+      highlight:false,
+      useMathJax:true,
+      parse:false,
+      anchorX:"middle",
+      anchorY:"middle"
+    };
+
+    var labelA = board.create("text",[0,5.2,factorAName], labelStyle);
+    var labelB = board.create("text",[-2.2,-4.4,factorBName], labelStyle);
+    var labelC = board.create("text",[2.2,-4.4,factorCName], labelStyle);
+
+    // Values for each section of diagram:
+
+    var secStyle = {
+      visible:secLabelsOn,
+      fontSize:secFontSize,
+      fixed:true,
+      highlight:false,
+      useMathJax:true,
+      parse:false,
+      anchorX:"middle",
+      anchorY:"middle",
+    };
+
+    var secA = board.create("text", [0,3,secAVal], secStyle);
+    var secB = board.create("text", [-2.8,-1.4,secBVal], secStyle);
+    var secC = board.create("text", [2.8,-1.4,secCVal], secStyle);
+    var secAnB = board.create("text", [-1.8,1.2,secAnBVal], secStyle);
+    var secAnC = board.create("text", [1.8,1.2,secAnCVal], secStyle);
+    var secBnC = board.create("text", [0,-2,secBnCVal], secStyle);
+    var secAnBnC = board.create("text", [0,0.1,secAnBnCVal], secStyle);
+
+    // Highlighting:
+
+    var interStyle = {
+      visible:false,
+      fixed:true
+    };
+    var outerInterAB = board.create("intersection", [circleA, circleB, 0], interStyle);
+    var outerInterAC = board.create("intersection", [circleA, circleC, 1], interStyle);
+    var outerInterBC = board.create("intersection", [circleB, circleC, 0], interStyle);
+
+    // Highlighting AnB/AnC/BnC:
+
+    var AnBfillStyle = {
+      fixed:true,
+      highlight:false,
+      strokeOpacity:0,
+      fillOpacity:1,
+      layer:2
+    };
+
+    var AnCfillStyle = {
+      fixed:true,
+      highlight:false,
+      strokeOpacity:0,
+      fillOpacity:1,
+      layer:2
+    };
+
+    var BnCfillStyle = {
+      fixed:true,
+      highlight:false,
+      strokeOpacity:0,
+      fillOpacity:1,
+      layer:2
+    };
+
+    if (highAnB) {
+      AnBfillStyle.fillColor = highlightColor;
+    } else {
+      AnBfillStyle.fillColor = backgroundColor;
+    };
+
+    if (highAnC) {
+      AnCfillStyle.fillColor = highlightColor;
+    } else {
+      AnCfillStyle.fillColor = backgroundColor;
+    };
+
+    if (highBnC) {
+      BnCfillStyle.fillColor = highlightColor;
+    } else {
+      BnCfillStyle.fillColor = backgroundColor;
+    };
+
+    board.create("sector", [centerA, outerInterAB, centerC], AnBfillStyle);
+    board.create("sector", [centerB, centerC, outerInterAB], AnBfillStyle);
+
+    board.create("sector", [centerC, outerInterAC, centerB], AnCfillStyle);
+    board.create("sector", [centerA, centerB, outerInterAC], AnCfillStyle);
+
+    board.create("sector", [centerB, outerInterBC, centerA], BnCfillStyle);
+    board.create("sector", [centerC, centerA, outerInterBC], BnCfillStyle);
+
+  // Highlighting A/B/C:
+
+  var AfillStyle = {
+      fixed:true,
+      highlight:false,
+      strokeOpacity:0,
+      fillOpacity:1,
+      layer:1
+    };
+
+    var BfillStyle = {
+      fixed:true,
+      highlight:false,
+      strokeOpacity:0,
+      fillOpacity:1,
+      layer:1
+    };
+
+    var CfillStyle = {
+      fixed:true,
+      highlight:false,
+      strokeOpacity:0,
+      fillOpacity:1,
+      layer:1
+    };
+
+    if (highA) {
+      AfillStyle.fillColor = highlightColor;
+    } else {
+      AfillStyle.fillColor = backgroundColor;
+    };
+
+    if (highB) {
+      BfillStyle.fillColor = highlightColor;
+    } else {
+      BfillStyle.fillColor = backgroundColor;
+    };
+
+    if (highC) {
+      CfillStyle.fillColor = highlightColor;
+    } else {
+      CfillStyle.fillColor = backgroundColor;
+    };
+
+    board.create("sector", [centerA, outerInterAC, outerInterAB], AfillStyle);
+    board.create("sector", [centerB, outerInterAB, outerInterBC], BfillStyle);
+    board.create("sector", [centerC, outerInterBC, outerInterAC], CfillStyle);
+
+    // Highlighting A' n B' n C':
+
+    var backStyle = {
+      fixed:true,
+      highlight:false,
+      borders:{
+        fixed:true,
+        highlight:false,
+        strokeWidth:2,
+        strokeColor:"black"
+      },
+      vertices:{
+        fixed:true,
+        visible:false
+      },
+      fillOpacity:1,
+      layer:0
+    };
+
+    if (highNone) {
+      backStyle.fillColor = highlightColor;
+    } else {
+      backStyle.fillColor = backgroundColor;
+    }
+
+    var background = board.create("polygon", [[-5.2,5.8],[5.2,5.8],[5.2,-5.2],[-5.2,-5.2]], backStyle);
+
+[[/jsxgraph]]
+
+<p><br>Therefore, the number of families who buy newspapers \(A\) only is \({@ta1@}\) families</p>
+
+<p>(b) </p>
+<p>There are {@total_family@} families in total. The total number of families who buy newspapers  is \({@total_news_family@}\) families</p>
+<p>Therefore, the number of families which buy none of the newspapers is \( {@total_family@}-{@total_news_family@}={@ta2@}\) </p>]]></text>
+    </generalfeedback>
+    <defaultgrade>5.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>/* Generating random variables for question text */
+total_family:rand_with_step(5000,10000,1000);
+/* Intersection of all */
+FnCnT:rand(2)+1;
+all_news:(FnCnT/100)*total_family;/*family buying all newspapers*/
+/* Intersection of any two only newspapers*/
+FnConly:rand(10)+2;/*Newspaper A and B*/
+CnTonly:rand_with_prohib(2,6,[FnConly]);/*Newspaper B and C*/
+TnFonly:rand_with_prohib(2,5,[FnConly,CnTonly]);/*Newspaper A and B*/
+family_AC:(FnConly/100)*total_family;/*families buying newspaper A and C but not B*/
+family_BC:(CnTonly/100)*total_family;/*families buying newspaper B and C but not A*/
+family_AB:(TnFonly/100)*total_family;/*families buying newspaper A and B but not C*/
+news_AB:((FnCnT+TnFonly)/100)*total_family; /*families buying newspaper A and B*/
+news_AB_C:((FnCnT+TnFonly)/100)*total_family;/*families buying newspaper A and B but not C*/
+/* Any single newspaper  */
+Fonly:rand(30)+2;
+Conly:rand_with_prohib(3,6,[Fonly]);
+Tonly:rand_with_prohib(3,6,[Fonly,Conly]);
+family_A:(Fonly/100)*total_family;/*Families buying newspaper A only*/
+family_C:(Conly/100)*total_family;/*Families buying newspaper C only*/
+family_B:(Tonly/100)*total_family;/*Families buying newspaper B only*/
+news_A:((FnCnT+FnConly+TnFonly+Fonly)/100)*total_family;/*families buying newspaper A*/
+
+total_news_family:all_news+family_AC+family_BC+family_AB+family_A+family_C+family_B;
+
+ta1:family_A;
+ta2:total_family-total_news_family;/*no newspapers families*/
+
+
+</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>{@total_family@} families had newspapers preferences which they buy.
+<br>In total there were {@FnCnT+FnConly+TnFonly+Fonly@} buy newspaper \(A\), \({@FnCnT+FnConly+CnTonly+Conly@}\%\)  buy newspaper \(B\) and \({@FnCnT+CnTonly+TnFonly+Tonly@}\%\) buy newspaper \(C\).
+<p>The number of families which buy \(A\) only \(={@ta1@}\) families.</p>
+<p> The number of families which buy none of the newspapers \(={@ta2@}\) families.</p>
+]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Emmaculate Odhiambo</p>
+<p id="Concept doc">https://docs.google.com/document/d/1AN8t1x74vdXDVf65oLIt_wvmDYmYJFPAis6D0gV7YIQ/edit#heading=h.6lvo5jsbk3rv</p>
+<p id="reviewer">Nixson Kiplagat</p>
+<p id="reviewer">Santiago Borio</p>
+<p id="reviewer">Georg Osang</p>
+<p id="description">This question requires the student to deduce the number of families exclusively purchasing newspaper A in a town , based on given percentages of subscriptions to newspapers A, B, and C, as well as overlapping subscriptions.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta1</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>ta2</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>3.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/* Node 1: Check correct answer */
+</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>2.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/* Node 1: Check correct answer */
+</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>ta2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1025846942</deployedseed>
+    <deployedseed>1038067333</deployedseed>
+    <deployedseed>589910225</deployedseed>
+    <deployedseed>2022505480</deployedseed>
+    <deployedseed>1815816631</deployedseed>
+    <deployedseed>1197820499</deployedseed>
+    <deployedseed>1270324784</deployedseed>
+    <deployedseed>1714515490</deployedseed>
+    <deployedseed>224087965</deployedseed>
+    <deployedseed>493642125</deployedseed>
+    <deployedseed>705813741</deployedseed>
+    <deployedseed>859022883</deployedseed>
+    <deployedseed>8950764</deployedseed>
+    <deployedseed>753669991</deployedseed>
+    <deployedseed>1929615605</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Test case assuming the teacher's input gets full marks.</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

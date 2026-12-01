@@ -1,0 +1,980 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Contrapositive, Converse, Inverse Q1</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[Given two statements \(P\) and \(Q\), fill in the following truth table. Then identify the special names of each conditional statement formed from \(P\) and \(Q\).
+
+<hr>
+<p><strong>Fill in the truth table</strong>
+</p><span><span style="">
+  
+<table style="font-weight: bold;">
+    <thead>
+        <tr>
+            <th scope="col">\(P\)<br></th>
+            <th scope="col">&nbsp; \(Q\)&nbsp;&nbsp;</th>
+            <th scope="col"><strong><span><strong>&nbsp; &nbsp; &nbsp; &nbsp;\( \neg \) \(P\)</strong>&nbsp;</span>
+</strong>
+</th>
+<th scope="col"><strong><span><strong></strong><strong><span><strong>&nbsp;\( \neg \) \(Q\)</strong>&nbsp;</span>
+    </strong>
+    </span>
+    </strong><br></th>
+<th scope="col"><strong>&nbsp; &nbsp; &nbsp; &nbsp;<strong>&nbsp;<strong>\(P&nbsp; \Rightarrow Q\)</strong></strong>&nbsp;<strong><span></span></strong></strong>&nbsp;</th>
+<th scope="col"><strong>&nbsp; &nbsp; &nbsp;</strong><strong>&nbsp;<strong>\( Q \Rightarrow P \)</strong></strong>&nbsp;</th>
+<th scope="col"><strong><strong><span><strong><span><strong><strong><strong>&nbsp;<strong>&nbsp;\( \neg \)&nbsp;\(P\) \( \Rightarrow \)&nbsp;<strong><strong><span><strong><span><strong><strong><strong><strong>\( \neg \)&nbsp;</strong></strong>
+    </strong>
+    </strong>
+    </span>
+    </strong>
+    </span>
+    </strong>
+    </strong>&nbsp;\(Q\)&nbsp;</strong>
+    </strong>&nbsp;<strong><span></span></strong></strong>&nbsp;&nbsp;</strong>
+    </span>
+    </strong><br></span>
+    </strong>
+    </strong>
+</th>
+<th scope="col"><strong>&nbsp;</strong><strong>&nbsp;<strong>&nbsp;<strong><strong><span><strong><span><strong><strong><strong><strong>\( \neg \)&nbsp;\(Q\)</strong></strong>
+    </strong>
+    </strong>
+    </span>
+    </strong>
+    </span>
+    </strong>
+    </strong>&nbsp;\( \Rightarrow \)&nbsp;<strong><strong><span><strong><span><strong><strong><strong><strong>\( \neg \)&nbsp;\(P\)</strong></strong>
+    </strong>
+    </strong>
+    </span>
+    </strong>
+    </span>
+    </strong>
+    </strong>&nbsp;</strong>
+    </strong>&nbsp;</th>
+<th scope="col">&nbsp;</th>
+</tr>
+</thead>
+<tbody>
+    <tr>
+        <th scope="row"><span style="font-weight: normal;">{@p[1]@}</span></th>
+        <td>&nbsp; <span style="font-weight: normal;">{@q[1]@}&nbsp;</span>&nbsp;<br></td>
+        <td>&nbsp;<span style="font-weight: normal;">&nbsp;[[input:ans1]]<br></span></td>
+        <td><span style="font-weight: normal;">&nbsp;&nbsp;[[input:ans5]]&nbsp;&nbsp;</span></td>
+        <td><span style="font-weight: normal;">&nbsp;[[input:ans9]]&nbsp;</span></td>
+        <td><span style="font-weight: normal;">&nbsp;[[input:ans13]]&nbsp;</span></td>
+        <td><span style="font-weight: normal;">&nbsp; [[input:ans17]]&nbsp;</span></td>
+        <td><span style="font-weight: normal;">&nbsp;[[input:ans21]]</span></td>
+        <td>&nbsp;<span style="font-weight: normal;">[[feedback:prt1]]</span>&nbsp;</td>
+    </tr>
+    <tr>
+        <th scope="row"><span style="font-weight: normal;">{@p[1]@}</span><br></th>
+        <td><span style="font-weight: normal;">&nbsp; &nbsp;{@q[2]@}<br></span></td>
+        <td><span style="font-weight: normal;">&nbsp;[[input:ans2]]</span></td>
+        <td><span style="font-weight: normal;">&nbsp;&nbsp;[[input:ans6]]</span></td>
+        <td><span style="font-weight: normal;">&nbsp;[[input:ans10]]&nbsp;</span></td>
+        <td><span style="font-weight: normal;">&nbsp;[[input:ans14]]&nbsp;</span></td>
+        <td><span style="font-weight: normal;">&nbsp;[[input:ans18]]&nbsp;</span></td>
+        <td><span style="font-weight: normal;">&nbsp;[[input:ans22]]</span></td>
+        <td><span style="font-weight: normal;">&nbsp;[[feedback:prt2]]&nbsp;</span></td>
+    </tr>
+    <tr>
+        <th scope="row"><span style="font-weight: normal;"><span style="">{@p[2]@}</span><br></span>
+        </th>
+        <td><span style="font-weight: normal;">&nbsp; &nbsp;{@q[1]@}<br></span></td>
+        <td><span style="font-weight: normal;">&nbsp;[[input:ans3]]</span></td>
+        <td><span style="font-weight: normal;">&nbsp;&nbsp;[[input:ans7]]</span></td>
+        <td><span style="font-weight: normal;">&nbsp;[[input:ans11]]&nbsp;</span></td>
+        <td><span style="font-weight: normal;">&nbsp;[[input:ans15]]&nbsp;</span></td>
+        <td><span style="font-weight: normal;">&nbsp;[[input:ans19]]&nbsp;</span></td>
+        <td><span style="font-weight: normal;">&nbsp;[[input:ans23]]</span></td>
+        <td><span style="font-weight: normal;">&nbsp;[[feedback:prt3]]&nbsp;</span></td>
+    </tr>
+    <tr>
+        <th scope="row"><span style="font-weight: normal;"><span style="">{@p[2]@}</span><br></span>
+        </th>
+        <td><span style="font-weight: normal;">&nbsp; &nbsp; {@q[2]@}<br></span></td>
+        <td><span style="font-weight: normal;">&nbsp;[[input:ans4]]</span></td>
+        <td><span style="font-weight: normal;">&nbsp;&nbsp;[[input:ans8]]</span></td>
+        <td><span style="font-weight: normal;">&nbsp;[[input:ans12]]&nbsp;&nbsp;</span></td>
+        <td><span style="font-weight: normal;">&nbsp;[[input:ans16]]&nbsp;</span></td>
+        <td><span style="font-weight: normal;">&nbsp;[[input:ans20]]&nbsp;</span></td>
+        <td><span style="font-weight: normal;">&nbsp;[[input:ans24]]</span></td>
+        <td>&nbsp;<span style="font-weight: normal;">[[feedback:prt4]]</span>&nbsp;</td>
+    </tr>
+</tbody>
+</table><br>
+<p style="">[[validation:ans1]]&nbsp;[[validation:ans2]]&nbsp;[[validation:ans3]]&nbsp;[[validation:ans4]]</p>
+<p style="">[[validation:ans5]]&nbsp;[[validation:ans6]]&nbsp;[[validation:ans7]]&nbsp;[[validation:ans8]]<br></p>
+<p style="">[[validation:ans9]]&nbsp;[[validation:ans10]]&nbsp;[[validation:ans11]]&nbsp;[[validation:ans12]]<br></p>
+<p style="">[[validation:ans13]]&nbsp;[[validation:ans14]]&nbsp;[[validation:ans15]]&nbsp;[[validation:ans16]]<br></p>
+<p style="">[[validation:ans17]]&nbsp;[[validation:ans18]]&nbsp;[[validation:ans19]]&nbsp;[[validation:ans20]]<br></p>
+<p style="">[[validation:ans21]]&nbsp;[[validation:ans22]] [[validation:ans23]]&nbsp;[[validation:ans24]]<br></p>
+
+<hr style="font-weight: bold;">
+<p style="font-weight: bold;"><strong>Converse, Contrapositive, Inverse, and Negation</strong></p>
+<span>2. Choose the correct answer:
+</span><br><span>For the given conditional statement \(P \Rightarrow Q\), we have:
+</span><br><span>\(Q \Rightarrow P\): [[input:ans25]]&nbsp;[[validation:ans25]]&nbsp;[[feedback:prt5]]
+</span><br><span>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; \(\neg P\):&nbsp;[[input:ans28]]&nbsp;[[validation:ans28]]&nbsp;[[feedback:prt8]]
+</span><br><span> \( \neg \) &nbsp;\(P\) \( \Rightarrow \)&nbsp;\( \neg \)&nbsp;&nbsp;\(Q\): [[input:ans26]]&nbsp;[[validation:ans26]]&nbsp;[[feedback:prt6]]
+</span>
+<br>\( \neg \)&nbsp;\(Q\)&nbsp;\( \Rightarrow \)&nbsp;\( \neg \)&nbsp;\(P\): [[input:ans27]]&nbsp;[[validation:ans27]]&nbsp;[[feedback:prt7]]
+</span>
+</span>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<b> Worked solution</b>
+
+<hr>
+<b>1. Fill in Truth Table:</b>
+<br>For your understanding, we break down the large table into several parts as follows:
+<br>Truth table of \( \neg P\): \({@truth_table(P1)@}\)
+<br>Truth table of \( \neg Q\): \({@truth_table(P2)@}\)
+<br>Truth table of \( P \Rightarrow Q \): \({@truth_table(P3)@}\)
+<br>Truth table of \( Q \Rightarrow P \): \({@truth_table(P4)@}\)
+<br>Truth table of \( \neg P \Rightarrow \neg Q \): \({@truth_table(P5)@}\)
+<br>Truth table of \( \neg Q \Rightarrow \neg P \): \({@truth_table(P6)@}\)
+
+<hr>
+<b>Converse, Contrapositive, Inverse, and Negation</b>
+<br>For the given conditional statement \( P \Rightarrow Q \), we have:
+<br> \( Q \Rightarrow P \) is called converse statement.
+<br> \( \neg P \) is called negation statement.
+<br> \( \neg P \Rightarrow \neg Q \) is called inverse statement.
+<br> \( \neg Q \Rightarrow \neg P \ \) is called contrapositive statement.]]></text>
+    </generalfeedback>
+    <defaultgrade>10.0000000</defaultgrade>
+    <penalty>1.0000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2022071300</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[p: ( ["True","False"] );
+q: ( ["True","False"] );
+P1: not P;
+P2: not Q;
+P3: P implies Q;
+P4: P implies Q;
+P1: not P implies not Q;
+P1: not Q implies not P;
+ta1: random_permutation([["Is contrapositive statement", false], ["Is inverse statement", false], ["Is negation statement", false],["Is converse statement", true]]);
+ta2: random_permutation([["Is contrapositive statement", false], ["Is inverse statement", false], ["Is negation statement", true],["Is converse statement", false]]);
+ta3: random_permutation([["Is contrapositive statement", false],["Is inverse statement", true],["Is negation statement", false],["Is converse statement", false]]);
+ta4: random_permutation([["Is contrapositive statement", true], ["Is inverse statement", false], ["Is negation statement", false],["Is converse statement", false]]);
+tas: [[false, false, true, true, true, true],[false, true, false, true, true, false],[true, false, true, false, false, true],[true, true, true, true, true, true]];]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text>How to fill in the truth tables of conditional statements and identify their special names?</text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>boolean</type>
+      <tans>tas[1][1]</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans10</name>
+      <type>boolean</type>
+      <tans>tas[2][3]</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans11</name>
+      <type>boolean</type>
+      <tans>tas[3][3]</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans12</name>
+      <type>boolean</type>
+      <tans>tas[4][3]</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans13</name>
+      <type>boolean</type>
+      <tans>tas[1][4]</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans14</name>
+      <type>boolean</type>
+      <tans>tas[2][4]</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans15</name>
+      <type>boolean</type>
+      <tans>tas[3][4]</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans16</name>
+      <type>boolean</type>
+      <tans>tas[4][4]</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans17</name>
+      <type>boolean</type>
+      <tans>tas[1][5]</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans18</name>
+      <type>boolean</type>
+      <tans>tas[2][5]</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans19</name>
+      <type>boolean</type>
+      <tans>tas[3][5]</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>boolean</type>
+      <tans>tas[2][1]</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans20</name>
+      <type>boolean</type>
+      <tans>tas[4][5]</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans21</name>
+      <type>boolean</type>
+      <tans>tas[1][6]</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans22</name>
+      <type>boolean</type>
+      <tans>tas[2][6]</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans23</name>
+      <type>boolean</type>
+      <tans>tas[3][6]</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans24</name>
+      <type>boolean</type>
+      <tans>tas[4][6]</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans25</name>
+      <type>dropdown</type>
+      <tans>ta1</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans26</name>
+      <type>dropdown</type>
+      <tans>ta3</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans27</name>
+      <type>dropdown</type>
+      <tans>ta4</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans28</name>
+      <type>dropdown</type>
+      <tans>ta2</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>boolean</type>
+      <tans>tas[3][1]</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans4</name>
+      <type>boolean</type>
+      <tans>tas[4][1]</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans5</name>
+      <type>boolean</type>
+      <tans>tas[1][2]</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans6</name>
+      <type>boolean</type>
+      <tans>tas[2][2]</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans7</name>
+      <type>boolean</type>
+      <tans>tas[3][2]</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans8</name>
+      <type>boolean</type>
+      <tans>tas[4][2]</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans9</name>
+      <type>boolean</type>
+      <tans>tas[1][3]</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>[ans1, ans5, ans9, ans13, ans17, ans21]</sans>
+        <tans>tas[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.25</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>[ans2, ans6, ans10, ans14, ans18, ans22]</sans>
+        <tans>tas[2]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.25</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>[ans3, ans7, ans11, ans15, ans19, ans23]</sans>
+        <tans>tas[3]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.25</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt4</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>[ans4, ans8, ans12, ans16, ans20, ans24]</sans>
+        <tans>tas[4]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.25</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt4-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt5</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans25</sans>
+        <tans>mcq_correct(ta1)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt5-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt5-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt6</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans26</sans>
+        <tans>mcq_correct(ta3)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt6-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt6-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt7</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans27</sans>
+        <tans>mcq_correct(ta4)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt7-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt7-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt8</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans28</sans>
+        <tans>mcq_correct(ta2)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt8-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt8-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+  </question>
+</quiz>

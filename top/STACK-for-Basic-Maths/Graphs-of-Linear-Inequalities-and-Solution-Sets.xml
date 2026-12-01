@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Graphs of Linear Inequalities and Solution Sets</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Consider the following system of linear inequalities.</p>
+
+<p>
+\(
+\begin{equation}
+\left\{
+\begin{array}{rr}
+	{@aa@} \leq x \leq {@bb@} \\
+	{@aa@} \leq y \leq {@bb@} \\
+	\end{array}
+\right. 
+\end{equation}
+\)
+</p>
+
+<br>
+
+<p>Given the graphs below, in which possible solution sets are highlighted in yellow, find the one corresponding to the solutions of the system.</p>
+
+<p>[[input:ans2]] [[validation:ans2]] [[feedback:prt2]].</p>
+
+<hr>
+
+[[foreach list1="list1_cste" list2="list2_cste" list3="list3_cste" list4="list4_cste" c="choices"]]
+
+<strong>Graph {#c[1]#}</strong>
+
+[[jsxgraph]]
+const board = JXG.JSXGraph.initBoard(divid, {
+            boundingbox: [{#-3-bb1#}, {#3+bb1#},  {#3+bb1#},  {#-3-bb1#}], axis: true, browserPan: false, zoom: {enabled: false}, drag: {enabled: false}, showCopyright: false, showNavigation: false
+        });
+        var l1 = board.create('line', [{#list1#}, -1, 0]);
+        var ineq_1 = board.create('inequality', [l1], {inverse:false});
+        var l2 = board.create('line', [{#list2#},1, 0]);
+        var ineq_2 = board.create('inequality', [l2], {inverse:false});
+        var l3 = board.create('line', [{#list3#}, 0, -1]);
+        var ineq_3 = board.create('inequality', [l3], {inverse:false});
+        var l4 = board.create('line', [{#list4#},0,1]);
+        var ineq_4 = board.create('inequality', [l4], {inverse:false});
+
+        var inter_1 = board.create('curveintersection', [ineq_1, ineq_2], {visible: false, fillColor: 'yellow', fillOpacity: 0.6});
+        var inter_2 = board.create('curveintersection', [inter_1, ineq_3], {visible: false, fillColor: 'yellow', fillOpacity: 0.6});
+        var inter_3 = board.create('curveintersection', [inter_2, ineq_4], {fillColor: 'yellow', fillOpacity: 0.6});
+
+[[/jsxgraph]]
+<hr>
+[[/foreach]]]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p><b>Worked solution</b></p>
+<p>Given the system</p>
+
+<p>
+\(
+\begin{equation}
+\left\{
+\begin{array}{rr}
+	{@aa@} \leq x \leq {@bb@} \\
+	{@aa@} \leq y \leq {@bb@} \\
+	\end{array}
+\right. 
+\end{equation}
+\)
+</p>
+
+<p>To find the solution of the system, we represent in the coordinate graph the following lines of equation: \( {@x=aa@} \), \({@x=bb@} \) and \( {@y=aa@} \), \({@y=bb@} \).</p>
+
+<p>Next we shade the regions which are not solutions, and highlight in yellow the intersection of the regions, if it exists, as the solution set. In this case, the boundary lines  of this region have equations  \( {@x=aa@} \), \({@x=bb@} \), \( {@y=aa@} \) and \({@y=bb@} \) respectively as shown in the diagram below.</p>
+
+[[jsxgraph]]
+const board = JXG.JSXGraph.initBoard(divid, {
+            boundingbox: [{#-3-bb1#}, {#3+bb1#},  {#3+bb1#},  {#-3-bb1#}], axis: true, browserPan: false, zoom: {enabled: false}, drag: {enabled: false}, showCopyright: false, showNavigation: false
+        });
+        var l1 = board.create('line', [{#aa#}, -1, 0]);
+        var ineq_1 = board.create('inequality', [l1], {inverse:false});
+        var l2 = board.create('line', [{#-bb#},1, 0]);
+        var ineq_2 = board.create('inequality', [l2], {inverse:false});
+        var l3 = board.create('line', [{#aa#}, 0, -1]);
+        var ineq_3 = board.create('inequality', [l3], {inverse:false});
+        var l4 = board.create('line', [{#-bb#},0,1]);
+        var ineq_4 = board.create('inequality', [l4], {inverse:false});
+
+        var inter_1 = board.create('curveintersection', [ineq_1, ineq_2], {visible: false, fillColor: 'yellow', fillOpacity: 0.6});
+        var inter_2 = board.create('curveintersection', [inter_1, ineq_3], {visible: false, fillColor: 'yellow', fillOpacity: 0.6});
+        var inter_3 = board.create('curveintersection', [inter_2, ineq_4], {fillColor: 'yellow', fillOpacity: 0.6});
+
+[[/jsxgraph]]
+
+<p>Therefore, The correct answer is Graph {@position_f@}.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2022071300</text>
+    </stackversion>
+    <questionvariables>
+      <text>/*Defining inequality system for question a*/
+a: rand(3);
+coef: rand([2,3,4]);
+b: a+coef;
+bb1: coef;
+
+list1_cste: [a,a+1,a,a-1];
+list2_cste: [-b,-b-1,-b-1,-b];
+list3_cste: [a,a+1,a,a-1];
+list4_cste: [-b,-b-1,-b-1,-b];
+position_f: rand(4)+1;
+
+aa: list1_cste[position_f];
+bb: -list2_cste[position_f];
+choices: makelist([i, is(i=position_f)], i, [1,2,3,4]);
+
+
+ta1_x: aa;
+ta1_y: bb;
+ta1: matrix([aa],[bb]);
+ta2: choices;</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text>Solve system of linear inequalities.</text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i> Your answer is partially correct.</span>]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>(</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans2</name>
+      <type>radio</type>
+      <tans>ta2</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options>nonotanswered</options>
+    </input>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>mcq_correct(ta2)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>Check the worked solution</text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>48</deployedseed>
+    <deployedseed>472907635</deployedseed>
+    <deployedseed>1621503457</deployedseed>
+    <deployedseed>301191121</deployedseed>
+    <deployedseed>751775519</deployedseed>
+    <deployedseed>1404211715</deployedseed>
+    <deployedseed>116106277</deployedseed>
+    <deployedseed>1376102957</deployedseed>
+    <deployedseed>950523110</deployedseed>
+    <deployedseed>1519607184</deployedseed>
+    <deployedseed>1526910026</deployedseed>
+    <deployedseed>1706425520</deployedseed>
+    <deployedseed>1837386707</deployedseed>
+    <deployedseed>385542420</deployedseed>
+    <deployedseed>182812794</deployedseed>
+    <deployedseed>464344039</deployedseed>
+    <deployedseed>348809849</deployedseed>
+    <deployedseed>946335083</deployedseed>
+    <deployedseed>943108945</deployedseed>
+    <deployedseed>1564430030</deployedseed>
+    <deployedseed>1493571944</deployedseed>
+    <deployedseed>728665888</deployedseed>
+    <deployedseed>803537869</deployedseed>
+    <deployedseed>276908919</deployedseed>
+    <deployedseed>1814257736</deployedseed>
+    <deployedseed>1850076525</deployedseed>
+    <deployedseed>1354396931</deployedseed>
+    <deployedseed>872099406</deployedseed>
+    <deployedseed>1802174706</deployedseed>
+    <deployedseed>647921979</deployedseed>
+    <deployedseed>320776300</deployedseed>
+    <deployedseed>378147525</deployedseed>
+    <deployedseed>1038005564</deployedseed>
+    <deployedseed>1320468143</deployedseed>
+    <deployedseed>752860713</deployedseed>
+    <deployedseed>51011265</deployedseed>
+    <deployedseed>91947128</deployedseed>
+    <deployedseed>91874605</deployedseed>
+    <deployedseed>347510257</deployedseed>
+    <deployedseed>1301881414</deployedseed>
+    <deployedseed>274600002</deployedseed>
+    <deployedseed>1552131401</deployedseed>
+    <deployedseed>2079668734</deployedseed>
+    <deployedseed>901517658</deployedseed>
+    <deployedseed>2075816374</deployedseed>
+    <deployedseed>1268880763</deployedseed>
+    <deployedseed>1120033107</deployedseed>
+    <deployedseed>1004793226</deployedseed>
+    <deployedseed>380652695</deployedseed>
+  </question>
+</quiz>

@@ -1,0 +1,9 @@
+GOAL: The student solves a sin^2 or cos^2 plus sin(2x) equation in degrees on [0, 360), guided through the double angle identity, factorising, the zero product property and tan.
+DESCRIPTION: The equation is a·f(x)^2 + b·sin(2x) = 0, where f is sin or cos. (a) Rewrite it with 2 sin(x) cos(x). (b) Factorise. (c) Write the two equations from the factors (two boxes). (d) Write the two-term equation as sin(x) = a cos(x). (e) Write it as tan(x) = a. (f) Give the four solutions in degrees, to 2 decimal places where needed (four boxes).
+STRUCTURE: Six trees for ten boxes, shown together. (b) is followed through from (a) by factor(`ans1`), and (c) from (b) by the product of the left sides. The other parts are compared with the key.
+RANDOMIZATION: `aa` is 5 to 16 and `bb` is 2 to 11, redrawn until gcd(aa, 2bb) = 1. `fx1` is sin(x) or cos(x) with equal chance.
+ANSWER TESTS: (a), (b), (d), (e): EqualComAss for 1; AlgEquiv but a different form scores 0 with a "not in the correct form" message. (b): 0.5 for an answer consistent with (a). (c): the set of the two equations by the Sets test for 1, or 0.5 if consistent with (b). (f): the set of four angles (0/180 or 90/270, plus the two tan solutions rounded to 2 dp) by the Sets test for 1, otherwise 0.
+FEEDBACK: The trees recognise an answer equal but in the wrong form, dividing the wrong way round (getting cot instead of tan), and one correct equation out of two, and list which angles are right and wrong. A full worked solution is shown after the attempt. Penalty 0.1.
+KEYWORDS: double angle identity for sine; factorising out a common trigonometric factor; zero product property; tan as sin over cos; solving sin, cos and tan equations on 0 to 360 degrees, trigonometric equation, double angle formula, sin(2x), factorise, tan, degrees, solutions in an interval, step by step
+
+<!-- written from the question by Claude Opus, 2026-11-29; edit it and the build keeps your text -->

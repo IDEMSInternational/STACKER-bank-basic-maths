@@ -1,0 +1,380 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Expanding product of surd expressions</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Expand following expression and simplify the result.</p>
+
+<br>
+
+<p hidden>{@simp:false;@}</p>
+<p style="margin-left:30px">\({@expr1@} =\) [[input:ans1]] [[validation:ans1]]</p>
+<p hidden>{@simp:true;@}</p>
+<p>[[feedback:prt1]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked solution</h3>
+
+<p>(a) We can perform the expansion of the brackets ensuring that we multiply each of the four pairs of terms, choosing one from each bracket.
+<p hidden>{@simp:false;@}</p>
+<p style="margin-left:30px">\(\begin{align*}
+{@expr1@} &= ({@expr1a@} \times {@expr1c@}) + ({@expr1a@} \times {@expr1d@}) + ({@expr1b@} \times {@expr1c@}) + ({@expr1b@} \times {@expr1d@}) \\
+&= {@line2@} \\
+&= {@line3@} \\
+&= {@ta1@}
+\end{align*}\)</p>
+<p hidden>{@simp:true;@}</p>
+
+<br>
+
+Alternatively, we might notice that all of the numbers under the square roots are multiples of {@root@}.
+<br>So we can write all of the terms as a multiple of {@sqrt(root)@}.</p>
+
+[[ if test="member(1,absorb_coeff)" ]]
+<p style="margin-left:30px">\(\sqrt{{@coeff1^2 * root@}} 
+= \sqrt{{@coeff1^2@} \times {@root@}} 
+= {@coeff1@}{@sqrt(root)@}\)</p>
+[[ else ]]
+<p style="margin-left:30px">\(\sqrt{{@coeff2^2 * root@}} 
+= \sqrt{{@coeff2^2@} \times {@root@}} 
+= {@coeff2@}{@sqrt(root)@}\)</p>
+[[/ if]]
+
+[[ if test="member(3,absorb_coeff)" ]]
+<p style="margin-left:30px">\(\sqrt{{@coeff3^2 * root@}} 
+= \sqrt{{@coeff3^2@} \times {@root@}} 
+= {@coeff3@}{@sqrt(root)@}\)</p>
+[[ else ]]
+<p style="margin-left:30px">\(\sqrt{{@coeff4^2 * root@}} 
+= \sqrt{{@coeff4^2@} \times {@root@}} 
+= {@coeff4@}{@sqrt(root)@}\)</p>
+[[/ if]]
+
+<p>Then, the expression can be evaluated by simplifying the bracketed parts first.</p>
+<p style="margin-left:30px">\(\begin{align*}
+{@expr1@} &=  ({@coeff1@}{@sqrt(root)@} + {@coeff2@}{@sqrt(root)@})({@coeff3@}{@sqrt(root)@} + {@coeff4@}{@sqrt(root)@}) \\
+&= {@coeff1 + coeff2@}{@sqrt(root)@} \times {@coeff3 + coeff4@}{@sqrt(root)@} \\
+&= {@coeff1 + coeff2@}\times {@coeff3 + coeff4@} \times {@root@} \\
+&= {@ta1@}
+\end{align*}\)</p>
+<p hidden>{@simp:true;@}</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>/* ---------- Randomization */
+
+/* expression has the form (sqrt(root) + sgn1*coeff2*sqrt(root))(coeff3*sqrt(root) + sgn2*coeff4*sqrt(root)) 
+where some of the coefficients are absorbed under the square root whereas some are not */
+root: rand([2,3,5,6,7,10]);
+sgn1: rand([1,-1]);
+sgn2: rand([1,-1]);
+coeff1: rand(8)+2;
+coeff2: rand_with_prohib(2,9,[coeff1]);
+coeff3: rand(8)+2;
+coeff4: rand_with_prohib(2,9,[coeff3]);
+
+/* one of the coefficients in each of the brackets underneath the square root */
+absorb_coeff: [rand([1,2]), rand([3,4])];
+
+simp:false;
+
+expr1a: 
+    if member(1,absorb_coeff) then 
+        sqrt(ev(coeff1^2 * root, simp)) 
+    else 
+        coeff1*sqrt(root);
+
+expr1b: 
+    if member(2,absorb_coeff) then (
+        if sgn1=1 then 
+            sqrt(ev(coeff2^2 * root, simp)) 
+        else 
+            -sqrt(ev(coeff2^2 * root, simp)) 
+    ) else (
+        ev(sgn1*coeff2,simp)*sqrt(root)
+    );
+
+expr1c: 
+    if member(3,absorb_coeff) then 
+        sqrt(ev(coeff3^2 * root, simp)) 
+    else 
+        coeff3*sqrt(root);
+
+expr1d: 
+    if member(4,absorb_coeff) then (
+        if sgn2=1 then 
+            sqrt(ev(coeff4^2 * root, simp)) 
+        else 
+            -sqrt(ev(coeff4^2 * root, simp)) 
+    ) else (
+        ev(sgn2*coeff4,simp)*sqrt(root)
+    );
+
+expr1: (expr1a + expr1b)*(expr1c + expr1d);
+
+simp:true;
+ta1:ev(expand(expr1),simp);
+
+/* ---------- Worked solution */
+simp:false;
+
+line2: 
+    if absorb_coeff=[1,3] then
+        sqrt(ev(coeff1^2 * root, simp) * ev(coeff3^2 * root, simp)) 
+        + ev(sgn2*coeff4,simp)*sqrt(ev(coeff1^2 * root, simp) * root)
+        + ev(sgn1*coeff2,simp)*sqrt(ev(coeff3^2 * root, simp) * root)
+        + ev(sgn1*sgn2*coeff2*coeff4,simp)*sqrt(root * root)
+
+    else if absorb_coeff=[1,4] then
+        ev(coeff3,simp)*sqrt(ev(coeff1^2 * root, simp) * root)
+        + (if sgn2=1 then sqrt(ev(coeff1^2 * root, simp) * ev(coeff4^2 * root, simp)) 
+            else -sqrt(ev(coeff1^2 * root, simp) * ev(coeff4^2 * root, simp)))
+        + ev(sgn1*coeff2*coeff3,simp)*sqrt(root * root) 
+        + ev(sgn1*sgn2*coeff2,simp)*sqrt(ev(coeff4^2 * root, simp) * root)
+
+    else if absorb_coeff=[2,3] then
+        coeff1*sqrt(ev(coeff3^2 * root, simp) * root)
+        + ev(sgn2*coeff1*coeff4,simp)*sqrt(root * root)
+        + (if sgn1=1 then sqrt(ev(coeff2^2 * root, simp) * ev(coeff3^2 * root, simp)) 
+            else -sqrt(ev(coeff2^2 * root, simp) * ev(coeff3^2 * root, simp)))
+        + ev(sgn1*sgn2*coeff4,simp)*sqrt(ev(coeff2^2 * root, simp) * root)
+
+    else if absorb_coeff=[2,4] then
+        coeff1*coeff3*sqrt(root * root)
+        + ev(sgn2*coeff1,simp)*sqrt(ev(coeff4^2 * root,simp) * root)
+        + ev(sgn1*coeff3,simp)*sqrt(ev(coeff2^2 * root,simp) * root)
+        + (if ev(sgn1*sgn2,simp)=1 then sqrt(ev(coeff2^2 * root,simp) * ev(coeff4^2 * root,simp))
+            else -sqrt(ev(coeff2^2 * root,simp) * ev(coeff4^2 * root,simp)));
+
+line3: ev(expr1a*expr1c,simp) + ev(expr1a*expr1d,simp) + ev(expr1b*expr1c,simp) + ev(expr1b*expr1d,simp);
+
+simp:true;
+
+/* ---------- Feedback */
+
+/* determine the answers that would be given if the student makes a single sign error in the full expansion of the expression */
+doublet_terms: [expr1a*expr1c, expr1a*expr1d, expr1b*expr1c, expr1b*expr1d];
+triplet_coeff: [coeff1*coeff3, coeff1*coeff4, coeff2*coeff3, coeff2*coeff4];
+single_sign_error: makelist(ta1-2*triplet_terms[i], i, 1, 4);</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>Expand following expression and simplify the result.</p>
+<p hidden>{@simp:false;@}</p>
+<p>\({@expr1@} = {@ta1@}\)</p>
+<p hidden>{@simp:true;@}</p>]]></text>
+    </questionnote>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="author">Emmaculate Odhiambo</p>
+<p id="concept">a design document, not public (its link removed by STACKER, 2026-11-27)</p>
+<p id="reviewer">Mary </p>
+<p id="reviewer"> Juma Zevick </p>
+<p id="description">Expanding the multiplication of two expressions involving surds with the same root term</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>onum</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta1</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>check correct answer</description>
+        <answertest>EqualComAss</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>correct answer unsimplified</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>The answer you have given is equal to the expression provided.
+<br>However, you have not provided the answer in the correct form.</p>
+<p>Ensure that you multiply out all of the brackets in the expression, and that you collect the coefficients of any terms which can be written in the same square root.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1182441874</deployedseed>
+    <deployedseed>2135860440</deployedseed>
+    <deployedseed>1804654936</deployedseed>
+    <deployedseed>1950284808</deployedseed>
+    <deployedseed>1920177466</deployedseed>
+    <deployedseed>638979424</deployedseed>
+    <deployedseed>1090155434</deployedseed>
+    <deployedseed>1263363199</deployedseed>
+    <deployedseed>1963031547</deployedseed>
+    <deployedseed>961935422</deployedseed>
+    <deployedseed>1042810507</deployedseed>
+    <deployedseed>788549233</deployedseed>
+    <deployedseed>983856310</deployedseed>
+    <deployedseed>1552190686</deployedseed>
+    <deployedseed>1535178289</deployedseed>
+    <deployedseed>1783190093</deployedseed>
+    <deployedseed>947393043</deployedseed>
+    <deployedseed>774248025</deployedseed>
+    <deployedseed>1396233552</deployedseed>
+    <deployedseed>981272542</deployedseed>
+    <deployedseed>2127848264</deployedseed>
+    <deployedseed>1115658095</deployedseed>
+    <deployedseed>1321255150</deployedseed>
+    <deployedseed>1593708451</deployedseed>
+    <deployedseed>690072386</deployedseed>
+    <deployedseed>2119012986</deployedseed>
+    <deployedseed>1916585504</deployedseed>
+    <deployedseed>325245153</deployedseed>
+    <deployedseed>1938600540</deployedseed>
+    <deployedseed>2097595128</deployedseed>
+    <deployedseed>913034153</deployedseed>
+    <deployedseed>1865150769</deployedseed>
+    <deployedseed>218142252</deployedseed>
+    <deployedseed>1133204734</deployedseed>
+    <deployedseed>1329462125</deployedseed>
+    <deployedseed>427192873</deployedseed>
+    <deployedseed>1531565041</deployedseed>
+    <deployedseed>515642514</deployedseed>
+    <deployedseed>167039895</deployedseed>
+    <deployedseed>257781030</deployedseed>
+    <deployedseed>950506019</deployedseed>
+    <deployedseed>1102896337</deployedseed>
+    <deployedseed>829478390</deployedseed>
+    <deployedseed>1984093278</deployedseed>
+    <deployedseed>1663791527</deployedseed>
+    <deployedseed>1796671896</deployedseed>
+    <deployedseed>1908727961</deployedseed>
+    <deployedseed>192672116</deployedseed>
+    <deployedseed>545155497</deployedseed>
+    <deployedseed>81562535</deployedseed>
+    <deployedseed>760772361</deployedseed>
+    <deployedseed>1328869411</deployedseed>
+    <deployedseed>1674873028</deployedseed>
+    <deployedseed>1492652558</deployedseed>
+    <deployedseed>1841696636</deployedseed>
+    <deployedseed>77964163</deployedseed>
+    <deployedseed>1427107074</deployedseed>
+    <deployedseed>2088136537</deployedseed>
+    <deployedseed>719011428</deployedseed>
+    <deployedseed>1599992528</deployedseed>
+    <deployedseed>33746029</deployedseed>
+    <deployedseed>4075265</deployedseed>
+    <deployedseed>1803976675</deployedseed>
+    <deployedseed>1772304825</deployedseed>
+    <deployedseed>2132066359</deployedseed>
+    <deployedseed>1651587887</deployedseed>
+    <deployedseed>1589690002</deployedseed>
+    <deployedseed>1431780773</deployedseed>
+    <deployedseed>86788071</deployedseed>
+    <deployedseed>539709460</deployedseed>
+    <deployedseed>1070162662</deployedseed>
+    <deployedseed>1250528683</deployedseed>
+    <deployedseed>1746710168</deployedseed>
+    <deployedseed>1929638530</deployedseed>
+    <deployedseed>379948621</deployedseed>
+    <deployedseed>620014293</deployedseed>
+    <deployedseed>329784476</deployedseed>
+    <deployedseed>314359683</deployedseed>
+    <deployedseed>1582781454</deployedseed>
+    <deployedseed>1435382501</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Test case assuming the teacher's input gets full marks.</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

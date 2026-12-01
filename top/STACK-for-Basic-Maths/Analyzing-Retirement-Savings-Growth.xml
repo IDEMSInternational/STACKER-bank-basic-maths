@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Analyzing Retirement Savings Growth</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Pauline opened a retirement account with \({@intrest_rate@} \% \) APR in the year \({@y_1@}\). Her initial deposit was N$\({@principal@}\). How much will the account be worth in \({@y_2@}\) if interest compounds monthly? How much more will she make if  interest compounded continuously?</p>
+<p>i.  Monthly Compounding \(=  \mbox{N}\$\)   [[input:ans1]] [[validation:ans1]]</p>
+<p>[[feedback:prt1]]</p>
+<p >ii. Additional Amount \(= \mbox{N}\$\)  [[input:ans2]] [[validation:ans2]]</p>
+<p>[[feedback:prt2]]</p>
+<p><b>Note:</b> Give your answer to \(2\) decimal places</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked Solution</h3>
+
+<p>To calculate the future value of Pauline's retirement account under different compounding methods, we will use the following formulas:</p>  
+<p>i. Monthly Compounding:</p>
+<p>\(A=P(1+\frac{r}{n})^{nt}\)</p>
+<p>where:</p>
+
+
+<p>\(A\) is the amount of money accumulated after \(n\) years, including interest.</p>
+
+<p>\(P \) is the principal amount (the initial deposit).</p>
+
+<p> \(r\) is the annual interest rate (decimal).</p>
+
+<p>\(n\) is the number of times interest is compounded per year.</p>
+
+<p> \(t\) is the number of years the money is invested or borrowed for.</p>
+<p>\(\displaystyle A=P(1+\frac{r}{n})^{nt}\)</p>
+<p>\(\displaystyle A={@principal@} \left (1+\frac{{@intrest_rate_1@}}{12} \right ) ^{12 \times {@time@} }\)</p>
+<p>\(\displaystyle \quad = {@ta_1@}\)</p>
+<p>ii. Continuous Compounding:</p>
+<p>\(A=Pe^{rt}\)</p>
+<p>where:</p>
+
+
+<p>\(A\) is the amount of money accumulated after \(n\) years, including interest.</p>
+
+<p>\(P \) is the principal amount (the initial deposit).</p>
+
+<p> \(r\) is the annual interest rate (decimal).</p>
+
+<p>\(e\) is Euler's number (approximately equal to 2.71828).</p>
+
+<p> \(t\) is the number of years the money is invested or borrowed for.</p>
+<p>\(\displaystyle A=Pe^{rt}\)</p>
+<p>\(\displaystyle A={@principal@}e^{{@intrest_rate_1@} \times {@time@}}\)</p>
+<p>\(\displaystyle \quad ={@principal@}e^{{@intrest_rate_1*time@}}\)</p>
+<p>\(\displaystyle \quad ={@ta2@}\)</p>
+<p>Additional Amount Earned with Continuous Compounding:</p>
+<p>Additional amount \(= {@ta2@}-{@ta_1@}=  \mbox{N}\$ {@ta_2@}\) </p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>principal:rand_with_step(10000,20000,200);
+intrest_rate:rand(10)+0.25;
+intrest_rate_1:intrest_rate/100;
+y_1: rand_with_step(2000, 2026,1);
+y_2:y_1+25;
+time: y_2-y_1;/*number of years*/
+ta_1:decimalplaces(principal*((1+(intrest_rate_1/12))^(time*12)),2);
+
+ta2:decimalplaces(principal*(e^(time*intrest_rate_1)),2);
+ta_2:decimalplaces((ta2-ta_1),2);</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>Intrest rate:  \({@intrest_rate@} \% \) </p>
+<p>Principal: N$\({@principal@}\)</p>
+<p> Monthly Compounding \(=\) N$  \({@ta_1@}\)</p>
+
+<p >Continous Compounding \(=\) N$  \({@ta2@}\)</p>
+<p>Additional Amount \(=\) N$ \({@ta_2@}\)</p>]]></text>
+    </questionnote>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="author">Emmaculate odhiambo</p>
+<p id="concept">a design document, not public (its link removed by STACKER, 2026-11-27)</p>
+<p id="reviewer">Godfrey Wabwire</p>
+<p id="reviewer"></p>
+<p id="description">"In this question, students will estimate the future value of Pauline's retirement account initiated with an initial deposit and a given annual percentage rate (APR) over a specified time period. Determine the account's worth with interest compounding monthly, and compare it with potential earnings if interest were compounded continuously to assess the difference in accrued savings.
+
+
+
+".</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta_1</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>ta_2</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>NumDecPlaces</answertest>
+        <sans>ans1</sans>
+        <tans>ta_1</tans>
+        <testoptions>2</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*using sans1 to compute ans2*/
+correct_ans:ta2-ans1;
+is_true:is(round(correct_ans)=round(ta_2));</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_true</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Your answer  \(  \mbox{N}\${@ans1@}\) is incorrect, the correct Monthly Compounding is \(  \mbox{N}\${@ta_1@}\)  which should be used to find the Additional Amount Earned with Continuous Compounding</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1491376540</deployedseed>
+    <deployedseed>1452629948</deployedseed>
+    <deployedseed>846203935</deployedseed>
+    <deployedseed>1467777450</deployedseed>
+    <deployedseed>1867763219</deployedseed>
+    <deployedseed>123662233</deployedseed>
+    <deployedseed>481059384</deployedseed>
+    <deployedseed>1655450080</deployedseed>
+    <deployedseed>1462082025</deployedseed>
+    <deployedseed>727667561</deployedseed>
+    <deployedseed>641460784</deployedseed>
+    <deployedseed>1954426375</deployedseed>
+    <deployedseed>66139130</deployedseed>
+    <deployedseed>526388099</deployedseed>
+    <deployedseed>1413339013</deployedseed>
+    <deployedseed>1338193121</deployedseed>
+    <deployedseed>1611063566</deployedseed>
+    <deployedseed>323594387</deployedseed>
+    <deployedseed>239206469</deployedseed>
+    <deployedseed>1957207606</deployedseed>
+    <deployedseed>536618866</deployedseed>
+    <deployedseed>308279564</deployedseed>
+    <deployedseed>1812860662</deployedseed>
+    <deployedseed>1841073482</deployedseed>
+    <deployedseed>33400858</deployedseed>
+    <deployedseed>1199542160</deployedseed>
+    <deployedseed>81143143</deployedseed>
+    <deployedseed>592854481</deployedseed>
+    <deployedseed>1132096547</deployedseed>
+    <deployedseed>398450370</deployedseed>
+    <deployedseed>928374738</deployedseed>
+    <deployedseed>320591216</deployedseed>
+    <deployedseed>710527625</deployedseed>
+    <deployedseed>219732746</deployedseed>
+    <deployedseed>1387081784</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Test case assuming the teacher's input gets full marks.</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta_1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta_2</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

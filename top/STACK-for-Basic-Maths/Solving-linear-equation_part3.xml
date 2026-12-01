@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Solving linear equation_part3</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Consider the following system of linear inequalities.</p>
+<br>  \(
+\begin{equation}
+\left\{
+\begin{array}{rr}
+	{@func_f@} \\
+	{@func_g@} \\
+	\end{array}
+\right. 
+\end{equation}
+\)
+<br> Give points satisfying each of the inequalities of the given system.
+<br> For {@func_f@}, we have:  [[input:ans1]] [[validation:ans1]]  [[feedback:prt1]]. 
+<br> For {@func_g@}, we have:   [[input:ans2]] [[validation:ans2]]  [[feedback:prt2]].]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p><b>Worked solution</b></p>
+<p> Consioder the following system of linear inequalities.</p>
+<br>  \(
+\begin{equation}
+\left\{
+\begin{array}{rr}
+	{@func_f@} \\
+	{@func_g@} \\
+	\end{array}
+\right. 
+\end{equation}
+\)
+<br> Give points satisfying each of the inequalities of the given system.
+<br> For {@func_f@}, we have:  \( {@ta1@} \)
+<br> Because when replacing the coordinates in the inequality, we have:
+<br> \( {@ta1a@} \geq ({@x_f@}) \cdot ({@0@})+({@cste_f@}) \), that is,  \( {@ta1a>=x_f*0+cste_f@} \), which is a true statement.
+<br> For {@func_g@}, we have:  \( {@ta2@} \)
+<br> Because when replacing the coordinates in the inequality, we have:
+<br> \( {@ta2a@} < ({@-n@})\cdot({@0@})+({@-m@}) \), that is, \( {@ta2a <-n*0+(-m)@} \) which is a true statement.]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2022071300</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[/*Defining inequality system for question a*/
+h:rand([2,-2]);
+k:rand([1,2,-1,3,-3]);
+bb1:abs(k);
+list_cste: [h,-h,-h+1,h];
+list_var: [k,-k,k,-k];
+position_f: 2;
+cste_f: list_cste[position_f];
+x_f: list_var[position_f];
+choics: makelist([i, is(i=position_f)], i, [1,2,3,4]);
+
+m: rand([-1,1,3,2,-3,-2]);
+n: rand([2,1,-2,-1]);
+
+func_f: y>=x_f*x+cste_f;
+func_g: y<-n*x-m;
+
+ta1a: if cste_f <= 0 then 0 else cste_f; /*here x_point=0 always*/
+ta1: matrix([0],[ta1a]);
+ta2a: -m-1; 
+ta2: matrix([0],[ta2a]);]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<br> For {@func_f@}, we have: \( {@ta1@}\)
+<br> For {@func_g@}, we have:  \( {@ta2@} \)]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i> Your answer is partially correct.</span>]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>(</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>matrix</type>
+      <tans>ta1</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>matrix</type>
+      <tans>ta2</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text><![CDATA[/*Node 1: check the correct answer*/
+is_point1: is(ans1[2,1]>=x_f*ans1[1,1]+cste_f);]]></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_point1</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>You provided \({@ans1@}\) as input, and when replacing the values of \(x\) and \( y\) in the inequality is:</p>
+<p>{@ans1[2,1]>=x_f*ans1[1,1]+cste_f@}, which is a false statement. Try again </p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text><![CDATA[/*Node 1: check the correct answer*/
+is_point2: is(ans2[2,1]<-n*ans2[1,1]-m);]]></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_point2</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>You provided \({@ans2@}\) as input, and when replacing the values of \(x\) and \( y\) in the inequality is:</p>
+<p>\({@ans2[2,1]<-n*ans2[1,1]-m@}\), which is a false statement. Try again </p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>48</deployedseed>
+    <deployedseed>472907635</deployedseed>
+    <deployedseed>1621503457</deployedseed>
+    <deployedseed>301191121</deployedseed>
+    <deployedseed>751775519</deployedseed>
+    <deployedseed>1404211715</deployedseed>
+    <deployedseed>116106277</deployedseed>
+    <deployedseed>1376102957</deployedseed>
+    <deployedseed>950523110</deployedseed>
+    <deployedseed>1519607184</deployedseed>
+    <deployedseed>1526910026</deployedseed>
+    <deployedseed>1706425520</deployedseed>
+    <deployedseed>1837386707</deployedseed>
+    <deployedseed>385542420</deployedseed>
+    <deployedseed>182812794</deployedseed>
+    <deployedseed>464344039</deployedseed>
+    <deployedseed>348809849</deployedseed>
+    <deployedseed>946335083</deployedseed>
+    <deployedseed>943108945</deployedseed>
+    <deployedseed>1564430030</deployedseed>
+    <deployedseed>1493571944</deployedseed>
+    <deployedseed>728665888</deployedseed>
+    <deployedseed>803537869</deployedseed>
+    <deployedseed>276908919</deployedseed>
+    <deployedseed>1814257736</deployedseed>
+    <deployedseed>1850076525</deployedseed>
+    <deployedseed>1354396931</deployedseed>
+    <deployedseed>872099406</deployedseed>
+    <deployedseed>1802174706</deployedseed>
+    <deployedseed>647921979</deployedseed>
+    <deployedseed>320776300</deployedseed>
+    <deployedseed>378147525</deployedseed>
+    <deployedseed>1038005564</deployedseed>
+    <deployedseed>1320468143</deployedseed>
+    <deployedseed>752860713</deployedseed>
+    <deployedseed>51011265</deployedseed>
+    <deployedseed>91947128</deployedseed>
+    <deployedseed>91874605</deployedseed>
+    <deployedseed>347510257</deployedseed>
+    <deployedseed>1301881414</deployedseed>
+    <deployedseed>274600002</deployedseed>
+    <deployedseed>1552131401</deployedseed>
+    <deployedseed>2079668734</deployedseed>
+    <deployedseed>901517658</deployedseed>
+    <deployedseed>2075816374</deployedseed>
+    <deployedseed>1268880763</deployedseed>
+    <deployedseed>1120033107</deployedseed>
+    <deployedseed>1004793226</deployedseed>
+    <deployedseed>380652695</deployedseed>
+  </question>
+</quiz>

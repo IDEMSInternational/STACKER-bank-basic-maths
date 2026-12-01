@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Expansion and Simplification Using Binomial Theorem</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p> Expand and simplify the following expression:</p>
+<p>\( \displaystyle {@expr@} =\) [[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p>To expand and simplify \({@expr@}\), we will use the binomial theorem or repeated multiplication.</p>
+
+<p>The binomial theorem states that \( \displaystyle (a + b)^n = \sum_{k=0}^{n} \binom{n}{k} a^{n-k} b^{k}\), where \(\displaystyle \binom{n}{k}\) is the binomial coefficient.</p>
+
+<p>For \(\displaystyle {@expr@}\):</p>
+
+<p>\(\displaystyle {@expr@} = \binom{4}{0} ({@aa*x@})^4 ({@bb@})^0 + \binom{4}{1} ({@aa*x@})^3 ({@bb@})^1 + \binom{4}{2} ({@aa*x@})^2 ({@bb@})^2 + \binom{4}{3} ({@aa*x@})^1 ({@bb@})^3 + \binom{4}{4} ({@aa*x@})^0 ({@bb@})^4\)</p>
+
+<p>Solving each term:</p>
+
+<p>\( \displaystyle \binom{4}{0} ({@aa*x@})^4 ({@bb@})^0 = {@expr0@}\)</p>
+
+<p>\( \displaystyle \binom{4}{1} ({@aa*x@})^3 ({@bb@})^1 = {@expr1@}\)</p>
+
+<p>\( \displaystyle \binom{4}{2} ({@aa*x@})^2 ({@bb@})^2 = {@expr2@}\)</p>
+
+<p>\( \displaystyle \binom{4}{3} ({@aa*x@})^1 ({@bb@})^3 = {@expr3@}\)</p>
+
+<p>\( \displaystyle \binom{4}{4} ({@aa*x@})^0 ({@bb@})^4 = {@expr4@}\)</p>
+
+<p>Combining these terms:</p>
+
+<p>\(\quad {@ta@}\)</p>
+
+<p>Therefore, \({@expr@}\) when expanded and simplified gives \({@ta@}\).</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>power:4;
+aa:rand(5)+2;
+bb:rand_with_prohib(-8,8,[0,aa]);
+expr:(aa*x +bb)^power; 
+expr0:expand(binomial(power, 0) * (aa*x)^power * (bb)^0); 
+expr1:expand(binomial(power, 1) * (aa*x)^3 * (bb)^1); 
+expr2:expand(binomial(power, 2) * (aa*x)^2 * (bb)^2); 
+expr3:expand(binomial(power, 3) * (aa*x)^1 * (bb)^3); 
+expr4:expand(binomial(power, 4) * (aa*x)^0 * (bb)^power); 
+expr_expanded:expr0+expr1+expr2+expr3+expr4;
+expr_sol:expand(expr);
+is(expr_sol=expr_expanded);
+expr_not_expanded:expr;
+/*model answer*/
+ta:expr_expanded;
+</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p> Expand and simplify the following expression:</p>
+<p>\( \qquad {@expr@}\) </p>
+<p>\(  \qquad={@ta@}\) </p>]]></text>
+    </questionnote>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="author">Godfrey Wabwire</p>
+<p id="concept">a design document, not public (its link removed by STACKER, 2026-11-27)</p>
+<p id="reviewer">Emmaculate Odhiambo</p>
+<p id="reviewer">Juma Zevick</p>
+<p id="description">Expanding linear factors multiplied and raised to natural powers </p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta</tans>
+      <boxsize>20</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct expanded and simplified expr</description>
+        <answertest>EqualComAss</answertest>
+        <sans>ans1</sans>
+        <tans>ta</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>checks for the original expression not simplified</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>expr_not_expanded</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Your input seems to represent the initial expression. Remember, we're looking for the fully expanded and simplified form of \({@expr@}\). Try breaking it down further using distributive properties to expand and then simplify the expression to its final form.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>2053103713</deployedseed>
+    <deployedseed>1649777326</deployedseed>
+    <deployedseed>1868268264</deployedseed>
+    <deployedseed>1922818128</deployedseed>
+    <deployedseed>1478139432</deployedseed>
+    <deployedseed>1840412070</deployedseed>
+    <deployedseed>397309217</deployedseed>
+    <deployedseed>1043113504</deployedseed>
+    <deployedseed>1300462810</deployedseed>
+    <deployedseed>1734512042</deployedseed>
+    <deployedseed>1304872469</deployedseed>
+    <deployedseed>1507613228</deployedseed>
+    <deployedseed>1601319876</deployedseed>
+    <deployedseed>2128293926</deployedseed>
+    <deployedseed>470610356</deployedseed>
+    <deployedseed>1529199999</deployedseed>
+    <deployedseed>243789843</deployedseed>
+    <deployedseed>1883994465</deployedseed>
+    <deployedseed>640340641</deployedseed>
+    <deployedseed>1686030609</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>2</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>expr_not_expanded</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.5000000</expectedscore>
+        <expectedpenalty></expectedpenalty>
+        <expectedanswernote>prt1-2-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

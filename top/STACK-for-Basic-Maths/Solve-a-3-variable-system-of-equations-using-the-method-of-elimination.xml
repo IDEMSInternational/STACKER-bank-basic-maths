@@ -1,0 +1,996 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Solve a 3 variable system of equations using the method of elimination</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Consider the following system of equations:</p>
+
+<p style="margin-left: 30px">\(\begin{align*}
+  & (1): & {@lhs1@} & = {@res1@} \\
+  & (2): & {@lhs2@} & = {@res2@} \\
+  & (3): & {@lhs3@} & = {@res3@}
+\end{align*}\)</p>
+
+<p>Answer the following questions in order to find a solution to the system using the method of elimination. If you make a mistake early on you will get follow-through marks, so make sure your answers follow from each other.</p>
+
+<br>
+
+<p>(a) By multiplying equations \((1)\) and \((2)\) by suitable constants, find equations \((4)\) and \((5)\), equivalent to \((1)\) and \((2)\) respectively, which have the same coefficient of \(x\).</p>
+
+<p style="margin-left: 30px">Equivalent to equation \((1)\), &emsp; \((4):\) &emsp; [[input:ans1]] [[validation:ans1]]</p>
+<p style="margin-left: 30px">Equivalent to equation \((2)\), &emsp; \((5):\) &emsp; [[input:ans2]] [[validation:ans2]]</p>
+<p>[[feedback:prt1]]</p>
+
+<br>
+
+<p>(b) Subtract equation \((5)\) from equation \((4)\) to get equation \((6)\) without an \(x\) term.</p>
+<p style="margin-left: 30px">\((6):\) &emsp; [[input:ans3]] [[validation:ans3]]</p>
+<p>[[feedback:prt2]]</p>
+
+<br>
+
+<p>(c) By multiplying equations \((1)\) and \((3)\) by suitable constants, find equations \((7)\) and \((8)\), equivalent to \((1)\) and \((3)\) respectively, which have the same coefficient of \(x\).</p>
+<p style="margin-left: 30px">Equivalent to equation \((1)\), &emsp; \((7):\) &emsp; [[input:ans4]] [[validation:ans4]]</p>
+<p style="margin-left: 30px">Equivalent to equation \((3)\), &emsp; \((8):\) &emsp; [[input:ans5]] [[validation:ans5]]</p>
+<p>[[feedback:prt3]]</p>
+
+<br>
+
+<p>(d) Subtract equation \((8)\) from equation \((7)\) to get equation \((9)\) without an \(x\) term.</p>
+<p style="margin-left: 30px">\((9):\) &emsp; [[input:ans6]] [[validation:ans6]]</p>
+<p>[[feedback:prt4]]</p>
+
+<br>
+
+<p>(e) Equations \((6)\) and \((9)\) are now a system of two equations with two unknowns (\(y\) and \(z)\). Solve this system to find the values of \(y\) and \(z\).</p>
+<p style="margin-left: 30px">\(y=\) [[input:ans7]] [[validation:ans7]]</p>
+<p style="margin-left: 30px">\(z=\) [[input:ans8]] [[validation:ans8]] [[feedback:prt5]]</p>
+
+<br>
+
+<p>(f) Substitute your answers for \(y\) and \(z\) to equation \((1)\) to find the value of \(x\).</p>
+<p style="margin-left: 30px">\(x = \) [[input:ans9]] [[validation:ans9]] [[feedback:prt6]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked solution</h3>
+
+<p>Given system of equations:</p>
+
+<p style="margin-left: 30px">\(\begin{align*}
+  & (1): & {@lhs1@} & = {@res1@} \\
+  & (2): & {@lhs2@} & = {@res2@} \\
+  & (3): & {@lhs3@} & = {@res3@}
+\end{align*}\)</p>
+
+<br>
+
+<p>(a) By multiplying equations \((1)\) and \((2)\) by suitable constants, we can find equations \((4)\) and \((5)\) equivalent to equations \((1)\) and \((2)\) respectively, which have the same coefficient of \(x\).</p>
+
+<p style="margin-left: 30px">\((4):\) &emsp; \({@ta1@}\)</p>
+<p style="margin-left: 30px">\((5):\) &emsp; \({@ta2@}\)</p>
+
+<br>
+
+<p>(b) Subtracting equation \((5)\) from equation \((4)\), we obtain equation \((6)\) without an \(x\) term:</p>
+
+<p style="margin-left: 30px">\((6):\) &emsp; \({@ta3@}\)</p>
+
+<br>
+
+<p>(c) Similarly, by multiplying equations \((1)\) and \((3)\) by suitable constants, we can find equations \((7)\) and \((8)\) equivalent to equations \((1)\) and \((3)\) respectively, which have the same coefficient of \(x\).</p>
+
+<p style="margin-left: 30px">\((7):\) &emsp; \({@ta4@}\)</p>
+<p style="margin-left: 30px">\((8):\) &emsp; \({@ta5@}\)</p>
+
+<br>
+
+<p>(d) Subtracting equation \((8)\) from equation \((7)\), we obtain equation \((9)\) without an \(x\) term:</p>
+
+<p style="margin-left: 30px">\((9):\) &emsp; \({@ta6@}\)</p>
+
+<br>
+
+<p>(e) Equations \((6)\) and \((9)\) now form a system of two equations with two unknowns (\(y\) and \(z\)). 
+<br>We can solve this system to find the values of \(y\) and \(z\).</p>
+
+<p style="margin-left: 30px">\(\begin{align*}
+  {@expand(cx2*lhs1)-expand(cx1*lhs2)@} &= {@cx2*res1-cx1*res2@} \\
+  {@expand(cx3*lhs1)-expand(cx1*lhs3)@} &= {@cx3*res1-cx1*res3@}
+\end{align*}\)</p>
+
+<p>Solving this system of equations gives the values:</p>
+<p style="margin-left: 30px">\(y = {@tay@} \)</p>
+<p style="margin-left: 30px">\(z = {@taz@} \)</p>
+
+<br>
+
+<p>(f) Substituting for \(y\) and \(z\) into equation \((1)\), we can find the value of \(x\).</p>
+
+<p hidden>{@simp:false;@}</p>
+<p style="margin-left: 30px">\({@eqn1@}\)</p>
+<p style="margin-left: 30px">\(\begin{align*}
+  {@cx1*x@} &= {@res1 - cy1*y - cz1*z@} \\
+  {@cx1*x@} &= {@res1 - cy1*tay - cz1*taz@} \\
+  {@cx1*x@} &= {@ev(res1-(cy1*tay+cz1*taz),simp)@} \\
+  x &= {@tax@}
+\end{align*}\)</p>
+<p hidden>{@simp:true;@}</p>
+
+<p>Therefore, the solution to the given system of equations is:</p>
+<p style="margin-left: 30px">\(\begin{align*}
+  x &= {@tax@} \\
+  y &= {@tay@} \\
+  z &= {@taz@}
+\end{align*}\)</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[ordergreat(x,y,z);
+
+tax:rand(11)-5;
+tay:rand(11)-5;
+taz:rand(11)-5;
+
+cx1:rand(5)+1;
+cx2:rand_with_prohib(1,5,[cx1]);
+cx3:rand_with_prohib(1,5,[cx1]);
+
+pmcy1:rand([-1,1]);
+cy1:pmcy1*(rand(6)+1);
+sigcy1:if cy1>0 then "+" else "-";
+pmcy2:rand([-1,1]);
+cy2:pmcy2*(rand(6)+1);
+sigcy2:if cy2>0 then "+" else "-";
+cy3:rand_with_prohib(-6,6,[cy2,0]);
+sigcy3:if cy3>0 then "+" else "-";
+
+pmcz1:rand([-1,1]);
+cz1:pmcz1*(rand(4)+1);
+sigcz1:if cz1>0 then "+" else "-";
+cz2:rand_with_prohib(-4,4,[cz1,0]);
+sigcz2:if cz2>0 then "+" else "-";
+cz3:rand_with_prohib(-4,4,[cz2,0]);
+sigcz3:if cz3>0 then "+" else "-";
+
+res1:cx1*tax+cy1*tay+cz1*taz;
+res2:cx2*tax+cy2*tay+cz2*taz;
+res3:cx3*tax+cy3*tay+cz3*taz;
+
+lhs1:cx1*x+cy1*y+cz1*z;
+lhs2:cx2*x+cy2*y+cz2*z;
+lhs3:cx3*x+cy3*y+cz3*z;
+
+eqn1:lhs1=res1;
+eqn2:lhs2=res2;
+eqn3:lhs3=res3;
+
+ta1:expand(cx2*lhs1)=cx2*res1;
+ta2:expand(cx1*lhs2)=cx1*res2;
+
+ta3:expand(cx2*lhs1)-expand(cx1*lhs2) = cx2*res1-cx1*res2;
+
+ta4:expand(cx3*lhs1)=cx3*res1;
+ta5:expand(cx1*lhs3)=cx1*res3;
+
+ta6:expand(cx3*lhs1)-expand(cx1*lhs3) = cx3*res1-cx1*res3;
+
+ta7:rhs(solve([ta3,ta6],[y,z])[1][1]);
+ta8:rhs(solve([ta3,ta6],[y,z])[1][2]);
+
+ta9:tax;]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>Given system of equations:</p>
+
+<p style="margin-left: 30px">\(\begin{align*}
+  & (1): & {@lhs1@} & = {@res1@} \\
+  & (2): & {@lhs2@} & = {@res2@} \\
+  & (3): & {@lhs3@} & = {@res3@}
+\end{align*}\)</p> \([x,y,z] = [{@tax@},{@tay@},{@taz@}]\).]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Emmaculate Odhiambo</p>
+<p id="concept">NA</p>
+<p id="reviewer">Nixson Kiplagat</p>
+<p id="reviewer"></p>
+<p id="description">Given \(3\) system of equations with \(3\) variables find a solution to the system by solving for \(x, \, y, \, z\) using the method of elimination.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta1</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>ta2</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>algebraic</type>
+      <tans>ta3</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans4</name>
+      <type>algebraic</type>
+      <tans>ta4</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans5</name>
+      <type>algebraic</type>
+      <tans>ta5</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans6</name>
+      <type>algebraic</type>
+      <tans>ta6</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans7</name>
+      <type>algebraic</type>
+      <tans>ta7</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans8</name>
+      <type>algebraic</type>
+      <tans>ta8</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans9</name>
+      <type>algebraic</type>
+      <tans>ta9</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>cxans1:coeff(lhs(ans1),x);
+cxans2:coeff(lhs(ans2),x);
+lowcx:lcm(cx1,cx2);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks equation 4  not equivalent to Equation 1</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.25</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>+</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Your equation 4 is not equivalent to Equation 1.&nbsp;Make sure you multiply the left hand side and the right hand side by the relevant constant.</p>]]></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Checks equation 5 not equivalent to equation 2</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>ta2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.25</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>2</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>+</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Your equation 5 is not equivalent to equation 2. Make sure you multiply the left hand side and the right hand side by the relevant constant.</p>]]></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Checks equations 4 and 5 not the same</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>cxans1</sans>
+        <tans>cxans2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.25</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>3</truenextnode>
+        <trueanswernote>prt1-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>+</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>The coefficients of \(x\) in equations 4 and 5 are not the same. Please make sure you have the right coefficients.</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>cxans1</sans>
+        <tans>lowcx</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.25</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>+</falsescoremode>
+        <falsescore>0.25</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Your answer is correct but you could have multiplied equation 1 by {@lowcx/cx1@} and equation 2 by {@lowcx/cx2@} instead in order to get the smallest possible common coefficient of \(x\).</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>consans3:lhs(ans1)-lhs(ans2)=rhs(ans1)-rhs(ans2);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>ta3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>+</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>consans3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Your answer is consistent with your previous answers but as there was a mistake above, this part is also incorrect.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Worked Solution:</p><p>Equation 4 is {@ta1@}.</p><p>Equation 5 is {@ta2@}.</p><p>Subtracting term by term gives us:</p><p>\(x\)-term: \({@coeff(lhs(ta1),x)@} \cdot x - {@coeff(lhs(ta2),x)@} \cdot x = 0\)</p><p>\(y\)-term: \({@coeff(lhs(ta1),y)@} \cdot y - {@coeff(lhs(ta2),y)@} \cdot y = {@coeff(lhs(ta3),y)@}\cdot y\)<br></p><p>\(z\)-term: \({@coeff(lhs(ta1),z)@} \cdot z - {@coeff(lhs(ta2),z)@} \cdot z = {@coeff(lhs(ta3),z)@}\cdot z\)<br></p><p>independent term: \({@rhs(ta1)@} - {@rhs(ta2)@} = {@rhs(ta3)@}\).</p><p>Therefore, equation 6 is {@ta3@}.</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>cxans4:coeff(lhs(ans4),x);
+cxans5:coeff(lhs(ans5),x);
+lowcx2:lcm(cx1,cx3);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks equation 7 not equivalent to Equation 1</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4</sans>
+        <tans>ta4</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.25</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt3-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>+</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Your equation 7 is not equivalent to Equation 1.&nbsp;Make sure you multiply the left hand side and the right hand side by the relevant constant.<br></p>]]></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Checks equation 8 not equivalent to Equation 3</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans5</sans>
+        <tans>ta5</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.25</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>2</truenextnode>
+        <trueanswernote>prt3-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>+</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt3-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Your equation 8 is not equivalent to Equation 3.&nbsp;Make sure you multiply the left hand side and the right hand side by the relevant constant.<br></p>]]></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Checks coefficients of \(x\) in equations 7 and 8  not the same.</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>cxans4</sans>
+        <tans>cxans5</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.25</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>3</truenextnode>
+        <trueanswernote>prt3-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>+</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>The coefficients of \(x\) in equations 7 and 8 are not the same. Please make sure you have the right coefficients.<br></p>]]></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>cxans4</sans>
+        <tans>lowcx2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.25</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>+</falsescoremode>
+        <falsescore>0.25</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Your answer is correct but you could have multiplied equation 1 by {@lowcx2/cx1@} and equation 3 by {@lowcx2/cx3@} instead in order to get the smallest possible common coefficient of \(x\).<br></p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt4</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>consans6:lhs(ans4)-lhs(ans5)=rhs(ans4)-rhs(ans5);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans6</sans>
+        <tans>ta6</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>+</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt4-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Checks for partial correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans6</sans>
+        <tans>consans6</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt4-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p></p><p>Worked Solution:</p><p>Equation 7 is {@ta4@}.</p><p>Equation 8 is {@ta5@}.</p><p>Subtracting term by term gives us:</p><p>\(x\)-term: \({@coeff(lhs(ta4),x)@} \cdot x - {@coeff(lhs(ta5),x)@} \cdot x = 0\)</p><p>\(y\)-term: \({@coeff(lhs(ta4),y)@} \cdot y - {@coeff(lhs(ta5),y)@} \cdot y = {@coeff(lhs(ta6),y)@}\cdot y\)<br></p><p>\(z\)-term: \({@coeff(lhs(ta4),z)@} \cdot z - {@coeff(lhs(ta5),z)@} \cdot z = {@coeff(lhs(ta6),z)@}\cdot z\)<br></p><p>independent term: \({@rhs(ta4)@} - {@rhs(ta5)@} = {@rhs(ta6)@}\).</p><p>Therefore, equation 9 is {@ta6@}.</p><br><p></p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt5</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>consans7:rhs(solve([ans3,ans6],[y,z])[1][1]);
+consans8:rhs(solve([ans3,ans6],[y,z])[1][2]);
+coeffy5:lcm(coeff(lhs(ta3),y),coeff(lhs(ta6),y));</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans7</sans>
+        <tans>ta7</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt5-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>+</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt5-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans8</sans>
+        <tans>ta8</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>2</truenextnode>
+        <trueanswernote>prt5-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>+</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt5-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans7</sans>
+        <tans>consans7</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.25</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>3</truenextnode>
+        <trueanswernote>prt5-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>+</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>prt5-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans8</sans>
+        <tans>consans8</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.25</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt5-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt5-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Worked solution:</p><p>Equation 6 is {@ta3@}. Equation 9 is {@ta6@}. We can solve the system by elimination as follows:</p><p>The lowest possible common \(y\)-term is \({@coeffy5@}\cdot y\). We get this by multiplying equation 6 by {@coeffy5/coeff(lhs(ta3),y)@} to get {@expand(coeffy5/coeff(lhs(ta3),y)*lhs(ta3))=coeffy5/coeff(lhs(ta3),y)*rhs(ta3)@} and equation 9 by&nbsp;{@coeffy5/coeff(lhs(ta6),y)@} to get {@expand(coeffy5/coeff(lhs(ta6),y)*lhs(ta6))=coeffy5/coeff(lhs(ta6),y)*rhs(ta6)@}.</p><p>Subtracting these term by term we get:</p><p>\(y-term\): \({@coeff(expand(coeffy5/coeff(lhs(ta3),y)*lhs(ta3)),y)@} \cdot y - {@coeff(expand(coeffy5/coeff(lhs(ta6),y)*lhs(ta6)),y)@} \cdot y = 0 \)</p><p>\(z-term\): \({@coeff(expand(coeffy5/coeff(lhs(ta3),y)*lhs(ta3)),z)@} \cdot z - {@coeff(expand(coeffy5/coeff(lhs(ta6),y)*lhs(ta6)),z)@} \cdot z = {@coeff(expand(coeffy5/coeff(lhs(ta3),y)*lhs(ta3)),z) - coeff(expand(coeffy5/coeff(lhs(ta6),y)*lhs(ta6)),z)@} \cdot z\)<br></p><p>Independent term: \({@coeffy5/coeff(lhs(ta3),y)*rhs(ta3)@} - {@coeffy5/coeff(lhs(ta6),y)*rhs(ta6)@} = {@coeffy5/coeff(lhs(ta3),y)*rhs(ta3) - coeffy5/coeff(lhs(ta6),y)*rhs(ta6)@}\)</p><p>This leads to the equation \({@(coeff(expand(coeffy5/coeff(lhs(ta3),y)*lhs(ta3)),z) - coeff(expand(coeffy5/coeff(lhs(ta6),y)*lhs(ta6)),z))*z=coeffy5/coeff(lhs(ta3),y)*rhs(ta3) - coeffy5/coeff(lhs(ta6),y)*rhs(ta6)@}\) and so \(z = {@taz@}\).&nbsp;</p><p>Substituting this into equation 6 we get \({@ev(lhs(ta3),z=taz)@} = {@rhs(ta3)@}\), which can be solved to get \(y = {@tay@}\).</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt6</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>consans9:rhs(solve(ev(lhs1,y=ans7,z=ans8)=res1,x)[1]);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans9</sans>
+        <tans>ta9</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt6-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>+</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt6-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Checks for incorrect answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans9</sans>
+        <tans>consans9</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt6-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Your answer for \(x\) is not correct but is consistent with your previous answers.<br></p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt6-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Worked Solution:</p><p>Equation 1 is {@eqn1@} and the correct values of \(y\) and \(z\) are \(y = {@tay@}\) and \(z = {@taz@}\). Substituting we get:</p><p>\({@cx1*x + cy1*tay + cz1*taz = res1@}\), which we can solve to get \(x = {@tax@}\).</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>2052176168</deployedseed>
+    <deployedseed>1771339317</deployedseed>
+    <deployedseed>1051090285</deployedseed>
+    <deployedseed>778680664</deployedseed>
+    <deployedseed>1157052011</deployedseed>
+    <deployedseed>424861859</deployedseed>
+    <deployedseed>810632496</deployedseed>
+    <deployedseed>1094151741</deployedseed>
+    <deployedseed>1677434141</deployedseed>
+    <deployedseed>555649766</deployedseed>
+    <deployedseed>1086406831</deployedseed>
+    <deployedseed>1235332885</deployedseed>
+    <deployedseed>1576171073</deployedseed>
+    <deployedseed>806167131</deployedseed>
+    <deployedseed>583353891</deployedseed>
+    <deployedseed>1379476661</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Test case assuming the teacher's input gets full marks.</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>ta3</value>
+      </testinput>
+      <testinput>
+        <name>ans4</name>
+        <value>ta4</value>
+      </testinput>
+      <testinput>
+        <name>ans5</name>
+        <value>ta5</value>
+      </testinput>
+      <testinput>
+        <name>ans6</name>
+        <value>ta6</value>
+      </testinput>
+      <testinput>
+        <name>ans7</name>
+        <value>ta7</value>
+      </testinput>
+      <testinput>
+        <name>ans8</name>
+        <value>ta8</value>
+      </testinput>
+      <testinput>
+        <name>ans9</name>
+        <value>ta9</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-4-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-4-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt4</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt4-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt5</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt5-4-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt6</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt6-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

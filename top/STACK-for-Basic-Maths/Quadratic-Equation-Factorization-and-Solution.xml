@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Quadratic Equation Factorization and Solution</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[Solve the following quadratic equation by factorising:
+\[ {@expand((cf1*v+a)*(cf2*v+b))@} = 0. \]  <br>
+<br>
+Write this quadratic in factored form: [[input:ansf]]\(=0\). [[validation:ansf]]
+[[feedback:fac]]
+<br>
+<br>
+Solve this equation, giving your answer as a set \(\left(\mbox{e.g. }\left\{x_1 , x_2\right\}\right)\): <br>
+<br>
+\({@v@} \in \) [[input:ans]] [[validation:ans]][[feedback:prt1]]]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked solution</h3>
+<p>The factored form of a quadratic expression in the form \(ax^2+bx+c\) can be written as \((mx+p)(nx+q)\), where \(m, n, p\), and \(q\) are constants.</p>
+<p>Given the quadratic equation \({@sol@}\)</p>
+<p>The product of the coefficient of \({@v@}^2\) and the constant term is \({@abs(a*b)@}\)</p>
+<p>We need to find two numbers whose product is \({@abs(cf1*cf2*a*b)@}\) and whose sum is  \({@cf1*b+a*cf2@}{@v@}\) .</p>
+<p>Now, we express the middle term \({@cf1*b+a*cf2@}{@v@}\)  in two number that form its sum:</p>
+<p>Factoring the expression \( {@cf1*v*cf2*v@} + ({@cf1*v*b@})+({@a*cf2*v@})+{@a*b@}\) we have \( {@(cf1*v+a)*(cf2*v+b)@} = 0. \)</p>
+
+Now, notice, that for the above equation to be equal to zero, the factors must be made to equal zero. So we find that:
+\[ {@cf1*v+a@} = 0, \]
+or:
+\[ {@cf2*v+b@} = 0. \] 
+By rearranging these expressions we find that:
+<br>
+\({@v@} = {@ta1@}\) or \({@v@} = {@ta2@}\). Therefore our solution set is:
+\[ {@v@} \in \left\{ {@ta1@} , {@ta2@} \right\}. \]]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>v:rand([x,y,z,t]);
+cf1:rand(5)+1;
+cf2:rand(5)+1;
+a:rand(6)*rand([-1,1]);
+b:(rand(6)+1)*rand([-1,1]);
+ta1:-a/cf1;
+ta2:-b/cf2;
+sol:expand((cf1*v+a)*(cf2*v+b));
+ta:factor(sol);</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>\( {@expand((cf1*v+a)*(cf2*v+b))@} = 0. \)  <br>
+<br>
+Write this quadratic in factored form: \({@ta@}=0\).</p>
+<p>\( {@v@} \in \left\{ {@ta1@} , {@ta2@} \right\}. \)</p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Mary Sayuni</p>
+<p id="concept"> </p>
+<p id="reviewer"> Emmaculate Odhiambo</p>
+<p id="reviewer"> 2</p>
+<p id="description">The question focuses on Solving  quadratic equation by factorizing</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans</name>
+      <type>algebraic</type>
+      <tans>{ta1,ta2}</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>1</requirelowestterms>
+      <checkanswertype>1</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ansf</name>
+      <type>algebraic</type>
+      <tans>ta</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>1</requirelowestterms>
+      <checkanswertype>1</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>fac</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct factored form of the quadratic</description>
+        <answertest>EqualComAss</answertest>
+        <sans>ansf</sans>
+        <tans>ta</tans>
+        <testoptions>v</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct answer of the set formed</description>
+        <answertest>Sets</answertest>
+        <sans>ans</sans>
+        <tans>{ta1, ta2 }</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1955298789</deployedseed>
+    <deployedseed>7014961</deployedseed>
+    <deployedseed>133431001</deployedseed>
+    <deployedseed>313957796</deployedseed>
+    <deployedseed>1041444966</deployedseed>
+    <deployedseed>1095885551</deployedseed>
+    <deployedseed>1990983629</deployedseed>
+    <deployedseed>1452274171</deployedseed>
+    <deployedseed>1718275633</deployedseed>
+    <deployedseed>663808162</deployedseed>
+    <deployedseed>1435769374</deployedseed>
+    <deployedseed>139613352</deployedseed>
+    <deployedseed>1494031361</deployedseed>
+    <deployedseed>2107556042</deployedseed>
+    <deployedseed>1793815226</deployedseed>
+    <deployedseed>59659181</deployedseed>
+    <deployedseed>1118441694</deployedseed>
+    <deployedseed>131642415</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans</name>
+        <value>{ta1,ta2}</value>
+      </testinput>
+      <testinput>
+        <name>ansf</name>
+        <value>ta</value>
+      </testinput>
+      <expected>
+        <name>fac</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

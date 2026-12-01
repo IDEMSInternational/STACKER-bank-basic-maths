@@ -1,0 +1,9 @@
+GOAL: The student finds unions, intersections, differences and complements of two listed sets in the universe {1, ..., 12}.
+DESCRIPTION: Two sets A (5 numbers) and B (2 to 6 numbers) from 1..12 are listed. The student enters eight sets in curly-bracket notation, each in an algebraic box: (1) A ∪ B, (2) A ∩ B, (3) A \ B, (4) B \ A, and, with the universal set the natural numbers up to 12, (5) complement of B ∩ A, (6) complement of (A \ complement of B), (7) complement of (A \ complement of A), (8) A ∩ complement of A. The empty set is entered as {}.
+STRUCTURE: Eight parts shown together, each with its own tree; all use the same two sets but are marked independently.
+RANDOMIZATION: Numbers `aa`, `bb`, `cc`, `dd`, `ff` (distinct, 1..12) make A; B is `aa`, `ff` plus `gg`, `hh`, `ii` (distinct, 1..12, not `bb` or `ff`) and `jj` (1..9, not those), which may repeat elements of A, so B has 2 to 6 elements and always shares `aa` and `ff` with A.
+ANSWER TESTS: Each answer is the computed set (part 5 equals A \ B, part 6 is the complement of A ∩ B, part 7 is the complement of A, part 8 is always {}), compared with the Sets test, so the order of elements does not matter. In parts 1 to 7 a right set then gets 1, or 0.5 if the student's entry lists an element more than once. Part 8 is 1 or 0. Penalty 0.1.
+FEEDBACK: A wrong set gets an explanation of the operation; in parts 5, 6 and 7 that explanation computes the intermediate sets and states the right answer. Repeated elements get "You seem to have repetitions". The worked solution lists every answer, with the complements used for parts 5 to 7.
+KEYWORDS: set notation; union; intersection; set difference; complement in a universal set; empty set, sets, union, intersection, set difference, complement, universal set, empty set, set operations
+
+<!-- written from the question by Claude Opus, 2026-11-29; edit it and the build keeps your text -->
